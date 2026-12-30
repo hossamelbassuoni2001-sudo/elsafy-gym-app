@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El-Safy Admin — Maintenance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Standard Admin App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">El-Safy Admin</span>
+          <h1 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Maintenance</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 end-2 w-2 h-2 rounded-full bg-accent"></span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Profile and settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+      <!-- Equipment List -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Equipment status</h2>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Treadmill #4 · LifeFitness</h3>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Next service: Jan 28, 2027</span>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Working</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Cable Crossover #2</h3>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Next service: Dec 30, 2026</span>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm" data-design-text-token="label-sm">Needs service</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-danger flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Leg Press #1 · Hammer</h3>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Hydraulic seal replacement pending</span>
+          </div>
+          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-danger text-on-danger font-label text-label-sm" data-design-text-token="label-sm">Out of order</span>
+        </article>
+      </section>
+
+      <!-- Selected Equipment Service History -->
+      <section class="w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Service history · Cable Crossover #2</h2>
+          <span class="font-label text-label-sm text-warning tabular-nums" data-design-text-token="label-sm">Due in 2d</span>
+        </header>
+        <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <div class="py-gutter-sm flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Pulley &amp; tension check</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Sep 30, 2026</span>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">$140</span>
+          </div>
+          <div class="py-gutter-sm flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Steel cable replacement</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Jun 14, 2026</span>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">$280</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Log Maintenance Form -->
+      <section class="w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Log maintenance</h2>
+        <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault()">
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Equipment</span>
+            <select class="w-full px-gutter-lg py-gutter-md rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+              <option>Cable Crossover #2</option>
+              <option>Leg Press #1 · Hammer</option>
+              <option>Treadmill #4 · LifeFitness</option>
+            </select>
+          </label>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Cost ($)</span>
+              <input type="number" inputmode="decimal" placeholder="180.00" class="w-full px-gutter-md py-gutter-md rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Next service</span>
+              <input type="date" value="2027-03-28" class="w-full px-gutter-md py-gutter-md rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm tabular-nums">
+            </label>
+          </div>
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Work performed</span>
+            <input type="text" placeholder="Describe parts replaced or service done" class="w-full px-gutter-lg py-gutter-md rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+          </label>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded bg-accent text-on-accent font-label text-label-lg">
+            <span data-design-text-token="label-lg">Log maintenance</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Admin Bottom Navigation -->
+    <nav aria-label="Admin navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5">
+      <a href="#dashboard" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+      </a>
+      <a href="#members" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Members</span>
+      </a>
+      <a href="#finance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Finance</span>
+      </a>
+      <a href="#maintenance" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-accent">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">build</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Maintenance</span>
+      </a>
+      <a href="#more" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

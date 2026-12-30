@@ -1,0 +1,64 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function callerDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isActiveUser() {
+      return isSignedIn() && callerDoc().data.active == true;
+    }
+
+    function callerRole() {
+      return callerDoc().data.role;
+    }
+
+    function isAdmin() {
+      return isActiveUser() && callerRole() == 'admin';
+    }
+
+    function isTrainer() {
+      return isActiveUser() && callerRole() == 'trainer';
+    }
+
+    match /users/{uid} {
+      // Users can read their own profile; admins can read all; trainers can read trainees.
+      allow read: if isActiveUser() && (
+        request.auth.uid == uid ||
+        isAdmin() ||
+        (isTrainer() && resource.data.role == 'trainee')
+      );
+
+      // Admin can create trainers or trainees; Trainer can create trainees only.
+      allow create: if (
+        (isAdmin() && request.resource.data.role in ['trainer', 'trainee']) ||
+        (isTrainer() && request.resource.data.role == 'trainee')
+      ) && request.resource.data.active == true;
+
+      // Nobody can change their own role. Admin can deactivate users or update profiles.
+      allow update: if isActiveUser() && (
+        (request.auth.uid == uid &&
+          request.resource.data.role == resource.data.role &&
+          request.resource.data.active == resource.data.active) ||
+        (isAdmin() && request.resource.data.role == resource.data.role)
+      );
+
+      allow delete: if false;
+    }
+
+    match /settings/gym {
+      allow read: if isActiveUser();
+      allow write: if isAdmin();
+    }
+
+    match /settings/exit {
+      allow read: if isAdmin() || isTrainer();
+      allow write: if isAdmin();
+    }
+  }
+}

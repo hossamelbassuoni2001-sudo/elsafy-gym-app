@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — GymFlow — High-Energy Athletic Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface mb-2">Badge</h1>
+    <p class="text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      Compact status pills, unread indicators, and tier badges (VIP / Regular / Active / Expiring / Expired).
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-2">numeric &amp; dot</h2>
+    <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-6">
+      Use numeric badges for unread notification counts and dot badges for unread row indicators.
+    </p>
+    <div class="flex flex-wrap items-center gap-6">
+      <!-- COMPONENT: badge-numeric -->
+      <span
+        data-component-id="badge-numeric"
+        data-component-type="badge"
+        data-component-variant="numeric"
+        role="status"
+        class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-accent text-on-accent font-label"
+      >
+        <span data-design-text-token="label-sm">3</span>
+      </span>
+
+      <!-- COMPONENT: badge-dot -->
+      <span
+        data-component-id="badge-dot"
+        data-component-type="badge"
+        data-component-variant="dot"
+        role="status"
+        aria-label="Unread notification"
+        class="inline-block w-2.5 h-2.5 rounded-full bg-accent"
+      >
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-2">status</h2>
+    <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-6">
+      Use semantic status badges to communicate membership tier, subscription health, and equipment status.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: badge-vip -->
+      <span
+        data-component-id="badge-vip"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label"
+      >
+        <span data-design-text-token="label-sm">VIP</span>
+      </span>
+
+      <!-- COMPONENT: badge-success -->
+      <span
+        data-component-id="badge-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label"
+      >
+        <span data-design-text-token="label-sm">Active</span>
+      </span>
+
+      <!-- COMPONENT: badge-warning -->
+      <span
+        data-component-id="badge-warning"
+        data-component-type="badge"
+        data-component-variant="warning"
+        role="status"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning font-label"
+      >
+        <span data-design-text-token="label-sm">Expiring</span>
+      </span>
+
+      <!-- COMPONENT: badge-error -->
+      <span
+        data-component-id="badge-error"
+        data-component-type="badge"
+        data-component-variant="error"
+        role="status"
+        class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-danger text-on-danger font-label"
+      >
+        <span data-design-text-token="label-sm">Expired</span>
+      </span>
+    </div>
+  </section>
+
+</body>
+</html>

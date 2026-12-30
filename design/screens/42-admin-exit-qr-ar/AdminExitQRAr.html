@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى المدير — رمز الخروج</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Standard Admin Header with Back -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../05-admin-dashboard-ar/AdminDashboardAr.html" aria-label="العودة للرئيسية" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الصافى المدير</span>
+          <h1 class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">رمز الخروج</h1>
+        </div>
+      </div>
+
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm leading-normal shrink-0" data-design-text-token="label-sm">نشط</span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Large Exit QR Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center gap-gutter-md text-center">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-lg leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">بوابة خروج الصافى</h2>
+          <p class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">اطبع هذا الرمز وثبّته عند باب الخروج في الجيم.</p>
+        </div>
+
+        <div dir="ltr" class="p-gutter-lg rounded-lg bg-white">
+          <svg viewBox="0 0 120 120" class="w-48 h-48 text-light-on-surface" role="img" aria-label="رمز الخروج للجيم">
+            <rect x="8" y="8" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="16" y="16" width="12" height="12" rx="2" fill="currentColor"/>
+            <rect x="84" y="8" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="92" y="16" width="12" height="12" rx="2" fill="currentColor"/>
+            <rect x="8" y="84" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="16" y="92" width="12" height="12" rx="2" fill="currentColor"/>
+            <rect x="48" y="12" width="8" height="8" fill="currentColor"/>
+            <rect x="64" y="12" width="8" height="8" fill="currentColor"/>
+            <rect x="48" y="28" width="16" height="8" fill="currentColor"/>
+            <rect x="12" y="48" width="16" height="8" fill="currentColor"/>
+            <rect x="36" y="48" width="24" height="8" fill="currentColor"/>
+            <rect x="68" y="48" width="16" height="8" fill="currentColor"/>
+            <rect x="92" y="48" width="16" height="8" fill="currentColor"/>
+            <rect x="48" y="64" width="12" height="12" fill="currentColor"/>
+            <rect x="68" y="68" width="16" height="8" fill="currentColor"/>
+            <rect x="96" y="64" width="12" height="12" fill="currentColor"/>
+            <rect x="48" y="84" width="8" height="16" fill="currentColor"/>
+            <rect x="64" y="84" width="16" height="8" fill="currentColor"/>
+            <rect x="88" y="84" width="20" height="8" fill="currentColor"/>
+            <rect x="64" y="100" width="24" height="12" fill="currentColor"/>
+            <rect x="96" y="100" width="12" height="12" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <span id="exit-qr-code-id" dir="ltr" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">EXIT-GYM-01</span>
+
+        <!-- Actions -->
+        <div class="w-full grid grid-cols-1 gap-gutter-sm pt-gutter-sm">
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md px-gutter-lg rounded bg-accent text-on-accent font-label text-label-lg leading-normal flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">print</span>
+            <span data-design-text-token="label-lg">تصدير للطباعة</span>
+          </button>
+
+          <button type="button" onclick="toggleWarning(true)" class="w-full py-gutter-md px-gutter-lg rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg leading-normal flex items-center justify-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-lg">إنشاء رمز جديد</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Warning Banner for Generating New Code -->
+      <article id="regenerate-warning" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-warning/15 text-warning flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">تحذير: سيتم إبطال الرمز المطبوع</h3>
+            <p class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">إنشاء رمز جديد سيعطل الرمز المطبوع حالياً عند باب الخروج فوراً.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="toggleWarning(false)" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md leading-normal">
+            <span data-design-text-token="label-md">إبقاء الحالي</span>
+          </button>
+          <button type="button" onclick="confirmRegenerate()" class="px-gutter-lg py-gutter-xs rounded bg-warning text-on-warning font-label text-label-md leading-normal">
+            <span data-design-text-token="label-md">تأكيد الرمز الجديد</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Maximum Session Length Setting -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">الحد الأقصى لمدة الجلسة</h3>
+            <p class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">إغلاق الجلسة تلقائياً وتسجيلها كـ لم يسجل الخروج بعد:</p>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">timer</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-gutter-xs">
+          <button type="button" onclick="selectMaxHours(this)" class="max-hr-btn py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md leading-normal tabular-nums">
+            <span data-design-text-token="label-md">3 ساعات</span>
+          </button>
+          <button type="button" onclick="selectMaxHours(this)" class="max-hr-btn py-gutter-sm rounded bg-accent text-on-accent font-label text-label-md leading-normal tabular-nums">
+            <span data-design-text-token="label-md">4 ساعات</span>
+          </button>
+          <button type="button" onclick="selectMaxHours(this)" class="max-hr-btn py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md leading-normal tabular-nums">
+            <span data-design-text-token="label-md">5 ساعات</span>
+          </button>
+          <button type="button" onclick="selectMaxHours(this)" class="max-hr-btn py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md leading-normal tabular-nums">
+            <span data-design-text-token="label-md">6 ساعات</span>
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Admin Bottom Navigation -->
+    <nav aria-label="التنقل الرئيسي للمدير" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5">
+      <a href="../05-admin-dashboard-ar/AdminDashboardAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+      </a>
+      <a href="../06-subscriptions-list-ar/SubscriptionsListAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الأعضاء</span>
+      </a>
+      <a href="../12-expenses-ar/ExpensesAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المالية</span>
+      </a>
+      <a href="../13-maintenance-ar/MaintenanceAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الصيانة</span>
+      </a>
+      <a href="#more" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-accent">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">menu</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المزيد</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleWarning(show) {
+      document.getElementById('regenerate-warning').hidden = !show;
+    }
+    function confirmRegenerate() {
+      const codeEl = document.getElementById('exit-qr-code-id');
+      codeEl.textContent = codeEl.textContent === 'EXIT-GYM-01' ? 'EXIT-GYM-02' : 'EXIT-GYM-01';
+      toggleWarning(false);
+    }
+    function selectMaxHours(btn) {
+      document.querySelectorAll('.max-hr-btn').forEach((el) => {
+        el.classList.remove('bg-accent', 'text-on-accent');
+        el.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+      });
+      btn.classList.add('bg-accent', 'text-on-accent');
+      btn.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+    }
+  </script>
+</body>
+</html>

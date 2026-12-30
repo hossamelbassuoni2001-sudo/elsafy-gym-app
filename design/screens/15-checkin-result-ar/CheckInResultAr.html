@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى المدرب — نتيجة تسجيل الحضور</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="رجوع" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">نتيجة تسجيل الحضور</h1>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+      <!-- State Switcher for Reviewing All 3 Check-in Outcomes -->
+      <div class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant" role="tablist" aria-label="حالات تسجيل الحضور">
+        <button id="tab-success" type="button" onclick="showResult('success')" class="py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm leading-normal">
+          <span data-design-text-token="label-sm">مقبول</span>
+        </button>
+        <button id="tab-expired" type="button" onclick="showResult('expired')" class="py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm leading-normal">
+          <span data-design-text-token="label-sm">منتهي</span>
+        </button>
+        <button id="tab-duplicate" type="button" onclick="showResult('duplicate')" class="py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm leading-normal">
+          <span data-design-text-token="label-sm">مسجل مسبقاً</span>
+        </button>
+      </div>
+
+      <!-- State 1: Success -->
+      <section id="panel-success" class="flex flex-col gap-gutter-lg my-auto">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-success flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-success text-on-success flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md-mobile leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md-mobile">تم تسجيل الحضور</h2>
+            <p class="font-body text-body-md leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">أهلاً بك في صالة التمرين.</p>
+          </div>
+          <div class="w-full pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <div class="flex flex-col items-start gap-gutter-xs">
+              <span class="font-title text-title-lg leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">لينا الحربي</span>
+              <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-headline text-headline-lg-mobile text-accent tabular-nums" data-design-text-token="headline-lg-mobile">118</span>
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">يوماً متبقياً</span>
+            </div>
+          </div>
+        </article>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-md rounded bg-accent text-on-accent font-label text-label-lg leading-normal">
+          <span data-design-text-token="label-lg">مسح المتدرب التالي</span>
+        </button>
+      </section>
+
+      <!-- State 2: Subscription Expired -->
+      <section id="panel-expired" hidden class="flex flex-col gap-gutter-lg my-auto">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-danger flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-danger text-on-danger flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">cancel</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md-mobile leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md-mobile">الاشتراك منتهي</h2>
+            <p class="font-body text-body-md leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">انتهت باقة نورة الدوسري العادية منذ 7 أيام.</p>
+          </div>
+        </article>
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full py-gutter-md rounded bg-accent text-on-accent font-label text-label-lg leading-normal">
+          <span data-design-text-token="label-lg">تجديد الاشتراك</span>
+        </button>
+      </section>
+
+      <!-- State 3: Already Checked In Today -->
+      <section id="panel-duplicate" hidden class="flex flex-col gap-gutter-lg my-auto">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-full bg-warning text-on-warning flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">info</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md-mobile leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md-mobile">تم تسجيل الحضور مسبقاً اليوم</h2>
+            <p class="font-body text-body-md leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">سجّل عمر المنصور حضوره الساعة <span dir="ltr">08:15 AM</span>.</p>
+          </div>
+        </article>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full py-gutter-md rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg leading-normal">
+          <span data-design-text-token="label-lg">العودة إلى الماسح</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Trainer Bottom Navigation -->
+    <nav aria-label="التنقل الرئيسي للمدرب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4">
+      <a href="#checkin" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-accent">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">qr_code_scanner</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">تسجيل الحضور</span>
+      </a>
+      <a href="#trainees" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المتدربون</span>
+      </a>
+      <a href="#practices" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">التمارين</span>
+      </a>
+      <a href="#notifications" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الإشعارات</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function showResult(state) {
+      ['success', 'expired', 'duplicate'].forEach(s => {
+        document.getElementById('panel-' + s).hidden = s !== state;
+        document.getElementById('tab-' + s).className = s === state
+          ? 'py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm leading-normal'
+          : 'py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm leading-normal';
+      });
+    }
+  </script>
+</body>
+</html>
