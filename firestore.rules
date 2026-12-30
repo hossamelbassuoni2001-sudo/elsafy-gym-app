@@ -73,14 +73,12 @@ service cloud.firestore {
       ) && request.resource.data.active == true;
 
       // Nobody can change their own role.
-      // Trainees cannot change their own level, currentSubscriptionId, or subscriptionEndDate.
+      // Self-update is restricted to an allow-list of editable profile fields
+      // so code, qrToken, active, level, and subscription fields cannot be changed.
       allow update: if isActiveUser() &&
         request.resource.data.role == resource.data.role && (
           (request.auth.uid == uid &&
-            request.resource.data.active == resource.data.active &&
-            request.resource.data.level == resource.data.level &&
-            request.resource.data.currentSubscriptionId == resource.data.currentSubscriptionId &&
-            request.resource.data.subscriptionEndDate == resource.data.subscriptionEndDate) ||
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'updatedAt'])) ||
           (isTrainer() && resource.data.role == 'trainee' &&
             request.resource.data.active == resource.data.active) ||
           isAdmin()
