@@ -1,16 +1,1 @@
-{
-  "firestore": {
-    "rules": "firestore.rules"
-  },
-  "emulators": {
-    "auth": {
-      "port": 9099
-    },
-    "firestore": {
-      "port": 8080
-    },
-    "ui": {
-      "enabled": true
-    }
-  }
-}
+{"firestore":{"rules":"firestore.rules","indexes":"firestore.indexes.json"},"emulators":{"auth":{"port":9099},"firestore":{"port":8080},"ui":{"enabled":true}},"flutter":{"platforms":{"android":{"default":{"projectId":"elsafy-72eef","appId":"1:233588589711:android:d6c67f15709340988e1cfa","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"elsafy-72eef","configurations":{"android":"1:233588589711:android:d6c67f15709340988e1cfa","ios":"1:233588589711:ios:dbf080c4faaa6f318e1cfa"}}}}}}

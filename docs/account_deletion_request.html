@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El-Safy (الصافى) — Account & Data Deletion Request</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #14170e; color: #f2f6e0; margin: 0; padding: 24px; }
+    main { max-width: 560px; margin: 0 auto; background: #1c2015; border: 1px solid #353b28; border-radius: 14px; padding: 24px; }
+    h1 { color: #b8f200; font-size: 1.5rem; margin-top: 0; }
+    label { display: block; margin-top: 14px; font-weight: 600; font-size: 0.9rem; }
+    input, textarea { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; border-radius: 8px; border: 1px solid #3f4730; background: #14170e; color: #f2f6e0; }
+    button { margin-top: 18px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #b8f200; color: #151f00; font-weight: 700; cursor: pointer; }
+    .note { margin-top: 16px; font-size: 0.85rem; color: #c3caad; line-height: 1.5; }
+    .ar { direction: rtl; text-align: right; border-top: 1px solid #353b28; margin-top: 24px; padding-top: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>El-Safy — Account &amp; Data Deletion Request</h1>
+    <p class="note">Accounts in El-Safy are created by gym staff at reception. You can request permanent deletion of your account and personal data using this form or directly inside the app under <strong>Profile &amp; Settings → Request account deletion</strong>.</p>
+
+    <form action="mailto:support@elsafy-gym.example" method="post" enctype="text/plain">
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" required placeholder="Your registered name">
+
+      <label for="contact">Registered Email or Phone</label>
+      <input id="contact" name="contact" type="text" required placeholder="email@example.com or +20...">
+
+      <label for="code">6-Digit Member Code (optional)</label>
+      <input id="code" name="code" type="text" maxlength="6" placeholder="123456">
+
+      <label for="reason">Reason (optional)</label>
+      <textarea id="reason" name="reason" rows="3"></textarea>
+
+      <button type="submit">Submit Deletion Request</button>
+    </form>
+
+    <p class="note">
+      <strong>What is deleted:</strong> Firebase Auth login, user profile (<code>users</code>), VIP workout plans (<code>practices</code>), upgrade requests, notification targeting/read state, and identifiable check-in history.<br>
+      <strong>What may be retained:</strong> Anonymized payment totals and anonymized attendance logs (re-created under random IDs with no name or UID) for gym accounting and tax compliance, where required by law. Requests are processed within 7 business days.
+    </p>
+
+    <section class="ar">
+      <h1>الصافى — طلب حذف الحساب والبيانات</h1>
+      <p class="note">تُنشأ الحسابات في الصافى عبر إدارة النادي فقط. يمكنك طلب حذف حسابك وبياناتك الشخصية عبر هذا النموذج أو من داخل التطبيق عبر <strong>الملف الشخصي والإعدادات ← طلب حذف الحساب</strong>. تُعالج الطلبات خلال 7 أيام عمل.</p>
+    </section>
+  </main>
+</body>
+</html>

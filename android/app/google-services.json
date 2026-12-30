@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "233588589711",
+    "project_id": "elsafy-72eef",
+    "storage_bucket": "elsafy-72eef.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:233588589711:android:d6c67f15709340988e1cfa",
+        "android_client_info": {
+          "package_name": "com.elsafy.gym"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8E4fqZ22DgSvThFzs_1Gn4uX71yhhtG0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:233588589711:android:9c43bde80c4b35438e1cfa",
+        "android_client_info": {
+          "package_name": "com.example.elsafy_gym"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8E4fqZ22DgSvThFzs_1Gn4uX71yhhtG0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

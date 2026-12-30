@@ -1187,4 +1187,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenanceSavedMsg => 'تم تسجيل الصيانة';
+
+  @override
+  String get requestAccountDeletion => 'طلب حذف الحساب';
+
+  @override
+  String get deletionRequestPending => 'طلب حذف الحساب قيد المراجعة';
+
+  @override
+  String get deletionRequestConfirmBody =>
+      'إرسال طلب لحذف حسابك وبياناتك الشخصية نهائياً من الصافى. سيقوم المدير بتنفيذ الطلب يدوياً.';
+
+  @override
+  String get deletionReasonLabel => 'السبب (اختياري)';
+
+  @override
+  String get deletionRequestSubmittedMsg => 'تم إرسال طلب حذف الحساب';
+
+  @override
+  String get deletionRequestsTitle => 'طلبات حذف الحسابات';
+
+  @override
+  String get noDeletionRequests => 'لا توجد طلبات حذف حسابات معلقة';
+
+  @override
+  String get markDeletionCompleted => 'تحديد كمكتمل';
 }

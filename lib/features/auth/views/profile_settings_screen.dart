@@ -10,8 +10,10 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/widgets/el_safy_button.dart';
 import '../../../core/widgets/el_safy_card.dart';
 import '../../../core/widgets/status_badge.dart';
+import '../data/models/deletion_request.dart';
 import '../data/models/user_role.dart';
 import 'managers/auth_view_model.dart';
+import 'managers/deletion_request_view_model.dart';
 import 'managers/profile_settings_view_model.dart';
 import 'widgets/language_pill_switch.dart';
 
@@ -241,7 +243,62 @@ class ProfileSettingsScreen extends ConsumerWidget {
                               ),
                               onTap: () => _showMaxSessionDialog(context, ref),
                             ),
+                            const Divider(),
+                            ListTile(
+                              leading: const Icon(
+                                Icons.delete_sweep_outlined,
+                                color: AppColors.warning,
+                              ),
+                              title: Text(
+                                l10n.deletionRequestsTitle,
+                                style: textTheme.titleMedium,
+                              ),
+                              trailing: Icon(
+                                Icons.chevron_right_rounded,
+                                color: scheme.onSurfaceVariant,
+                              ),
+                              onTap: () =>
+                                  _showAdminDeletionRequestsDialog(context, ref),
+                            ),
                           ],
+                          const Divider(),
+                          Consumer(
+                            builder: (context, ref, _) {
+                              final myReq =
+                                  ref.watch(myDeletionRequestProvider).valueOrNull;
+                              final isPending = myReq?.status ==
+                                  DeletionRequestStatus.pending;
+                              return ListTile(
+                                leading: Icon(
+                                  Icons.delete_forever_outlined,
+                                  color: scheme.error,
+                                ),
+                                title: Text(
+                                  isPending
+                                      ? l10n.deletionRequestPending
+                                      : l10n.requestAccountDeletion,
+                                  style: textTheme.titleMedium?.copyWith(
+                                    color: scheme.error,
+                                  ),
+                                ),
+                                trailing: isPending
+                                    ? const StatusBadge(
+                                        label: 'Pending',
+                                        tone: StatusBadgeTone.warning,
+                                      )
+                                    : Icon(
+                                        Icons.chevron_right_rounded,
+                                        color: scheme.onSurfaceVariant,
+                                      ),
+                                onTap: isPending
+                                    ? null
+                                    : () => _showRequestDeletionDialog(
+                                          context,
+                                          ref,
+                                        ),
+                              );
+                            },
+                          ),
                           const Divider(),
                           Padding(
                             padding: const EdgeInsets.all(AppTheme.gutterLg),
@@ -421,6 +478,122 @@ class ProfileSettingsScreen extends ConsumerWidget {
       }
     }
     ctrl.dispose();
+  }
+
+  Future<void> _showRequestDeletionDialog(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final reasonCtrl = TextEditingController();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.requestAccountDeletion),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.deletionRequestConfirmBody),
+            const SizedBox(height: AppTheme.gutterMd),
+            TextField(
+              controller: reasonCtrl,
+              maxLines: 2,
+              decoration: InputDecoration(labelText: l10n.deletionReasonLabel),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(l10n.cancel),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l10n.requestAccountDeletion),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      final ok = await ref
+          .read(deletionRequestViewModelProvider.notifier)
+          .submit(reason: reasonCtrl.text);
+      if (ok && context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.deletionRequestSubmittedMsg)),
+        );
+      }
+    }
+    reasonCtrl.dispose();
+  }
+
+  Future<void> _showAdminDeletionRequestsDialog(
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.deletionRequestsTitle),
+        content: SizedBox(
+          width: 340,
+          child: Consumer(
+            builder: (context, ref, _) {
+              final asyncReqs = ref.watch(allDeletionRequestsProvider);
+              return asyncReqs.when(
+                loading: () => const SizedBox(
+                  height: 80,
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                error: (_, _) => Text(l10n.errorGeneric),
+                data: (reqs) {
+                  final pending = reqs
+                      .where((r) => r.status == DeletionRequestStatus.pending)
+                      .toList();
+                  if (pending.isEmpty) {
+                    return Text(l10n.noDeletionRequests);
+                  }
+                  return ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 320),
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      itemCount: pending.length,
+                      separatorBuilder: (_, _) => const Divider(),
+                      itemBuilder: (_, i) {
+                        final r = pending[i];
+                        return ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(r.userName.isEmpty ? r.userId : r.userName),
+                          subtitle: Text(
+                            [
+                              if (r.userEmail.isNotEmpty) r.userEmail,
+                              if (r.reason.isNotEmpty) r.reason,
+                            ].join('\n'),
+                          ),
+                          trailing: TextButton(
+                            onPressed: () => ref
+                                .read(deletionRequestViewModelProvider.notifier)
+                                .markCompleted(r.id),
+                            child: Text(l10n.markDeletionCompleted),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              );
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l10n.cancel),
+          ),
+        ],
+      ),
+    );
   }
 }
 

@@ -511,5 +511,14 @@
   "costEgpLabel": "Cost (EGP)",
   "workPerformedLabel": "Work performed",
   "saveMaintenanceLog": "Save maintenance log",
-  "maintenanceSavedMsg": "Maintenance logged"
+  "maintenanceSavedMsg": "Maintenance logged",
+
+  "requestAccountDeletion": "Request account deletion",
+  "deletionRequestPending": "Deletion request pending",
+  "deletionRequestConfirmBody": "Submit a request to permanently delete your El-Safy account and personal data. An admin will process it manually.",
+  "deletionReasonLabel": "Reason (optional)",
+  "deletionRequestSubmittedMsg": "Account deletion request submitted",
+  "deletionRequestsTitle": "Account deletion requests",
+  "noDeletionRequests": "No pending account deletion requests",
+  "markDeletionCompleted": "Mark completed"
 }

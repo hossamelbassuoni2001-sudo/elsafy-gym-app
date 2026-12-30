@@ -1,4 +1,4 @@
-package com.example.elsafy_gym_app
+package com.elsafy.gym
 
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity

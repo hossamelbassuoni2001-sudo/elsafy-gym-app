@@ -214,4 +214,40 @@ void main() {
     );
     expect(find.text('Practices'), findsOneWidget);
   });
+
+  test('Trainer confirming upgrade uses stored price, not fake price sent by trainee',
+      () async {
+    // Fake repo returns stored recalculated price (250 EGP) regardless of
+    // trainee's tampered estimatedAmount (1 EGP).
+    final fakeRepo = FakeUpgradeRequestRepository(recalculatedConfirmAmount: 250);
+    final container = ProviderContainer(
+      overrides: [
+        authStateProvider.overrideWith((ref) => Stream.value(trainer)),
+        upgradeRequestRepositoryProvider.overrideWithValue(fakeRepo),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(authStateProvider.future);
+    final tamperedRequest = UpgradeRequest(
+      id: 'req-tampered',
+      requestCode: 'REQ-9999',
+      traineeId: regularTrainee.uid,
+      traineeName: regularTrainee.name,
+      type: UpgradeType.renewAsVip,
+      durationMonths: 1,
+      estimatedAmount: 1, // Fake client price
+      status: UpgradeRequestStatus.pending,
+      requestedAt: DateTime.now(),
+    );
+
+    await container
+        .read(upgradeRequestViewModelProvider.notifier)
+        .confirmByTrainer(tamperedRequest);
+
+    final state = container.read(upgradeRequestViewModelProvider);
+    expect(state, isA<UpgradeActionCompleted>());
+    expect((state as UpgradeActionCompleted).confirmedAmount, 250);
+    expect((state).confirmedAmount, isNot(1));
+  });
 }

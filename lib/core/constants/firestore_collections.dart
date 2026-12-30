@@ -11,6 +11,7 @@ abstract final class FirestoreCollections {
   static const String expenses = 'expenses';
   static const String equipment = 'equipment';
   static const String maintenanceLogs = 'maintenance_logs';
+  static const String deletionRequests = 'deletion_requests';
   static const String settings = 'settings';
 
   static const String exitSettingsDoc = 'exit';

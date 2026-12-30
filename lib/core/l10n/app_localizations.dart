@@ -2332,6 +2332,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maintenance logged'**
   String get maintenanceSavedMsg;
+
+  /// No description provided for @requestAccountDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Request account deletion'**
+  String get requestAccountDeletion;
+
+  /// No description provided for @deletionRequestPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion request pending'**
+  String get deletionRequestPending;
+
+  /// No description provided for @deletionRequestConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit a request to permanently delete your El-Safy account and personal data. An admin will process it manually.'**
+  String get deletionRequestConfirmBody;
+
+  /// No description provided for @deletionReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get deletionReasonLabel;
+
+  /// No description provided for @deletionRequestSubmittedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion request submitted'**
+  String get deletionRequestSubmittedMsg;
+
+  /// No description provided for @deletionRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion requests'**
+  String get deletionRequestsTitle;
+
+  /// No description provided for @noDeletionRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending account deletion requests'**
+  String get noDeletionRequests;
+
+  /// No description provided for @markDeletionCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark completed'**
+  String get markDeletionCompleted;
 }
 
 class _AppLocalizationsDelegate

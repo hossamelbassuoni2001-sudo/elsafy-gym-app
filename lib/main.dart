@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/services/preferences_service.dart';
+import 'firebase_options.dart';
 
 const bool _useFirebaseEmulator = bool.fromEnvironment(
   'USE_FIREBASE_EMULATOR',
@@ -20,7 +21,9 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
 
   try {
-    await Firebase.initializeApp();
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
     if (kDebugMode && _useFirebaseEmulator) {
       const host = '10.0.2.2';
       await FirebaseAuth.instance.useAuthEmulator(host, 9099);

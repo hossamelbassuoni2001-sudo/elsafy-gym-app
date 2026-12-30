@@ -33,146 +33,146 @@ service cloud.firestore {
     function traineeHasActiveSubscription(traineeId) {
       let trainee = get(/databases/$(database)/documents/users/$(traineeId)).data;
       return trainee.active == true &&
-        trainee.subscriptionEndDate != null &&
-        trainee.subscriptionEndDate >= request.time;
+      trainee.subscriptionEndDate != null &&
+      trainee.subscriptionEndDate >= request.time;
     }
 
     function isActiveVipTrainee() {
       let me = callerDoc().data;
       return isActiveUser() &&
-        me.role == 'trainee' &&
-        me.level == 'vip' &&
-        me.subscriptionEndDate != null &&
-        me.subscriptionEndDate >= request.time;
+      me.role == 'trainee' &&
+      me.level == 'vip' &&
+      me.subscriptionEndDate != null &&
+      me.subscriptionEndDate >= request.time;
     }
 
     function isNotificationAddressedToMe(data) {
       let me = callerDoc().data;
       return 'all' in data.audienceKeys ||
-        ('user_' + request.auth.uid) in data.audienceKeys ||
-        (me.role == 'trainer' && 'trainers' in data.audienceKeys) ||
-        (me.role == 'trainee' && (
-          'trainees' in data.audienceKeys ||
-          (me.level == 'vip' && 'vip' in data.audienceKeys) ||
-          (me.level == 'regular' && 'regular' in data.audienceKeys)
-        ));
+      ('user_' + request.auth.uid) in data.audienceKeys ||
+      (me.role == 'trainer' && 'trainers' in data.audienceKeys) ||
+      (me.role == 'trainee' && (
+      'trainees' in data.audienceKeys ||
+      (me.level == 'vip' && 'vip' in data.audienceKeys) ||
+      (me.level == 'regular' && 'regular' in data.audienceKeys)
+      ));
     }
 
     match /users/{uid} {
       // Users can read their own profile; admins can read all; trainers can read trainees.
       allow read: if isActiveUser() && (
-        request.auth.uid == uid ||
-        isAdmin() ||
-        (isTrainer() && resource.data.role == 'trainee')
+      request.auth.uid == uid ||
+      isAdmin() ||
+      (isTrainer() && resource.data.role == 'trainee')
       );
 
       // Admin can create trainers or trainees; Trainer can create trainees only.
       allow create: if (
-        (isAdmin() && request.resource.data.role in ['trainer', 'trainee']) ||
-        (isTrainer() && request.resource.data.role == 'trainee')
+      (isAdmin() && request.resource.data.role in ['trainer', 'trainee']) ||
+      (isTrainer() && request.resource.data.role == 'trainee')
       ) && request.resource.data.active == true;
 
       // Nobody can change their own role.
       // Self-update is restricted to an allow-list of editable profile fields
       // so code, qrToken, active, level, and subscription fields cannot be changed.
       allow update: if isActiveUser() &&
-        request.resource.data.role == resource.data.role && (
-          (request.auth.uid == uid &&
-            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'updatedAt'])) ||
-          (isTrainer() && resource.data.role == 'trainee' &&
-            request.resource.data.active == resource.data.active) ||
-          isAdmin()
-        );
+      request.resource.data.role == resource.data.role && (
+      (request.auth.uid == uid &&
+      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'updatedAt'])) ||
+      (isTrainer() && resource.data.role == 'trainee' &&
+      request.resource.data.active == resource.data.active) ||
+      isAdmin()
+      );
 
       allow delete: if false;
     }
 
     match /subscriptions/{subId} {
       allow read: if isActiveUser() && (
-        isStaff() || resource.data.traineeId == request.auth.uid
+      isStaff() || resource.data.traineeId == request.auth.uid
       );
 
       allow create: if isStaff() &&
-        request.resource.data.recordedBy == request.auth.uid &&
-        request.resource.data.paidAt == request.time &&
-        request.resource.data.finalAmount >= 0;
+      request.resource.data.recordedBy == request.auth.uid &&
+      request.resource.data.paidAt == request.time &&
+      request.resource.data.finalAmount >= 0;
 
       allow update, delete: if false;
     }
 
     match /level_changes/{changeId} {
       allow read: if isStaff() ||
-        (isActiveUser() && resource.data.traineeId == request.auth.uid);
+      (isActiveUser() && resource.data.traineeId == request.auth.uid);
 
       allow create: if isStaff() &&
-        request.resource.data.changedBy == request.auth.uid &&
-        request.resource.data.changedAt == request.time;
+      request.resource.data.changedBy == request.auth.uid &&
+      request.resource.data.changedAt == request.time;
 
       allow update, delete: if false;
     }
 
     match /upgrade_requests/{reqId} {
       allow read: if isActiveUser() && (
-        isStaff() || resource.data.traineeId == request.auth.uid
+      isStaff() || resource.data.traineeId == request.auth.uid
       );
 
       // Trainee can create ONLY their own pending request.
       allow create: if isActiveUser() &&
-        request.resource.data.traineeId == request.auth.uid &&
-        request.resource.data.status == 'pending' &&
-        request.resource.data.requestedAt == request.time;
+      request.resource.data.traineeId == request.auth.uid &&
+      request.resource.data.status == 'pending' &&
+      request.resource.data.requestedAt == request.time;
 
       // Trainee can cancel ONLY their own pending request (never approve/change price or level).
       // Staff (Trainer/Admin) can confirm (approved) or reject (rejected) pending requests.
       allow update: if isActiveUser() &&
-        resource.data.status == 'pending' && (
-          (resource.data.traineeId == request.auth.uid &&
-            request.resource.data.status == 'cancelled' &&
-            request.resource.data.traineeId == resource.data.traineeId &&
-            request.resource.data.type == resource.data.type &&
-            request.resource.data.durationMonths == resource.data.durationMonths &&
-            request.resource.data.estimatedAmount == resource.data.estimatedAmount) ||
-          (isStaff() &&
-            request.resource.data.status in ['approved', 'rejected'] &&
-            request.resource.data.reviewedBy == request.auth.uid &&
-            request.resource.data.reviewedAt == request.time)
-        );
+      resource.data.status == 'pending' && (
+      (resource.data.traineeId == request.auth.uid &&
+      request.resource.data.status == 'cancelled' &&
+      request.resource.data.traineeId == resource.data.traineeId &&
+      request.resource.data.type == resource.data.type &&
+      request.resource.data.durationMonths == resource.data.durationMonths &&
+      request.resource.data.estimatedAmount == resource.data.estimatedAmount) ||
+      (isStaff() &&
+      request.resource.data.status in ['approved', 'rejected'] &&
+      request.resource.data.reviewedBy == request.auth.uid &&
+      request.resource.data.reviewedAt == request.time)
+      );
 
       allow delete: if false;
     }
 
     match /attendance/{attendanceId} {
       allow read: if isActiveUser() && (
-        isStaff() || resource.data.traineeId == request.auth.uid
+      isStaff() || resource.data.traineeId == request.auth.uid
       );
 
       // Check-in: Trainer or Admin only, active subscription required, server timestamp.
       allow create: if isStaff() &&
-        request.resource.data.status == 'active' &&
-        request.resource.data.checkInBy == request.auth.uid &&
-        request.resource.data.checkInAt == request.time &&
-        traineeHasActiveSubscription(request.resource.data.traineeId);
+      request.resource.data.status == 'active' &&
+      request.resource.data.checkInBy == request.auth.uid &&
+      request.resource.data.checkInAt == request.time &&
+      traineeHasActiveSubscription(request.resource.data.traineeId);
 
       // Check-out: only while status == 'active'; check-in fields are immutable.
       // Trainee can complete ONLY their own session with a valid exitToken (expired sub never blocks check-out).
       // Staff can complete any active session via 'trainer' or 'auto_closed'.
       allow update: if isActiveUser() &&
-        resource.data.status == 'active' &&
-        request.resource.data.status == 'completed' &&
-        request.resource.data.traineeId == resource.data.traineeId &&
-        request.resource.data.dateKey == resource.data.dateKey &&
-        request.resource.data.checkInAt == resource.data.checkInAt &&
-        request.resource.data.checkInBy == resource.data.checkInBy &&
-        request.resource.data.checkInMethod == resource.data.checkInMethod && (
-          (resource.data.traineeId == request.auth.uid &&
-            request.resource.data.checkOutMethod == 'exit_qr' &&
-            request.resource.data.checkOutBy == request.auth.uid &&
-            request.resource.data.checkOutAt == request.time &&
-            request.resource.data.exitToken == get(/databases/$(database)/documents/settings/exit).data.token) ||
-          (isStaff() &&
-            request.resource.data.checkOutMethod in ['trainer', 'auto_closed'] &&
-            request.resource.data.checkOutBy == request.auth.uid)
-        );
+      resource.data.status == 'active' &&
+      request.resource.data.status == 'completed' &&
+      request.resource.data.traineeId == resource.data.traineeId &&
+      request.resource.data.dateKey == resource.data.dateKey &&
+      request.resource.data.checkInAt == resource.data.checkInAt &&
+      request.resource.data.checkInBy == resource.data.checkInBy &&
+      request.resource.data.checkInMethod == resource.data.checkInMethod && (
+      (resource.data.traineeId == request.auth.uid &&
+      request.resource.data.checkOutMethod == 'exit_qr' &&
+      request.resource.data.checkOutBy == request.auth.uid &&
+      request.resource.data.checkOutAt == request.time &&
+      request.resource.data.exitToken == get(/databases/$(database)/documents/settings/exit).data.token) ||
+      (isStaff() &&
+      request.resource.data.checkOutMethod in ['trainer', 'auto_closed'] &&
+      request.resource.data.checkOutBy == request.auth.uid)
+      );
 
       allow delete: if false;
     }
@@ -191,18 +191,18 @@ service cloud.firestore {
       // Only Staff or active, non-expired VIP trainees reading their own practices.
       // Regular, expired, downgraded, and other trainees are denied.
       allow read: if isStaff() ||
-        (isActiveVipTrainee() && resource.data.traineeId == request.auth.uid);
+      (isActiveVipTrainee() && resource.data.traineeId == request.auth.uid);
 
       // Only Trainers or Admin can create practices.
       allow create: if isStaff() &&
-        request.resource.data.trainerId == request.auth.uid &&
-        request.resource.data.createdAt == request.time;
+      request.resource.data.trainerId == request.auth.uid &&
+      request.resource.data.createdAt == request.time;
 
       // Trainers/Admin can edit; active VIP trainee can change ONLY isDone and doneAt.
       allow update: if isStaff() || (
-        isActiveVipTrainee() &&
-        resource.data.traineeId == request.auth.uid &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDone', 'doneAt'])
+      isActiveVipTrainee() &&
+      resource.data.traineeId == request.auth.uid &&
+      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isDone', 'doneAt'])
       );
 
       allow delete: if isStaff();
@@ -210,19 +210,19 @@ service cloud.firestore {
 
     match /notifications/{notificationId} {
       allow read: if isActiveUser() && (
-        isAdmin() || isNotificationAddressedToMe(resource.data)
+      isAdmin() || isNotificationAddressedToMe(resource.data)
       );
 
       allow create: if isAdmin() &&
-        request.resource.data.createdBy == request.auth.uid &&
-        request.resource.data.createdAt == request.time;
+      request.resource.data.createdBy == request.auth.uid &&
+      request.resource.data.createdAt == request.time;
 
       allow update: if isActiveUser() &&
-        isNotificationAddressedToMe(resource.data) &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readBy']) &&
-        request.resource.data.readBy.hasAll(resource.data.readBy) &&
-        request.resource.data.readBy.size() <= resource.data.readBy.size() + 1 &&
-        request.auth.uid in request.resource.data.readBy;
+      isNotificationAddressedToMe(resource.data) &&
+      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readBy']) &&
+      request.resource.data.readBy.hasAll(resource.data.readBy) &&
+      request.resource.data.readBy.size() <= resource.data.readBy.size() + 1 &&
+      request.auth.uid in request.resource.data.readBy;
 
       allow delete: if isAdmin();
     }
@@ -231,10 +231,10 @@ service cloud.firestore {
       allow read: if isActiveUser();
 
       allow create: if isAdmin() &&
-        request.resource.data.createdBy == request.auth.uid &&
-        request.resource.data.createdAt == request.time &&
-        request.resource.data.value > 0 &&
-        (request.resource.data.type != 'percentage' || request.resource.data.value <= 100);
+      request.resource.data.createdBy == request.auth.uid &&
+      request.resource.data.createdAt == request.time &&
+      request.resource.data.value > 0 &&
+      (request.resource.data.type != 'percentage' || request.resource.data.value <= 100);
 
       allow update, delete: if isAdmin();
     }
@@ -250,6 +250,29 @@ service cloud.firestore {
 
     match /maintenance_logs/{logId} {
       allow read, write: if isAdmin();
+    }
+
+    match /deletion_requests/{requestId} {
+      // Users can read only their own request; Admin can read all.
+      allow read: if isActiveUser() && (
+      isAdmin() || resource.data.userId == request.auth.uid
+      );
+
+      // Users can create ONLY their own pending request (requestId == auth.uid).
+      allow create: if isActiveUser() &&
+      requestId == request.auth.uid &&
+      request.resource.data.userId == request.auth.uid &&
+      request.resource.data.status == 'pending' &&
+      request.resource.data.requestedAt == request.time;
+
+      // Users can NEVER change request status; only Admin can complete or reject.
+      allow update: if isAdmin() &&
+      resource.data.status == 'pending' &&
+      request.resource.data.status in ['completed', 'rejected'] &&
+      request.resource.data.reviewedBy == request.auth.uid &&
+      request.resource.data.reviewedAt == request.time;
+
+      allow delete: if isAdmin();
     }
   }
 }

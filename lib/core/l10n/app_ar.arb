@@ -400,5 +400,14 @@
   "costEgpLabel": "التكلفة (ج.م)",
   "workPerformedLabel": "الأعمال المنفذة",
   "saveMaintenanceLog": "حفظ سجل الصيانة",
-  "maintenanceSavedMsg": "تم تسجيل الصيانة"
+  "maintenanceSavedMsg": "تم تسجيل الصيانة",
+
+  "requestAccountDeletion": "طلب حذف الحساب",
+  "deletionRequestPending": "طلب حذف الحساب قيد المراجعة",
+  "deletionRequestConfirmBody": "إرسال طلب لحذف حسابك وبياناتك الشخصية نهائياً من الصافى. سيقوم المدير بتنفيذ الطلب يدوياً.",
+  "deletionReasonLabel": "السبب (اختياري)",
+  "deletionRequestSubmittedMsg": "تم إرسال طلب حذف الحساب",
+  "deletionRequestsTitle": "طلبات حذف الحسابات",
+  "noDeletionRequests": "لا توجد طلبات حذف حسابات معلقة",
+  "markDeletionCompleted": "تحديد كمكتمل"
 }

@@ -1196,4 +1196,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maintenanceSavedMsg => 'Maintenance logged';
+
+  @override
+  String get requestAccountDeletion => 'Request account deletion';
+
+  @override
+  String get deletionRequestPending => 'Deletion request pending';
+
+  @override
+  String get deletionRequestConfirmBody =>
+      'Submit a request to permanently delete your El-Safy account and personal data. An admin will process it manually.';
+
+  @override
+  String get deletionReasonLabel => 'Reason (optional)';
+
+  @override
+  String get deletionRequestSubmittedMsg =>
+      'Account deletion request submitted';
+
+  @override
+  String get deletionRequestsTitle => 'Account deletion requests';
+
+  @override
+  String get noDeletionRequests => 'No pending account deletion requests';
+
+  @override
+  String get markDeletionCompleted => 'Mark completed';
 }
