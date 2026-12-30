@@ -35,6 +35,28 @@ final class UnknownFailure extends AppException {
       : super(message, 'unknown');
 }
 
+final class ValidationFailure extends AppException {
+  const ValidationFailure(super.message, [super.code = 'validation-error']);
+}
+
+/// Typed attendance failures for check-in, check-out, and session management.
+enum AttendanceErrorCode {
+  subscriptionExpired,
+  alreadyCheckedInToday,
+  traineeNotFound,
+  invalidExitToken,
+  noActiveSession,
+  alreadyCheckedOut,
+  offline,
+}
+
+final class AttendanceFailure extends AppException {
+  AttendanceFailure(this.reason, [String? message])
+      : super(message ?? reason.name, reason.name);
+
+  final AttendanceErrorCode reason;
+}
+
 /// Maps FirebaseAuthException and generic errors into [AppException].
 abstract final class FirebaseErrorMapper {
   static AppException mapAuth(Object error) {

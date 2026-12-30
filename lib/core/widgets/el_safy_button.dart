@@ -53,10 +53,14 @@ class ElSafyButton extends StatelessWidget {
               mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  label,
-                  style: Theme.of(context).textTheme.labelLarge
-                      ?.copyWith(color: fgColor),
+                Flexible(
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelLarge
+                        ?.copyWith(color: fgColor),
+                  ),
                 ),
                 if (icon != null) ...[
                   const SizedBox(width: AppTheme.gutterSm),

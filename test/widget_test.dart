@@ -1,11 +1,11 @@
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:elsafy_gym_app/core/l10n/app_localizations.dart';
 import 'package:elsafy_gym_app/core/services/preferences_service.dart';
 import 'package:elsafy_gym_app/core/theme/app_theme.dart';
 import 'package:elsafy_gym_app/features/auth/data/repositories/auth_repository.dart';
 import 'package:elsafy_gym_app/features/auth/views/login_screen.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,7 +31,7 @@ void main() {
               theme: AppTheme.dark(),
               locale: locale,
               supportedLocales: const [Locale('en'), Locale('ar')],
-              localizationsDelegates: const [
+              localizationsDelegates: [
                 AppLocalizations.delegate,
                 GlobalMaterialLocalizations.delegate,
                 GlobalWidgetsLocalizations.delegate,

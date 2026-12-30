@@ -126,28 +126,37 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: AppColors.accent,
-                                borderRadius: BorderRadius.circular(
-                                  AppTheme.radiusDefault,
+                        Flexible(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: AppColors.accent,
+                                  borderRadius: BorderRadius.circular(
+                                    AppTheme.radiusDefault,
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.fitness_center_rounded,
+                                  size: 20,
+                                  color: AppColors.onAccent,
                                 ),
                               ),
-                              child: const Icon(
-                                Icons.fitness_center_rounded,
-                                size: 20,
-                                color: AppColors.onAccent,
+                              const SizedBox(width: AppTheme.gutterSm),
+                              Flexible(
+                                child: Text(
+                                  l10n.appTitle,
+                                  style: textTheme.headlineSmall,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: AppTheme.gutterSm),
-                            Text(l10n.appTitle, style: textTheme.headlineSmall),
-                          ],
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: AppTheme.gutterSm),
                         const LanguagePillSwitch(),
                       ],
                     ),

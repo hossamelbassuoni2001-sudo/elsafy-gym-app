@@ -59,9 +59,12 @@ class ProfileSettingsScreen extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(width: AppTheme.gutterMd),
-                        Text(
-                          l10n.profileAndSettings,
-                          style: textTheme.headlineMedium,
+                        Expanded(
+                          child: Text(
+                            l10n.profileAndSettings,
+                            style: textTheme.headlineMedium,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ],
                     ),
@@ -288,8 +291,9 @@ class ProfileSettingsScreen extends ConsumerWidget {
   String _initialsFor(String name) {
     final parts = name.trim().split(RegExp(r'\s+'));
     if (parts.isEmpty || parts.first.isEmpty) return 'ES';
-    if (parts.length == 1)
+    if (parts.length == 1) {
       return parts.first.characters.take(2).toString().toUpperCase();
+    }
     return '${parts.first.characters.first}${parts.last.characters.first}'
         .toUpperCase();
   }

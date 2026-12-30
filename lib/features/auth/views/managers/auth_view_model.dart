@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/errors/app_exception.dart';
+import '../../../../core/services/local_notification_service.dart';
 import '../../data/models/app_user.dart';
 import '../../data/repositories/auth_repository.dart';
 
@@ -71,6 +72,12 @@ class AuthViewModel extends Notifier<AuthActionState> {
   }
 
   Future<void> signOut() async {
+    final user = ref.read(authStateProvider).valueOrNull;
+    if (user != null) {
+      await ref
+          .read(localNotificationServiceProvider)
+          .cancelExpiryReminders(user.uid);
+    }
     await ref.read(authRepositoryProvider).signOut();
     state = const AuthActionIdle();
   }

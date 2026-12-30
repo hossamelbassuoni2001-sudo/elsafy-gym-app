@@ -66,7 +66,7 @@ void main() {
         authState: const AsyncData(trainer),
         location: RouteNames.splash,
       ),
-      RouteNames.trainerHome,
+      RouteNames.trainerCheckIn,
     );
   });
 
@@ -76,7 +76,7 @@ void main() {
         authState: const AsyncData(trainer),
         location: RouteNames.adminDashboard,
       ),
-      RouteNames.trainerHome,
+      RouteNames.trainerCheckIn,
     );
     expect(
       resolveAuthRedirect(

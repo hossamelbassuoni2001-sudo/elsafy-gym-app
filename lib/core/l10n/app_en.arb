@@ -28,6 +28,9 @@
   "cancel": "Cancel",
   "save": "Save",
   "close": "Close",
+  "done": "Done",
+  "copy": "Copy",
+  "copiedToClipboard": "Copied to clipboard",
   "profileAndSettings": "Profile & settings",
   "preferences": "Preferences",
   "language": "Language",
@@ -61,5 +64,452 @@
   "trainerHomePlaceholderTitle": "Trainer Workspace",
   "traineeHomePlaceholderTitle": "Trainee Home",
   "comingInNextPhase": "Full module arrives in the next build phase.",
-  "openSettings": "Settings"
+  "openSettings": "Settings",
+
+  "navCheckIn": "Check-in",
+  "navTrainees": "Trainees",
+  "navPractices": "Practices",
+  "navNotifications": "Notifications",
+  "navDashboard": "Dashboard",
+  "navMembers": "Members",
+  "navFinance": "Finance",
+  "navMaintenance": "Maintenance",
+  "navMore": "More",
+
+  "trainersTitle": "Trainers",
+  "activeCount": "{count} active",
+  "@activeCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "onDuty": "Active",
+  "inactive": "Inactive",
+  "addTrainer": "Add trainer",
+  "fullName": "Full name",
+  "emailAddress": "Email address",
+  "phoneNumber": "Phone number",
+  "createTrainerAccount": "Create trainer account",
+  "trainerCreated": "Trainer account created",
+  "deactivate": "Deactivate",
+  "activate": "Activate",
+  "noTrainersYet": "No trainers yet",
+
+  "traineesTitle": "Trainees",
+  "searchTraineeHint": "Search trainee...",
+  "newButton": "New",
+  "filterAll": "All",
+  "filterActive": "Active",
+  "filterExpiring": "Expiring",
+  "filterExpired": "Expired",
+  "newSubscriptionsSection": "New subscriptions",
+  "allTraineesSection": "All trainees",
+  "daysLeftLabel": "{days} days left",
+  "@daysLeftLabel": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "statusActive": "Active",
+  "statusExpiringSoon": "Expiring soon",
+  "statusExpired": "Expired",
+  "noTraineesFound": "No trainees found",
+
+  "newSubscriptionTitle": "New subscription",
+  "renewSubscriptionTitle": "Renew subscription",
+  "traineeNameLabel": "Trainee name",
+  "levelLabel": "Level",
+  "regularRate": "Regular (300 EGP/mo)",
+  "vipRate": "VIP (500 EGP/mo)",
+  "durationLabel": "Duration",
+  "monthsCount": "{months} months",
+  "@monthsCount": {
+    "placeholders": {
+      "months": { "type": "int" }
+    }
+  },
+  "oneMonth": "1 month (30 days)",
+  "threeMonths": "3 months (90 days)",
+  "sixMonths": "6 months (180 days)",
+  "twelveMonths": "12 months (365 days)",
+  "basePrice": "Base price",
+  "discountLabel": "Discount",
+  "finalTotal": "Final total",
+  "amountPaidEgp": "Amount paid (EGP)",
+  "activateSubscription": "Activate subscription",
+
+  "subscriptionActivated": "Subscription activated",
+  "sixDigitCode": "6-digit check-in code",
+  "temporaryPassword": "Temporary login password",
+  "screenProtectedNotice": "Protected screen: screenshots are disabled",
+
+  "traineeDetailsTitle": "Trainee details",
+  "membershipLevel": "Membership level",
+  "vipPracticesHint": "VIP includes custom trainer practices",
+  "currentSubscription": "Current subscription",
+  "startDate": "Start date",
+  "endDate": "End date",
+  "planLabel": "Plan",
+  "amountPaid": "Amount paid",
+  "renewSubscription": "Renew subscription",
+  "confirmLevelChangeTitle": "Change membership level",
+  "upgradePriceDiffBody": "Upgrading to VIP records a price difference of {amount}.",
+  "@upgradePriceDiffBody": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "downgradeWarningBody": "Downgrading to Regular hides VIP practices for this trainee.",
+  "confirm": "Confirm",
+
+  "subscriptionsTitle": "Subscriptions",
+  "searchSubscriptionsHint": "Search by trainee name...",
+  "subscriptionDetailsTitle": "Subscription details",
+  "planAndPayment": "Plan & payment",
+  "recordedBy": "Recorded by",
+  "noSubscriptionsFound": "No subscriptions found",
+
+  "checkInTitle": "Check-in",
+  "currentlyInGymCount": "Currently in gym ({count})",
+  "@currentlyInGymCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "alignTraineeQr": "Align trainee QR code",
+  "scansAutomatically": "Scans automatically on detection",
+  "toggleFlash": "Toggle flash",
+  "enterTraineeCode": "Enter trainee code",
+  "enterTraineeCodeHint": "Use the 6-digit code if the camera cannot scan.",
+  "verifyCode": "Verify",
+  "checkInSuccessTitle": "Checked in",
+  "checkInRejectedTitle": "Check-in rejected",
+  "alreadyCheckedInToday": "Trainee already checked in today.",
+  "subscriptionExpiredError": "Subscription is expired. Please renew before check-in.",
+  "traineeNotFoundError": "No trainee matched this QR or 6-digit code.",
+  "backToCheckIn": "Back to Check-in",
+
+  "currentlyInGymTitle": "Currently in Gym",
+  "activeCountBadge": "{count} Active",
+  "@activeCountBadge": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "traineesInsideCount": "{count} trainees inside",
+  "@traineesInsideCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "longSessionsCount": "{count} long",
+  "@longSessionsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "searchByNameOrCode": "Search by name or code...",
+  "checkedInAt": "Checked in at {time}",
+  "@checkedInAt": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "activeInGym": "Active in Gym",
+  "missedCheckoutLabel": "Missed check-out",
+  "endSession": "End Session",
+  "noOneInGym": "No trainees currently in the gym",
+
+  "endSessionTitle": "End Session",
+  "confirmEndSessionTitle": "End this training session?",
+  "confirmEndSessionBody": "This marks the trainee as departed and records your trainer ID.",
+  "sessionEndedTitle": "Session ended",
+  "alreadyCheckedOutTitle": "Already checked out",
+  "alreadyCheckedOutBody": "This session was already completed.",
+  "backToCurrentlyInGym": "Back to Currently in Gym",
+
+  "exitScannerTitle": "Exit Scanner",
+  "pointAtExitQr": "Point at the QR code at the gym exit",
+  "checkoutRecordsAuto": "Check-out records automatically",
+  "scanExitQr": "Scan exit QR",
+  "backToHome": "Back to Home",
+  "invalidExitQrTitle": "Invalid exit QR",
+  "invalidExitQrBody": "This QR code is not valid for gym exit.",
+  "noActiveSessionTitle": "No active session",
+  "noActiveSessionBody": "You do not have an active gym session to check out from.",
+  "offlineTitle": "No internet connection",
+  "offlineBody": "Check-out could not be recorded. Please reconnect and retry.",
+  "cameraDeniedTitle": "Camera permission denied",
+  "cameraDeniedBody": "Allow camera access in settings to scan the exit QR code.",
+  "sessionCompleteTitle": "Session complete",
+  "sessionCompleteBody": "Great workout! Your check-out has been recorded.",
+  "durationLabelShort": "Duration",
+
+  "liveFloorTitle": "Live Floor",
+  "checkInsToday": "Check-ins",
+  "departedToday": "Departed",
+  "missedToday": "Missed",
+  "activeInGymTab": "Active in Gym ({count})",
+  "@activeInGymTab": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "leftTodayTab": "Left today ({count})",
+  "@leftTodayTab": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "methodExitQr": "Exit QR",
+  "methodTrainer": "Trainer",
+  "methodAutoClosed": "Auto-closed",
+  "avgDurationLabel": "Avg duration",
+
+  "exitQrTitle": "Exit QR",
+  "exitGateTitle": "El-Safy Exit Gate",
+  "exitGateSubtitle": "Print and place this QR code at the gym exit door.",
+  "generateNewCode": "Generate new code",
+  "rotateWarningTitle": "Warning: invalidates printed QR",
+  "rotateWarningBody": "Generating a new code will immediately stop the current printed exit QR from working.",
+  "keepCurrent": "Keep current",
+  "confirmNewCode": "Confirm new code",
+  "maxSessionLengthTitle": "Maximum session length",
+  "maxSessionLengthDesc": "Auto-close sessions and mark as Missed check-out after:",
+
+  "attendanceReportTitle": "Attendance Report",
+  "noAttendanceForDate": "No attendance records for this date",
+
+  "navHome": "Home",
+  "navMyQr": "My QR",
+  "welcomeBackComma": "Welcome back,",
+  "expiringSoonTitle": "Expiring soon",
+  "expiringSoonBody": "{days} days left. Renew at reception to keep access.",
+  "@expiringSoonBody": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "subscriptionExpiredTitle": "Subscription expired",
+  "subscriptionExpiredBody": "Your plan ended. Visit reception to renew.",
+  "daysLeftWord": "days left",
+  "recentAttendanceTitle": "Recent attendance",
+  "noAttendanceYet": "No attendance records yet",
+  "checkedInBannerTitle": "You are checked in",
+  "scanExitQrAction": "Scan Exit QR",
+  "pendingUpgradeTitle": "VIP upgrade pending",
+  "pendingUpgradeBody": "Request code {code} · Pay at reception for trainer confirmation.",
+  "@pendingUpgradeBody": {
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+  "cancelRequest": "Cancel request",
+
+  "myQrTitle": "My QR",
+  "showQrToTrainer": "Show this code to your trainer at check-in.",
+
+  "upgradeToVipTitle": "Upgrade to VIP",
+  "trainSmarterWithVip": "Train smarter with VIP",
+  "vipBenefitsSubtitle": "Get personalized workouts built by your trainer, delivered straight to your app.",
+  "featuresLabel": "Features",
+  "featureQrCheckIn": "QR check-in",
+  "featureSubTracking": "Subscription tracking",
+  "featureNotifications": "Notifications",
+  "featureVipPractices": "Personalized practices from a trainer",
+  "chooseUpgradeOption": "Choose upgrade option",
+  "upgradeRemainingDaysOption": "Upgrade for remaining days",
+  "renewAsVipOption": "Renew as VIP",
+  "upgradeBreakdownTitle": "Upgrade Breakdown",
+  "remainingRegularDays": "Remaining regular days",
+  "totalAmountDue": "Total amount due",
+  "payAtReceptionNote": "Tap confirm to generate a payment request code. Pay at reception so a trainer can confirm and activate your VIP status.",
+  "confirmAndSendRequest": "Confirm & send request",
+  "requestSentTitle": "Request sent",
+  "requestSentBody": "Show this request code at reception to pay and activate VIP.",
+  "requestCodeLabel": "Request code",
+
+  "upgradeRequestsTitle": "Upgrade Requests",
+  "pendingRequestsTab": "Pending ({count})",
+  "@pendingRequestsTab": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "confirmUpgrade": "Confirm",
+  "rejectUpgrade": "Reject",
+  "noPendingRequests": "No pending upgrade requests",
+  "upgradeConfirmedMsg": "VIP upgrade confirmed ({amount})",
+  "@upgradeConfirmedMsg": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+
+  "practiceBuilderTitle": "Practice builder",
+  "selectVipTrainees": "VIP trainees",
+  "noVipTrainees": "No active VIP trainees found",
+  "practiceTitleLabel": "Practice title",
+  "scheduledDateLabel": "Scheduled date",
+  "exerciseNumber": "Exercise {index}",
+  "@exerciseNumber": {
+    "placeholders": {
+      "index": { "type": "int" }
+    }
+  },
+  "exerciseNameLabel": "Exercise name",
+  "setsLabel": "Sets",
+  "repsLabel": "Reps",
+  "restLabel": "Rest",
+  "coachingNotesLabel": "Coaching notes",
+  "videoLinkLabel": "Video link (https://)",
+  "invalidHttpsUrl": "Must be a valid https:// link",
+  "addExercise": "Add exercise",
+  "sendPractice": "Send practice to trainee(s)",
+  "practiceSentMsg": "Practice sent to VIP trainees",
+
+  "sentPracticesTitle": "Sent practices",
+  "buildNewPractice": "Build new VIP practice",
+  "noSentPractices": "No practices sent yet",
+  "practiceDone": "Done",
+  "practiceNotDone": "Not done",
+
+  "vipPracticesTitle": "Practices",
+  "noPracticesYet": "No practices assigned yet",
+  "exercisesCountLabel": "{count} exercises",
+  "@exercisesCountLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "todayLabel": "Today",
+  "yesterdayLabel": "Yesterday",
+  "exercisesChecklist": "Exercises checklist",
+  "completedCounter": "{done} / {total} completed",
+  "@completedCounter": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "formVideo": "Form video",
+  "markAsDone": "Mark as done",
+  "markAsNotDone": "Completed (tap to undo)",
+
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read",
+  "allFilterCount": "All ({count})",
+  "@allFilterCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "unreadFilterCount": "Unread ({count})",
+  "@unreadFilterCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noNotificationsYet": "No notifications yet",
+  "noUnreadNotifications": "All caught up! No unread notifications.",
+
+  "sendNotificationTitle": "Send notification",
+  "audienceLabel": "Audience",
+  "audienceAll": "All",
+  "audienceTrainers": "All trainers",
+  "audienceTrainees": "All trainees",
+  "audienceVip": "VIP",
+  "audienceRegular": "Regular",
+  "audienceOnePerson": "One person",
+  "selectRecipientLabel": "Select person",
+  "notificationTitleLabel": "Title",
+  "notificationBodyLabel": "Message",
+  "livePreviewLabel": "Live preview",
+  "toPrefix": "To: {audience}",
+  "@toPrefix": {
+    "placeholders": {
+      "audience": { "type": "String" }
+    }
+  },
+  "noPushServerNotice": "Note: Users whose app is closed will see this message as soon as they open the app.",
+  "notificationSentMsg": "Notification sent",
+
+  "discountsTitle": "Discounts",
+  "activeAndScheduled": "Active & scheduled",
+  "noDiscountsYet": "No discounts created yet",
+  "createDiscount": "Create discount",
+  "discountNameLabel": "Discount name",
+  "discountTypeLabel": "Type",
+  "discountTypePercentage": "Percentage (%)",
+  "discountTypeFixed": "Fixed (EGP)",
+  "discountValueLabel": "Value",
+  "startDateLabel": "Start date",
+  "endDateLabel": "End date",
+  "appliesToLabel": "Applies to",
+  "appliesToBoth": "Both",
+  "saveDiscount": "Save discount",
+  "discountSavedMsg": "Discount saved",
+  "selectDiscountLabel": "Discount",
+  "noDiscountOption": "No discount",
+
+  "adminSubtitle": "El-Safy Admin",
+  "dashboardTitle": "Dashboard",
+  "overviewPeriod": "Overview period",
+  "netProfitLabel": "Net profit",
+  "revenueLabel": "Revenue",
+  "expensesLabel": "Expenses",
+  "activeSubsLabel": "Active subs",
+  "expiring7dLabel": "Expiring (7d)",
+  "traineesLabel": "Trainees",
+  "trainersLabel": "Trainers",
+  "liveFloorTitle": "Active in Gym",
+  "insideCount": "{count} inside",
+  "@insideCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "todayAttendanceLabel": "Today attendance",
+  "utilitiesUsageTitle": "Utilities usage",
+  "electricityLabel": "Electricity",
+  "waterLabel": "Water",
+  "noFinancialDataMonth": "No revenue or expenses recorded for this month",
+  "expenseBreakdownTitle": "Expenses breakdown",
+
+  "expensesTitle": "Expenses",
+  "addExpenseTitle": "Add expense",
+  "editExpenseTitle": "Edit expense",
+  "categoryLabel": "Category",
+  "catElectricity": "Electricity",
+  "catWater": "Water",
+  "catMaintenance": "Maintenance",
+  "catSalaries": "Salaries",
+  "catRent": "Rent",
+  "catOther": "Other",
+  "amountEgpLabel": "Amount (EGP)",
+  "dateLabel": "Date",
+  "noteLabel": "Note",
+  "kwhReadingLabel": "Meter reading (kWh)",
+  "m3ReadingLabel": "Meter reading (m³)",
+  "saveExpense": "Save expense",
+  "expenseSavedMsg": "Expense saved",
+  "noExpensesForMonth": "No expenses recorded for this month",
+
+  "maintenanceTitle": "Maintenance",
+  "equipmentStatusTitle": "Equipment status",
+  "addEquipmentTitle": "Add equipment",
+  "equipmentNameLabel": "Equipment name",
+  "equipmentBrandLabel": "Brand",
+  "statusWorking": "Working",
+  "statusNeedsService": "Needs service",
+  "statusOutOfOrder": "Out of order",
+  "nextServiceLabel": "Next service",
+  "serviceHistoryTitle": "Service history",
+  "noServiceHistory": "No service history yet",
+  "logMaintenanceTitle": "Log maintenance",
+  "equipmentLabel": "Equipment",
+  "costEgpLabel": "Cost (EGP)",
+  "workPerformedLabel": "Work performed",
+  "saveMaintenanceLog": "Save maintenance log",
+  "maintenanceSavedMsg": "Maintenance logged"
 }
