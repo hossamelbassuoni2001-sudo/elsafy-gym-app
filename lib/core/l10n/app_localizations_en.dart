@@ -621,9 +621,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get durationLabelShort => 'Duration';
 
   @override
-  String get liveFloorTitle => 'Active in Gym';
-
-  @override
   String get checkInsToday => 'Check-ins';
 
   @override
@@ -1080,6 +1077,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainersLabel => 'Trainers';
+
+  @override
+  String get liveFloorTitle => 'Active in Gym';
 
   @override
   String insideCount(int count) {

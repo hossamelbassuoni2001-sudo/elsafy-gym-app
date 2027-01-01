@@ -614,9 +614,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get durationLabelShort => 'المدة';
 
   @override
-  String get liveFloorTitle => 'المتواجدون الآن';
-
-  @override
   String get checkInsToday => 'الحضور';
 
   @override
@@ -1071,6 +1068,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trainersLabel => 'المدربون';
+
+  @override
+  String get liveFloorTitle => 'المتواجدون الآن';
 
   @override
   String insideCount(int count) {

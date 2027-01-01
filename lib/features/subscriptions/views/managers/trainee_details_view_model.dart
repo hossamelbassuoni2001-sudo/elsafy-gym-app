@@ -6,7 +6,9 @@ import '../../../auth/data/models/user_role.dart';
 import '../../../auth/views/managers/auth_view_model.dart';
 import '../../data/models/level_change_log.dart';
 import '../../data/models/subscription.dart';
+import '../../data/models/vip_upgrade_pricing.dart';
 import '../../data/repositories/subscription_repository.dart';
+import 'upgrade_request_view_model.dart';
 
 final traineeDetailProvider =
     StreamProvider.autoDispose.family<AppUser?, String>((ref, traineeId) {
@@ -60,13 +62,19 @@ class TraineeDetailsViewModel extends Notifier<TraineeDetailsActionState> {
   @override
   TraineeDetailsActionState build() => const TraineeDetailsIdle();
 
-  double computeUpgradePriceDifference(AppUser trainee) {
-    final end = trainee.subscriptionEndDate;
-    if (end == null || end.isBefore(DateTime.now())) return 0;
-    final daysLeft = end.difference(DateTime.now()).inDays.clamp(1, 365);
-    const dailyDiff =
-        (GymPricing.vipMonthlyEgp - GymPricing.regularMonthlyEgp) / 30.0;
-    return (dailyDiff * daysLeft).roundToDouble();
+  double computeUpgradePriceDifference(
+    AppUser trainee, {
+    DateTime? now,
+    VipPricingConfig? config,
+  }) {
+    final activeConfig = config ??
+        ref.read(vipPricingConfigProvider).valueOrNull ??
+        const VipPricingConfig();
+    return VipUpgradePricing.computeDiscountedRemainingDaysPrice(
+      subscriptionEndDate: trainee.subscriptionEndDate,
+      config: activeConfig,
+      now: now,
+    );
   }
 
   Future<void> changeLevel({
@@ -80,9 +88,15 @@ class TraineeDetailsViewModel extends Notifier<TraineeDetailsActionState> {
       return;
     }
 
-    final diff = toLevel == TraineeLevel.vip
-        ? (customPriceDifference ?? computeUpgradePriceDifference(trainee))
-        : 0.0;
+    var diff = 0.0;
+    if (toLevel == TraineeLevel.vip) {
+      if (customPriceDifference != null) {
+        diff = customPriceDifference;
+      } else {
+        final config = await ref.read(vipPricingConfigProvider.future);
+        diff = computeUpgradePriceDifference(trainee, config: config);
+      }
+    }
 
     state = const TraineeDetailsSubmitting();
     try {

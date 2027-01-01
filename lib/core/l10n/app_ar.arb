@@ -203,8 +203,6 @@
   "sessionCompleteTitle": "اكتملت الجلسة",
   "sessionCompleteBody": "تمرين رائع! تم تسجيل خروجك بنجاح.",
   "durationLabelShort": "المدة",
-
-  "liveFloorTitle": "الصالة المباشرة",
   "checkInsToday": "الحضور",
   "departedToday": "المغادرون",
   "missedToday": "فائتة",
@@ -214,7 +212,6 @@
   "methodTrainer": "المدرب",
   "methodAutoClosed": "إغلاق تلقائي",
   "avgDurationLabel": "متوسط المدة",
-
   "exitQrTitle": "رمز QR للخروج",
   "exitGateTitle": "بوابة خروج الصافى",
   "exitGateSubtitle": "اطبع هذا الرمز وضعه عند باب الخروج.",

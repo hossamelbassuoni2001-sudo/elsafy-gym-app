@@ -96,3 +96,52 @@ final presentTraineesViewModelProvider =
     NotifierProvider<PresentTraineesViewModel, EndSessionActionState>(
   PresentTraineesViewModel.new,
 );
+
+class PresentTraineesQueryNotifier extends AutoDisposeNotifier<String> {
+  @override
+  String build() => '';
+
+  void setQuery(String value) => state = value.trim().toLowerCase();
+}
+
+final presentTraineesQueryProvider =
+    NotifierProvider.autoDispose<PresentTraineesQueryNotifier, String>(
+  PresentTraineesQueryNotifier.new,
+);
+
+class FilteredPresentTrainees {
+  const FilteredPresentTrainees({
+    required this.records,
+    required this.longCount,
+    required this.maxSessionMinutes,
+  });
+
+  final List<AttendanceRecord> records;
+  final int longCount;
+  final int maxSessionMinutes;
+}
+
+final filteredPresentTraineesProvider =
+    Provider.autoDispose<AsyncValue<FilteredPresentTrainees>>((ref) {
+  final activeAsync = ref.watch(activeAttendanceProvider);
+  final query = ref.watch(presentTraineesQueryProvider);
+  final maxMinutes = ref.watch(maxSessionMinutesProvider).valueOrNull ?? 180;
+
+  return activeAsync.whenData((records) {
+    final filtered = records.where((r) {
+      if (query.isEmpty) return true;
+      return r.traineeName.toLowerCase().contains(query) ||
+          (r.checkInCode?.contains(query) ?? false);
+    }).toList();
+
+    final longCount = filtered
+        .where((r) => r.isMissedCheckout(maxSessionMinutes: maxMinutes))
+        .length;
+
+    return FilteredPresentTrainees(
+      records: filtered,
+      longCount: longCount,
+      maxSessionMinutes: maxMinutes,
+    );
+  });
+});

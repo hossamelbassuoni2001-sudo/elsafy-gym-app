@@ -270,4 +270,61 @@ void main() {
       ['s2'],
     );
   });
+
+  test('SubscriptionStatusRules handles null, expired, and boundary dates (0, 1, 7, 8 days)',
+      () {
+    final now = DateTime(2026, 12, 30, 12, 0);
+
+    // null endDate
+    expect(SubscriptionStatusRules.daysLeft(null, now), 0);
+    expect(SubscriptionStatusRules.isExpired(null, now), isTrue);
+    expect(SubscriptionStatusRules.isExpiringSoon(null, now), isFalse);
+
+    // expired (< now)
+    final past = now.subtract(const Duration(days: 2));
+    expect(SubscriptionStatusRules.daysLeft(past, now), 0);
+    expect(SubscriptionStatusRules.isExpired(past, now), isTrue);
+    expect(SubscriptionStatusRules.isExpiringSoon(past, now), isFalse);
+
+    // 0 days (exact now -> not isBefore, daysLeft == 0, expiringSoon == true)
+    expect(SubscriptionStatusRules.daysLeft(now, now), 0);
+    expect(SubscriptionStatusRules.isExpired(now, now), isFalse);
+    expect(SubscriptionStatusRules.isExpiringSoon(now, now), isTrue);
+
+    // 1 day left
+    final oneDay = now.add(const Duration(days: 1));
+    expect(SubscriptionStatusRules.daysLeft(oneDay, now), 1);
+    expect(SubscriptionStatusRules.isExpired(oneDay, now), isFalse);
+    expect(SubscriptionStatusRules.isExpiringSoon(oneDay, now), isTrue);
+
+    // 7 days left (inclusive boundary)
+    final sevenDays = now.add(const Duration(days: 7));
+    expect(SubscriptionStatusRules.daysLeft(sevenDays, now), 7);
+    expect(SubscriptionStatusRules.isExpired(sevenDays, now), isFalse);
+    expect(SubscriptionStatusRules.isExpiringSoon(sevenDays, now), isTrue);
+
+    // 8 days left (not expiring soon)
+    final eightDays = now.add(const Duration(days: 8));
+    expect(SubscriptionStatusRules.daysLeft(eightDays, now), 8);
+    expect(SubscriptionStatusRules.isExpired(eightDays, now), isFalse);
+    expect(SubscriptionStatusRules.isExpiringSoon(eightDays, now), isFalse);
+
+    // Subscription model delegates to the same rules
+    final sub = Subscription(
+      id: 's3',
+      traineeId: 'm3',
+      traineeName: 'Hana',
+      level: TraineeLevel.vip,
+      durationMonths: 1,
+      startDate: now.subtract(const Duration(days: 23)),
+      endDate: sevenDays,
+      basePrice: 500,
+      finalAmount: 500,
+      recordedBy: 't1',
+      recordedByName: 'Tariq',
+    );
+    expect(sub.daysLeft(now), 7);
+    expect(sub.isExpired(now), isFalse);
+    expect(sub.isExpiringSoon(now), isTrue);
+  });
 }

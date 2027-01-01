@@ -7,6 +7,7 @@ import '../../../../core/widgets/el_safy_card.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../../../auth/data/models/app_user.dart';
 import '../../../auth/data/models/user_role.dart';
+import '../../data/models/subscription.dart';
 
 /// Interactive row card for a trainee in [TraineesListScreen].
 class TraineeListTile extends StatelessWidget {
@@ -29,11 +30,9 @@ class TraineeListTile extends StatelessWidget {
     final isVip = trainee.level == TraineeLevel.vip;
 
     final endDate = trainee.subscriptionEndDate;
-    final daysLeft = endDate == null
-        ? 0
-        : endDate.difference(DateTime.now()).inDays.clamp(0, 9999);
-    final isExpired = endDate == null || endDate.isBefore(DateTime.now());
-    final isExpiringSoon = !isExpired && daysLeft <= 7;
+    final daysLeft = SubscriptionStatusRules.daysLeft(endDate);
+    final isExpired = SubscriptionStatusRules.isExpired(endDate);
+    final isExpiringSoon = SubscriptionStatusRules.isExpiringSoon(endDate);
 
     final statusText = isExpired
         ? l10n.statusExpired

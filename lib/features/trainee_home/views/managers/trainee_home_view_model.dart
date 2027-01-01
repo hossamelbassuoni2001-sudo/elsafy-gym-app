@@ -52,12 +52,9 @@ class TraineeHomeUiState {
   bool get hasActiveSession =>
       activeSession != null && activeSession!.status == AttendanceStatus.active;
 
-  int get daysLeft {
-    final end = latestSubscription?.endDate ?? user.subscriptionEndDate;
-    if (end == null) return 0;
-    final diff = end.difference(DateTime.now()).inDays;
-    return diff < 0 ? 0 : diff;
-  }
+  int get daysLeft => SubscriptionStatusRules.daysLeft(
+        latestSubscription?.endDate ?? user.subscriptionEndDate,
+      );
 
   int get totalDays {
     if (latestSubscription != null) {
@@ -66,12 +63,13 @@ class TraineeHomeUiState {
     return 30;
   }
 
-  bool get isExpired {
-    final end = latestSubscription?.endDate ?? user.subscriptionEndDate;
-    return end == null || end.isBefore(DateTime.now());
-  }
+  bool get isExpired => SubscriptionStatusRules.isExpired(
+        latestSubscription?.endDate ?? user.subscriptionEndDate,
+      );
 
-  bool get isExpiringSoon => !isExpired && daysLeft <= 7;
+  bool get isExpiringSoon => SubscriptionStatusRules.isExpiringSoon(
+        latestSubscription?.endDate ?? user.subscriptionEndDate,
+      );
 }
 
 class TraineeHomeViewModel extends Notifier<AsyncValue<TraineeHomeUiState>> {

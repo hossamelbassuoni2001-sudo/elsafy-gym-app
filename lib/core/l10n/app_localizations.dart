@@ -1247,12 +1247,6 @@ abstract class AppLocalizations {
   /// **'Duration'**
   String get durationLabelShort;
 
-  /// No description provided for @liveFloorTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Active in Gym'**
-  String get liveFloorTitle;
-
   /// No description provided for @checkInsToday.
   ///
   /// In en, this message translates to:
@@ -2104,6 +2098,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trainers'**
   String get trainersLabel;
+
+  /// No description provided for @liveFloorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active in Gym'**
+  String get liveFloorTitle;
 
   /// No description provided for @insideCount.
   ///

@@ -14,6 +14,27 @@ abstract final class GymPricing {
       level == TraineeLevel.vip ? vipMonthlyEgp : regularMonthlyEgp;
 }
 
+/// Shared subscription status and days-left rules.
+abstract final class SubscriptionStatusRules {
+  static int daysLeft(DateTime? endDate, [DateTime? now]) {
+    if (endDate == null) return 0;
+    final ref = now ?? DateTime.now();
+    final diff = endDate.difference(ref).inDays;
+    return diff < 0 ? 0 : diff;
+  }
+
+  static bool isExpired(DateTime? endDate, [DateTime? now]) {
+    if (endDate == null) return true;
+    final ref = now ?? DateTime.now();
+    return endDate.isBefore(ref);
+  }
+
+  static bool isExpiringSoon(DateTime? endDate, [DateTime? now]) {
+    if (isExpired(endDate, now)) return false;
+    return daysLeft(endDate, now) <= 7;
+  }
+}
+
 /// Firestore model for `subscriptions/{subId}`.
 @freezed
 abstract class Subscription with _$Subscription {
@@ -38,21 +59,14 @@ abstract class Subscription with _$Subscription {
     DateTime? paidAt,
   }) = _Subscription;
 
-  int daysLeft([DateTime? now]) {
-    final ref = now ?? DateTime.now();
-    final diff = endDate.difference(ref).inDays;
-    return diff < 0 ? 0 : diff;
-  }
+  int daysLeft([DateTime? now]) =>
+      SubscriptionStatusRules.daysLeft(endDate, now);
 
-  bool isExpired([DateTime? now]) {
-    final ref = now ?? DateTime.now();
-    return endDate.isBefore(ref);
-  }
+  bool isExpired([DateTime? now]) =>
+      SubscriptionStatusRules.isExpired(endDate, now);
 
-  bool isExpiringSoon([DateTime? now]) {
-    if (isExpired(now)) return false;
-    return daysLeft(now) <= 7;
-  }
+  bool isExpiringSoon([DateTime? now]) =>
+      SubscriptionStatusRules.isExpiringSoon(endDate, now);
 
   factory Subscription.fromJson(Map<String, dynamic> json) =>
       _$SubscriptionFromJson(json);

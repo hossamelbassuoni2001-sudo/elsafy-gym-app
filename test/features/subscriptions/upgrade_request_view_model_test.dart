@@ -6,8 +6,11 @@ import 'package:elsafy_gym_app/core/widgets/trainee_bottom_nav.dart';
 import 'package:elsafy_gym_app/features/auth/data/models/app_user.dart';
 import 'package:elsafy_gym_app/features/auth/data/models/user_role.dart';
 import 'package:elsafy_gym_app/features/auth/views/managers/auth_view_model.dart';
+import 'package:elsafy_gym_app/features/discounts/data/models/discount.dart';
 import 'package:elsafy_gym_app/features/subscriptions/data/models/upgrade_request.dart';
+import 'package:elsafy_gym_app/features/subscriptions/data/models/vip_upgrade_pricing.dart';
 import 'package:elsafy_gym_app/features/subscriptions/data/repositories/upgrade_request_repository.dart';
+import 'package:elsafy_gym_app/features/subscriptions/views/managers/trainee_details_view_model.dart';
 import 'package:elsafy_gym_app/features/subscriptions/views/managers/upgrade_request_view_model.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
@@ -16,12 +19,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FakeUpgradeRequestRepository implements UpgradeRequestRepository {
-  FakeUpgradeRequestRepository({this.recalculatedConfirmAmount = 250});
+  FakeUpgradeRequestRepository({
+    this.recalculatedConfirmAmount = 250,
+    this.pricingConfig = const VipPricingConfig(),
+  });
 
   final double recalculatedConfirmAmount;
+  final VipPricingConfig pricingConfig;
   String? cancelledId;
   String? rejectedId;
   UpgradeRequest? lastConfirmed;
+
+  @override
+  Future<VipPricingConfig> fetchPricingConfig() async => pricingConfig;
 
   @override
   Stream<List<UpgradeRequest>> watchMyRequests(String traineeId) =>
@@ -118,6 +128,204 @@ void main() {
     );
     // 1500 - 20% = 1200
     expect(renew, 1200);
+  });
+
+  test('VipUpgradePricing handles null, expired, and boundary dates (0, 1, 7 days)',
+      () {
+    final now = DateTime(2026, 12, 30, 12, 0);
+
+    // Null & expired (< now) & exact now (== now) -> 0
+    expect(
+      VipUpgradePricing.computeRemainingDays(
+        subscriptionEndDate: null,
+        now: now,
+      ),
+      0,
+    );
+    expect(
+      VipUpgradePricing.computeRemainingDaysPrice(
+        subscriptionEndDate: null,
+        now: now,
+      ),
+      0,
+    );
+    expect(
+      VipUpgradePricing.computeRemainingDaysPrice(
+        subscriptionEndDate: now.subtract(const Duration(days: 2)),
+        now: now,
+      ),
+      0,
+    );
+    expect(
+      VipUpgradePricing.computeRemainingDaysPrice(
+        subscriptionEndDate: now,
+        now: now,
+      ),
+      0,
+    );
+
+    // Same-day future (< 24h, inDays == 0) clamps to 1 day
+    expect(
+      VipUpgradePricing.computeRemainingDays(
+        subscriptionEndDate: now.add(const Duration(hours: 6)),
+        now: now,
+      ),
+      1,
+    );
+    expect(
+      VipUpgradePricing.computeRemainingDaysPrice(
+        subscriptionEndDate: now.add(const Duration(hours: 6)),
+        now: now,
+      ),
+      7, // round(200/30 * 1) = 7
+    );
+
+    // 1 day left -> 1 * 200/30 = 6.67 -> 7
+    expect(
+      VipUpgradePricing.computeRemainingDaysPrice(
+        subscriptionEndDate: now.add(const Duration(days: 1)),
+        now: now,
+      ),
+      7,
+    );
+
+    // 7 days left -> 7 * 200/30 = 46.67 -> 47
+    expect(
+      VipUpgradePricing.computeRemainingDaysPrice(
+        subscriptionEndDate: now.add(const Duration(days: 7)),
+        now: now,
+      ),
+      47,
+    );
+  });
+
+  test('TraineeDetailsViewModel.computeUpgradePriceDifference reuses VipUpgradePricing',
+      () async {
+    final now = DateTime(2026, 12, 30, 12, 0);
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    final vm = container.read(traineeDetailsViewModelProvider.notifier);
+
+    expect(
+      vm.computeUpgradePriceDifference(
+        regularTrainee.copyWith(subscriptionEndDate: null),
+        now: now,
+      ),
+      0,
+    );
+    expect(
+      vm.computeUpgradePriceDifference(
+        regularTrainee.copyWith(subscriptionEndDate: now),
+        now: now,
+      ),
+      0,
+    );
+    expect(
+      vm.computeUpgradePriceDifference(
+        regularTrainee.copyWith(
+          subscriptionEndDate: now.add(const Duration(days: 7)),
+        ),
+        now: now,
+      ),
+      47,
+    );
+    expect(
+      vm.computeUpgradePriceDifference(
+        regularTrainee.copyWith(
+          subscriptionEndDate: now.add(const Duration(days: 15)),
+        ),
+        now: now,
+      ),
+      100,
+    );
+  });
+
+  test('upgradeSummaryPreviewProvider derives daysLeft and estimatedPrice from auth state',
+      () async {
+    final now = DateTime(2026, 12, 30, 12, 0);
+    final trainee = regularTrainee.copyWith(
+      subscriptionEndDate: now.add(const Duration(days: 7)),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        authStateProvider.overrideWith((ref) => Stream.value(trainee)),
+        upgradeClockProvider.overrideWithValue(() => now),
+      ],
+    );
+    addTearDown(container.dispose);
+    await container.read(authStateProvider.future);
+
+    final remPreview = container.read(
+      upgradeSummaryPreviewProvider(
+        (type: UpgradeType.remainingDays, durationMonths: 1),
+      ),
+    );
+    expect(remPreview.daysLeft, 7);
+    expect(remPreview.estimatedPrice, 47);
+
+    final renewPreview = container.read(
+      upgradeSummaryPreviewProvider(
+        (type: UpgradeType.renewAsVip, durationMonths: 3),
+      ),
+    );
+    expect(renewPreview.daysLeft, 7);
+    expect(renewPreview.estimatedPrice, 1500);
+  });
+
+  test('stored pricing and VIP discounts apply consistently to preview and TraineeDetailsViewModel',
+      () async {
+    final now = DateTime(2026, 12, 30, 12, 0);
+    final trainee = regularTrainee.copyWith(
+      subscriptionEndDate: now.add(const Duration(days: 15)),
+    );
+    final vipDiscount = Discount(
+      id: 'd-vip-10',
+      name: 'VIP 10%',
+      type: DiscountType.percentage,
+      value: 10,
+      appliesTo: DiscountTarget.vip,
+      startDate: now.subtract(const Duration(days: 1)),
+      endDate: now.add(const Duration(days: 10)),
+      active: true,
+      createdBy: 'admin-1',
+    );
+    final config = VipPricingConfig(
+      regularMonthly: 400,
+      vipMonthly: 700,
+      vipDiscounts: [vipDiscount],
+    );
+    final repo = FakeUpgradeRequestRepository(pricingConfig: config);
+
+    final container = ProviderContainer(
+      overrides: [
+        upgradeRequestRepositoryProvider.overrideWithValue(repo),
+        authStateProvider.overrideWith((ref) => Stream.value(trainee)),
+        upgradeClockProvider.overrideWithValue(() => now),
+      ],
+    );
+    addTearDown(container.dispose);
+    await container.read(authStateProvider.future);
+    await container.read(vipPricingConfigProvider.future);
+
+    // 15 days * (700 - 400) / 30 = 150, minus 10% = 135
+    final remPreview = container.read(
+      upgradeSummaryPreviewProvider(
+        (type: UpgradeType.remainingDays, durationMonths: 1),
+      ),
+    );
+    expect(remPreview.estimatedPrice, 135);
+
+    // 2 months * 700 = 1400, minus 10% = 1260
+    final renewPreview = container.read(
+      upgradeSummaryPreviewProvider(
+        (type: UpgradeType.renewAsVip, durationMonths: 2),
+      ),
+    );
+    expect(renewPreview.estimatedPrice, 1260);
+
+    // TraineeDetailsViewModel computes the exact same 135 EGP
+    final vm = container.read(traineeDetailsViewModelProvider.notifier);
+    expect(vm.computeUpgradePriceDifference(trainee, now: now), 135);
   });
 
   test('UpgradeRequestViewModel submits, cancels, and trainer recalculates',

@@ -9,9 +9,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
-import '../../auth/views/managers/auth_view_model.dart';
 import '../data/models/upgrade_request.dart';
-import '../data/repositories/upgrade_request_repository.dart';
 import 'managers/upgrade_request_view_model.dart';
 
 /// Trainee Upgrade Summary screen matching `design/screens/28-upgrade-summary`.
@@ -33,8 +31,12 @@ class _UpgradeSummaryScreenState extends ConsumerState<UpgradeSummaryScreen> {
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final locale = Localizations.localeOf(context).languageCode;
-    final user = ref.watch(authStateProvider).valueOrNull;
     final actionState = ref.watch(upgradeRequestViewModelProvider);
+    final preview = ref.watch(
+      upgradeSummaryPreviewProvider(
+        (type: _type, durationMonths: _durationMonths),
+      ),
+    );
 
     ref.listen(upgradeRequestViewModelProvider, (prev, next) {
       if (next is UpgradeRequestCreated) {
@@ -49,17 +51,6 @@ class _UpgradeSummaryScreenState extends ConsumerState<UpgradeSummaryScreen> {
         );
       }
     });
-
-    final end = user?.subscriptionEndDate;
-    final daysLeft = (end != null && end.isAfter(DateTime.now()))
-        ? end.difference(DateTime.now()).inDays.clamp(1, 365)
-        : 0;
-
-    final estimated = _type == UpgradeType.remainingDays
-        ? VipUpgradePricing.computeRemainingDaysPrice(subscriptionEndDate: end)
-        : VipUpgradePricing.computeRenewAsVipPrice(
-            durationMonths: _durationMonths,
-          );
 
     return Scaffold(
       appBar: AppBar(
@@ -151,7 +142,7 @@ class _UpgradeSummaryScreenState extends ConsumerState<UpgradeSummaryScreen> {
                         ),
                         const SizedBox(width: AppTheme.gutterSm),
                         Text(
-                          l10n.daysLeftLabel(daysLeft),
+                          l10n.daysLeftLabel(preview.daysLeft),
                           style: textTheme.titleMedium,
                         ),
                       ],
@@ -185,7 +176,10 @@ class _UpgradeSummaryScreenState extends ConsumerState<UpgradeSummaryScreen> {
                       ),
                       const SizedBox(width: AppTheme.gutterSm),
                       Text(
-                        CurrencyFormatter.formatEgp(estimated, locale: locale),
+                        CurrencyFormatter.formatEgp(
+                          preview.estimatedPrice,
+                          locale: locale,
+                        ),
                         style: textTheme.headlineMedium?.copyWith(
                           color: AppSemanticColors.of(context).accentHighlight,
                         ),

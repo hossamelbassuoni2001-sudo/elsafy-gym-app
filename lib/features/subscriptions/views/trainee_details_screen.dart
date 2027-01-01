@@ -17,7 +17,9 @@ import '../../../../core/widgets/status_badge.dart';
 import '../../../../core/widgets/trainer_bottom_nav.dart';
 import '../../auth/data/models/app_user.dart';
 import '../../auth/data/models/user_role.dart';
+import '../data/models/subscription.dart';
 import 'managers/trainee_details_view_model.dart';
+import 'managers/upgrade_request_view_model.dart';
 
 /// Trainer Trainee Details screen matching `design/screens/19-trainee-details`.
 class TraineeDetailsScreen extends ConsumerWidget {
@@ -35,6 +37,7 @@ class TraineeDetailsScreen extends ConsumerWidget {
     final traineeAsync = ref.watch(traineeDetailProvider(traineeId));
     final subsAsync = ref.watch(traineeSubscriptionsProvider(traineeId));
     final actionState = ref.watch(traineeDetailsViewModelProvider);
+    ref.watch(vipPricingConfigProvider);
 
     ref.listen(traineeDetailsViewModelProvider, (prev, next) {
       if (next is TraineeDetailsError) {
@@ -72,11 +75,7 @@ class TraineeDetailsScreen extends ConsumerWidget {
           final isVip = trainee.level == TraineeLevel.vip;
           final currentSub = subsAsync.valueOrNull?.firstOrNull;
           final daysLeft = currentSub?.daysLeft() ??
-              (trainee.subscriptionEndDate
-                      ?.difference(DateTime.now())
-                      .inDays
-                      .clamp(0, 9999) ??
-                  0);
+              SubscriptionStatusRules.daysLeft(trainee.subscriptionEndDate);
           final dateFmt = DateFormat.yMMMd(locale);
 
           return ListView(

@@ -518,4 +518,57 @@ void main() {
     );
     expect(find.text('Camera permission denied'), findsOneWidget);
   });
+
+  test('filteredPresentTraineesProvider filters by name or code and counts long sessions',
+      () async {
+    final now = DateTime.now();
+    final r1 = AttendanceRecord(
+      id: 'm1_today',
+      dateKey: '2026-12-30',
+      traineeId: 'm1',
+      traineeName: 'Omar Hassan',
+      checkInCode: '482910',
+      level: TraineeLevel.vip,
+      status: AttendanceStatus.active,
+      checkInAt: now.subtract(const Duration(minutes: 40)),
+      checkInBy: 't1',
+      checkInMethod: CheckInMethod.trainerQr,
+    );
+    final r2 = AttendanceRecord(
+      id: 'm2_today',
+      dateKey: '2026-12-30',
+      traineeId: 'm2',
+      traineeName: 'Faisal Ali',
+      checkInCode: '772105',
+      level: TraineeLevel.regular,
+      status: AttendanceStatus.active,
+      checkInAt: now.subtract(const Duration(minutes: 210)),
+      checkInBy: 't1',
+      checkInMethod: CheckInMethod.trainerCode,
+    );
+
+    final container = ProviderContainer(
+      overrides: [
+        activeAttendanceProvider.overrideWith((ref) => Stream.value([r1, r2])),
+        maxSessionMinutesProvider.overrideWith((ref) => Stream.value(180)),
+      ],
+    );
+    addTearDown(container.dispose);
+    await container.read(activeAttendanceProvider.future);
+    await container.read(maxSessionMinutesProvider.future);
+
+    final all = container.read(filteredPresentTraineesProvider).valueOrNull!;
+    expect(all.records.map((e) => e.traineeId), ['m1', 'm2']);
+    expect(all.longCount, 1);
+
+    container.read(presentTraineesQueryProvider.notifier).setQuery('omar');
+    final byName = container.read(filteredPresentTraineesProvider).valueOrNull!;
+    expect(byName.records.map((e) => e.traineeId), ['m1']);
+    expect(byName.longCount, 0);
+
+    container.read(presentTraineesQueryProvider.notifier).setQuery('7721');
+    final byCode = container.read(filteredPresentTraineesProvider).valueOrNull!;
+    expect(byCode.records.map((e) => e.traineeId), ['m2']);
+    expect(byCode.longCount, 1);
+  });
 }

@@ -11,30 +11,20 @@ import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../../../../core/widgets/trainer_bottom_nav.dart';
-import 'managers/my_session_view_model.dart';
 import 'managers/present_trainees_view_model.dart';
 import 'widgets/active_session_tile.dart';
 
 /// Trainer Currently in Gym screen matching `design/screens/39-trainer-currently-in-gym`.
-class TrainerCurrentlyInGymScreen extends ConsumerStatefulWidget {
+class TrainerCurrentlyInGymScreen extends ConsumerWidget {
   const TrainerCurrentlyInGymScreen({super.key});
 
   @override
-  ConsumerState<TrainerCurrentlyInGymScreen> createState() =>
-      _TrainerCurrentlyInGymScreenState();
-}
-
-class _TrainerCurrentlyInGymScreenState
-    extends ConsumerState<TrainerCurrentlyInGymScreen> {
-  String _query = '';
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final activeAsync = ref.watch(activeAttendanceProvider);
-    final maxMinutes = ref.watch(maxSessionMinutesProvider).valueOrNull ?? 180;
+    final filteredAsync = ref.watch(filteredPresentTraineesProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -74,7 +64,9 @@ class _TrainerCurrentlyInGymScreenState
           child: Column(
             children: [
               TextField(
-                onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
+                onChanged: (v) => ref
+                    .read(presentTraineesQueryProvider.notifier)
+                    .setQuery(v),
                 decoration: InputDecoration(
                   hintText: l10n.searchByNameOrCode,
                   prefixIcon: Icon(
@@ -85,34 +77,20 @@ class _TrainerCurrentlyInGymScreenState
               ),
               const SizedBox(height: AppTheme.gutterMd),
               Expanded(
-                child: activeAsync.when(
+                child: filteredAsync.when(
                   loading: () => const LoadingView(),
                   error: (err, _) => ErrorView(
                     message: l10n.errorGeneric,
                     onRetry: () => ref.invalidate(activeAttendanceProvider),
                     retryLabel: l10n.retry,
                   ),
-                  data: (records) {
-                    final filtered = records.where((r) {
-                      if (_query.isEmpty) return true;
-                      return r.traineeName.toLowerCase().contains(_query) ||
-                          (r.checkInCode?.contains(_query) ?? false);
-                    }).toList();
-
-                    if (filtered.isEmpty) {
+                  data: (data) {
+                    if (data.records.isEmpty) {
                       return EmptyView(
                         title: l10n.noOneInGym,
                         icon: Symbols.groups,
                       );
                     }
-
-                    final longCount = filtered
-                        .where(
-                          (r) => r.isMissedCheckout(
-                            maxSessionMinutes: maxMinutes,
-                          ),
-                        )
-                        .length;
 
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,15 +99,15 @@ class _TrainerCurrentlyInGymScreenState
                           children: [
                             Expanded(
                               child: Text(
-                                l10n.traineesInsideCount(filtered.length),
+                                l10n.traineesInsideCount(data.records.length),
                                 style: textTheme.titleMedium,
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            if (longCount > 0) ...[
+                            if (data.longCount > 0) ...[
                               const SizedBox(width: AppTheme.gutterSm),
                               StatusBadge(
-                                label: l10n.longSessionsCount(longCount),
+                                label: l10n.longSessionsCount(data.longCount),
                                 tone: StatusBadgeTone.warning,
                               ),
                             ],
@@ -138,14 +116,14 @@ class _TrainerCurrentlyInGymScreenState
                         const SizedBox(height: AppTheme.gutterMd),
                         Expanded(
                           child: ListView.separated(
-                            itemCount: filtered.length,
+                            itemCount: data.records.length,
                             separatorBuilder: (_, _) =>
                                 const SizedBox(height: AppTheme.gutterSm),
                             itemBuilder: (context, index) {
-                              final record = filtered[index];
+                              final record = data.records[index];
                               return ActiveSessionTile(
                                 record: record,
-                                maxSessionMinutes: maxMinutes,
+                                maxSessionMinutes: data.maxSessionMinutes,
                                 onEndSession: () => context.push(
                                   RouteNames.trainerEndSession,
                                   extra: record,

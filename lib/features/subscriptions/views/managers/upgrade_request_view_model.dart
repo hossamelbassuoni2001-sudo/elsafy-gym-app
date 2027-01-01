@@ -3,7 +3,59 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/errors/app_exception.dart';
 import '../../../auth/views/managers/auth_view_model.dart';
 import '../../data/models/upgrade_request.dart';
+import '../../data/models/vip_upgrade_pricing.dart';
 import '../../data/repositories/upgrade_request_repository.dart';
+
+final vipPricingConfigProvider =
+    FutureProvider.autoDispose<VipPricingConfig>((ref) async {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return const VipPricingConfig();
+  return ref.watch(upgradeRequestRepositoryProvider).fetchPricingConfig();
+});
+
+/// Clock provider for testable date/time calculations in upgrade providers.
+final upgradeClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+class UpgradeSummaryPreview {
+  const UpgradeSummaryPreview({
+    required this.daysLeft,
+    required this.estimatedPrice,
+  });
+
+  final int daysLeft;
+  final double estimatedPrice;
+}
+
+final upgradeSummaryPreviewProvider = Provider.autoDispose
+    .family<UpgradeSummaryPreview, ({UpgradeType type, int durationMonths})>(
+        (ref, args) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  final config =
+      ref.watch(vipPricingConfigProvider).valueOrNull ?? const VipPricingConfig();
+  final now = ref.watch(upgradeClockProvider)();
+  final end = user?.subscriptionEndDate;
+
+  final daysLeft = VipUpgradePricing.computeRemainingDays(
+    subscriptionEndDate: end,
+    now: now,
+  );
+  final estimated = args.type == UpgradeType.remainingDays
+      ? VipUpgradePricing.computeDiscountedRemainingDaysPrice(
+          subscriptionEndDate: end,
+          config: config,
+          now: now,
+        )
+      : VipUpgradePricing.computeDiscountedRenewAsVipPrice(
+          durationMonths: args.durationMonths,
+          config: config,
+          now: now,
+        );
+
+  return UpgradeSummaryPreview(
+    daysLeft: daysLeft,
+    estimatedPrice: estimated,
+  );
+});
 
 final pendingUpgradeRequestsProvider =
     StreamProvider.autoDispose<List<UpgradeRequest>>((ref) {

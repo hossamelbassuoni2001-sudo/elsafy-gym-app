@@ -10,39 +10,10 @@ import '../../../auth/data/models/user_role.dart';
 import '../../../discounts/data/models/discount.dart';
 import '../models/subscription.dart';
 import '../models/upgrade_request.dart';
-
-/// Pure pricing helper used by both Trainee preview and Trainer server-verified confirmation.
-abstract final class VipUpgradePricing {
-  static double computeRemainingDaysPrice({
-    required DateTime? subscriptionEndDate,
-    double regularMonthly = GymPricing.regularMonthlyEgp,
-    double vipMonthly = GymPricing.vipMonthlyEgp,
-    double discountPercent = 0,
-    DateTime? now,
-  }) {
-    final ref = now ?? DateTime.now();
-    if (subscriptionEndDate == null || !subscriptionEndDate.isAfter(ref)) {
-      return 0;
-    }
-    final daysLeft = subscriptionEndDate.difference(ref).inDays.clamp(1, 365);
-    final dailyDiff = (vipMonthly - regularMonthly) / 30.0;
-    final raw = (dailyDiff * daysLeft).roundToDouble();
-    final discount = raw * (discountPercent / 100.0);
-    return (raw - discount).clamp(0, raw).roundToDouble();
-  }
-
-  static double computeRenewAsVipPrice({
-    required int durationMonths,
-    double vipMonthly = GymPricing.vipMonthlyEgp,
-    double discountPercent = 0,
-  }) {
-    final raw = vipMonthly * durationMonths;
-    final discount = raw * (discountPercent / 100.0);
-    return (raw - discount).clamp(0, raw).roundToDouble();
-  }
-}
+import '../models/vip_upgrade_pricing.dart';
 
 abstract class UpgradeRequestRepository {
+  Future<VipPricingConfig> fetchPricingConfig();
   Stream<List<UpgradeRequest>> watchMyRequests(String traineeId);
   Stream<List<UpgradeRequest>> watchPendingRequests();
 
@@ -108,6 +79,17 @@ class FirebaseUpgradeRequestRepository implements UpgradeRequestRepository {
         .where('status', isEqualTo: UpgradeRequestStatus.pending.value)
         .snapshots()
         .map((snap) => snap.docs.map(_fromDoc).toList());
+  }
+
+  @override
+  Future<VipPricingConfig> fetchPricingConfig() async {
+    final (regularMonthly, vipMonthly, vipDiscounts) =
+        await _loadStoredPricing();
+    return VipPricingConfig(
+      regularMonthly: regularMonthly,
+      vipMonthly: vipMonthly,
+      vipDiscounts: vipDiscounts,
+    );
   }
 
   Future<(double regularMonthly, double vipMonthly, List<Discount> vipDiscounts)>
@@ -377,6 +359,10 @@ class UnconfiguredUpgradeRequestRepository implements UpgradeRequestRepository {
   }) async {
     throw const AuthFailure('Not configured');
   }
+
+  @override
+  Future<VipPricingConfig> fetchPricingConfig() async =>
+      const VipPricingConfig();
 
   @override
   Future<void> cancelRequest(String requestId) async {}
