@@ -66,7 +66,7 @@ class _DiscountsScreenState extends ConsumerState<DiscountsScreen> {
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final l10n = AppLocalizations.of(context);
-    final value = double.tryParse(_valueCtrl.text.trim()) ?? 0;
+    final value = CurrencyFormatter.parseNumber(_valueCtrl.text) ?? 0;
 
     final ok = await ref
         .read(discountsViewModelProvider.notifier)
@@ -224,7 +224,8 @@ class _DiscountsScreenState extends ConsumerState<DiscountsScreen> {
                                 controller: _valueCtrl,
                                 keyboardType: TextInputType.number,
                                 validator: (v) {
-                                  final parsed = double.tryParse(v ?? '');
+                                  final parsed =
+                                      CurrencyFormatter.parseNumber(v);
                                   if (parsed == null || parsed <= 0) {
                                     return l10n.errorRequiredField;
                                   }

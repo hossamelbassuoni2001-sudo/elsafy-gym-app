@@ -20,6 +20,15 @@ abstract class MaintenanceRepository {
     String notes = '',
   });
 
+  Future<void> updateEquipment({
+    required EquipmentItem existing,
+    required String name,
+    required String brand,
+    required EquipmentStatus status,
+    DateTime? nextServiceDate,
+    String notes = '',
+  });
+
   Future<void> logMaintenance({
     required EquipmentItem equipment,
     required String description,
@@ -110,6 +119,32 @@ class FirebaseMaintenanceRepository implements MaintenanceRepository {
   }
 
   @override
+  Future<void> updateEquipment({
+    required EquipmentItem existing,
+    required String name,
+    required String brand,
+    required EquipmentStatus status,
+    DateTime? nextServiceDate,
+    String notes = '',
+  }) async {
+    if (name.trim().isEmpty) {
+      throw const ValidationFailure('Equipment name is required.');
+    }
+    await _firestore
+        .collection(FirestoreCollections.equipment)
+        .doc(existing.id)
+        .update({
+      'name': name.trim(),
+      'brand': brand.trim(),
+      'status': status.value,
+      'nextServiceDate':
+          nextServiceDate != null ? Timestamp.fromDate(nextServiceDate) : null,
+      'notes': notes.trim(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  @override
   Future<void> logMaintenance({
     required EquipmentItem equipment,
     required String description,
@@ -119,9 +154,6 @@ class FirebaseMaintenanceRepository implements MaintenanceRepository {
     required EquipmentStatus newStatus,
     required String recordedBy,
   }) async {
-    if (description.trim().isEmpty) {
-      throw const ValidationFailure('Work performed description is required.');
-    }
     if (cost < 0) {
       throw const ValidationFailure('Cost cannot be negative.');
     }
@@ -184,6 +216,18 @@ class UnconfiguredMaintenanceRepository implements MaintenanceRepository {
 
   @override
   Future<void> addEquipment({
+    required String name,
+    required String brand,
+    required EquipmentStatus status,
+    DateTime? nextServiceDate,
+    String notes = '',
+  }) async {
+    throw const UnknownFailure('Firebase is not configured.');
+  }
+
+  @override
+  Future<void> updateEquipment({
+    required EquipmentItem existing,
     required String name,
     required String brand,
     required EquipmentStatus status,

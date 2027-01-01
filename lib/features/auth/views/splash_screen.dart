@@ -31,7 +31,7 @@ class SplashScreen extends StatelessWidget {
                 children: [
                   Text(l10n.splashSubtitle, style: textTheme.labelSmall),
                   Text(
-                    'v2.4',
+                    'v1.0.0',
                     style: AppTypography.monoMedium(scheme.onSurfaceVariant),
                   ),
                 ],

@@ -75,6 +75,35 @@ class MaintenanceViewModel extends Notifier<MaintenanceActionState> {
     }
   }
 
+  Future<bool> updateEquipment({
+    required EquipmentItem existing,
+    required String name,
+    required String brand,
+    required EquipmentStatus status,
+    DateTime? nextServiceDate,
+    String notes = '',
+  }) async {
+    state = const MaintenanceSubmitting();
+    try {
+      await ref.read(maintenanceRepositoryProvider).updateEquipment(
+            existing: existing,
+            name: name,
+            brand: brand,
+            status: status,
+            nextServiceDate: nextServiceDate,
+            notes: notes,
+          );
+      state = const MaintenanceSuccess();
+      return true;
+    } on AppException catch (e) {
+      state = MaintenanceError(e);
+      return false;
+    } catch (e) {
+      state = MaintenanceError(UnknownFailure(e.toString()));
+      return false;
+    }
+  }
+
   Future<bool> logMaintenance({
     required EquipmentItem equipment,
     required String description,

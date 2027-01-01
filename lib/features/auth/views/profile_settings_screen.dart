@@ -7,6 +7,7 @@ import '../../../core/services/preferences_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/utils/currency_formatter.dart';
 import '../../../core/widgets/el_safy_button.dart';
 import '../../../core/widgets/el_safy_card.dart';
 import '../../../core/widgets/status_badge.dart';
@@ -476,7 +477,7 @@ class ProfileSettingsScreen extends ConsumerWidget {
     );
 
     if (saved == true) {
-      final parsed = int.tryParse(ctrl.text.trim());
+      final parsed = CurrencyFormatter.parseInt(ctrl.text);
       if (parsed != null && parsed > 0) {
         await vm.updateMaxSessionMinutes(parsed);
       }

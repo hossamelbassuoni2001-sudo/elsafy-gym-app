@@ -107,6 +107,27 @@ class FakeMaintenanceRepository implements MaintenanceRepository {
   }
 
   @override
+  Future<void> updateEquipment({
+    required EquipmentItem existing,
+    required String name,
+    required String brand,
+    required EquipmentStatus status,
+    DateTime? nextServiceDate,
+    String notes = '',
+  }) async {
+    final idx = equipment.indexWhere((e) => e.id == existing.id);
+    if (idx != -1) {
+      equipment[idx] = existing.copyWith(
+        name: name,
+        brand: brand,
+        status: status,
+        nextServiceDate: nextServiceDate,
+        notes: notes,
+      );
+    }
+  }
+
+  @override
   Future<void> logMaintenance({
     required EquipmentItem equipment,
     required String description,

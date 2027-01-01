@@ -87,8 +87,8 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final l10n = AppLocalizations.of(context);
-    final amount = double.tryParse(_amountCtrl.text.trim()) ?? 0;
-    final reading = double.tryParse(_readingCtrl.text.trim());
+    final amount = CurrencyFormatter.parseNumber(_amountCtrl.text) ?? 0;
+    final reading = CurrencyFormatter.parseNumber(_readingCtrl.text);
     final vm = ref.read(expensesViewModelProvider.notifier);
 
     final ok = _editing == null
@@ -404,7 +404,8 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                                 controller: _amountCtrl,
                                 keyboardType: TextInputType.number,
                                 validator: (v) {
-                                  final parsed = double.tryParse(v ?? '');
+                                  final parsed =
+                                      CurrencyFormatter.parseNumber(v);
                                   if (parsed == null || parsed <= 0) {
                                     return l10n.errorRequiredField;
                                   }

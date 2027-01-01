@@ -83,7 +83,7 @@ class _NewSubscriptionScreenState extends ConsumerState<NewSubscriptionScreen> {
       discount: _selectedDiscount,
       level: _level,
     );
-    final parsed = double.tryParse(_amountCtrl.text.trim());
+    final parsed = CurrencyFormatter.parseNumber(_amountCtrl.text);
     final customAmount = parsed == null ? pricing.finalAmount : (parsed < 0 ? 0.0 : parsed);
     final vm = ref.read(newSubscriptionViewModelProvider.notifier);
 
@@ -282,7 +282,8 @@ class _NewSubscriptionScreenState extends ConsumerState<NewSubscriptionScreen> {
                   level: _level,
                 ).discountAmount,
                 finalTotal:
-                    (double.tryParse(_amountCtrl.text.trim()) ?? basePrice)
+                    (CurrencyFormatter.parseNumber(_amountCtrl.text) ??
+                            basePrice)
                         .clamp(0, basePrice * 10),
               ),
               const SizedBox(height: AppTheme.gutterMd),
@@ -291,7 +292,7 @@ class _NewSubscriptionScreenState extends ConsumerState<NewSubscriptionScreen> {
               TextFormField(
                 controller: _amountCtrl,
                 keyboardType: TextInputType.number,
-                validator: (v) => (double.tryParse(v ?? '') == null)
+                validator: (v) => (CurrencyFormatter.parseNumber(v) == null)
                     ? l10n.errorRequiredField
                     : null,
               ),

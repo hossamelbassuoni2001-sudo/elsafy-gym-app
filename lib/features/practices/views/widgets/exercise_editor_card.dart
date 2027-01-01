@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/el_safy_card.dart';
 import '../../data/models/practice_plan.dart';
 
@@ -19,7 +20,7 @@ class ExerciseDraft {
     final video = videoCtrl.text.trim();
     return PracticeExercise(
       name: nameCtrl.text.trim(),
-      sets: int.tryParse(setsCtrl.text.trim()) ?? 3,
+      sets: CurrencyFormatter.parseInt(setsCtrl.text) ?? 3,
       reps: repsCtrl.text.trim().isEmpty ? '10' : repsCtrl.text.trim(),
       rest: restCtrl.text.trim().isEmpty ? '60s' : restCtrl.text.trim(),
       notes: notesCtrl.text.trim(),

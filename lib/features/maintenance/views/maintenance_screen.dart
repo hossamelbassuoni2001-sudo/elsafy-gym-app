@@ -121,10 +121,78 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
     );
   }
 
+  Future<void> _showEditEquipmentDialog(EquipmentItem eq) async {
+    final l10n = AppLocalizations.of(context);
+    final nameCtrl = TextEditingController(text: eq.name);
+    final brandCtrl = TextEditingController(text: eq.brand);
+    var status = eq.status;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text(l10n.equipmentLabel),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: nameCtrl,
+                decoration: InputDecoration(labelText: l10n.equipmentNameLabel),
+              ),
+              const SizedBox(height: AppTheme.gutterSm),
+              TextField(
+                controller: brandCtrl,
+                decoration: InputDecoration(labelText: l10n.equipmentBrandLabel),
+              ),
+              const SizedBox(height: AppTheme.gutterSm),
+              DropdownButtonFormField<EquipmentStatus>(
+                isExpanded: true,
+                initialValue: status,
+                items: EquipmentStatus.values
+                    .map(
+                      (s) => DropdownMenuItem(
+                        value: s,
+                        child: Text(_statusLabel(s, l10n)),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (v) {
+                  if (v != null) setDialogState(() => status = v);
+                },
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l10n.cancel),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                final ok = await ref
+                    .read(maintenanceViewModelProvider.notifier)
+                    .updateEquipment(
+                      existing: eq,
+                      name: nameCtrl.text,
+                      brand: brandCtrl.text,
+                      status: status,
+                      nextServiceDate: eq.nextServiceDate,
+                      notes: eq.notes,
+                    );
+                if (ok && ctx.mounted) Navigator.pop(ctx);
+              },
+              child: Text(l10n.save),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Future<void> _submitLog(EquipmentItem equipment) async {
     if (!(_logFormKey.currentState?.validate() ?? false)) return;
     final l10n = AppLocalizations.of(context);
-    final cost = double.tryParse(_costCtrl.text.trim()) ?? 0;
+    final cost = CurrencyFormatter.parseNumber(_costCtrl.text) ?? 0;
 
     final ok =
         await ref.read(maintenanceViewModelProvider.notifier).logMaintenance(
@@ -197,11 +265,14 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
       body: SafeArea(
         child: equipmentAsync.when(
           loading: () => const LoadingView(),
-          error: (_, _) => ErrorView(
-            message: l10n.errorGeneric,
-            onRetry: () => ref.invalidate(equipmentListProvider),
-            retryLabel: l10n.retry,
-          ),
+          error: (err, st) {
+            debugPrint('equipmentListProvider error: $err\n$st');
+            return ErrorView(
+              message: l10n.errorGeneric,
+              onRetry: () => ref.invalidate(equipmentListProvider),
+              retryLabel: l10n.retry,
+            );
+          },
           data: (items) {
             if (items.isEmpty) {
               return Center(
@@ -269,9 +340,43 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
                           ),
                         ),
                         const SizedBox(width: AppTheme.gutterSm),
-                        StatusBadge(
-                          label: _statusLabel(eq.status, l10n),
-                          tone: _statusTone(eq.status),
+                        PopupMenuButton<EquipmentStatus>(
+                          initialValue: eq.status,
+                          onSelected: (newStatus) async {
+                            await ref
+                                .read(maintenanceViewModelProvider.notifier)
+                                .updateEquipment(
+                                  existing: eq,
+                                  name: eq.name,
+                                  brand: eq.brand,
+                                  status: newStatus,
+                                  nextServiceDate: eq.nextServiceDate,
+                                  notes: eq.notes,
+                                );
+                            if (mounted && _selected?.id == eq.id) {
+                              setState(() => _newStatus = newStatus);
+                            }
+                          },
+                          itemBuilder: (_) => EquipmentStatus.values
+                              .map(
+                                (s) => PopupMenuItem<EquipmentStatus>(
+                                  value: s,
+                                  child: Text(_statusLabel(s, l10n)),
+                                ),
+                              )
+                              .toList(),
+                          child: StatusBadge(
+                            label: _statusLabel(eq.status, l10n),
+                            tone: _statusTone(eq.status),
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => _showEditEquipmentDialog(eq),
+                          icon: Icon(
+                            Symbols.edit,
+                            size: 18,
+                            color: scheme.onSurfaceVariant,
+                          ),
                         ),
                       ],
                     ),
@@ -369,7 +474,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
                                     keyboardType: TextInputType.number,
                                     validator: (v) {
                                       final parsed =
-                                          double.tryParse(v ?? '');
+                                          CurrencyFormatter.parseNumber(v);
                                       if (parsed == null || parsed < 0) {
                                         return l10n.errorRequiredField;
                                       }
@@ -425,9 +530,6 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
                         const SizedBox(height: AppTheme.gutterXs),
                         TextFormField(
                           controller: _descCtrl,
-                          validator: (v) => (v == null || v.trim().isEmpty)
-                              ? l10n.errorRequiredField
-                              : null,
                         ),
                         if (actionState is MaintenanceError) ...[
                           const SizedBox(height: AppTheme.gutterSm),

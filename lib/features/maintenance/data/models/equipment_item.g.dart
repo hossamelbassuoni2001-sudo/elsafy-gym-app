@@ -36,6 +36,6 @@ Map<String, dynamic> _$EquipmentItemToJson(_EquipmentItem instance) =>
 
 const _$EquipmentStatusEnumMap = {
   EquipmentStatus.working: 'working',
-  EquipmentStatus.needsService: 'needsService',
-  EquipmentStatus.outOfOrder: 'outOfOrder',
+  EquipmentStatus.needsService: 'needs_service',
+  EquipmentStatus.outOfOrder: 'out_of_order',
 };
