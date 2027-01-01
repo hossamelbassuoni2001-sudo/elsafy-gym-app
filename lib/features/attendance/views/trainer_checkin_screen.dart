@@ -1,15 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
+import '../../../../core/widgets/el_safy_logo.dart';
 import '../../../../core/widgets/trainer_bottom_nav.dart';
 import '../data/models/attendance_record.dart';
 import 'managers/check_in_view_model.dart';
@@ -75,21 +76,10 @@ class _TrainerCheckInScreenState extends ConsumerState<TrainerCheckInScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
         title: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
-              ),
-              child: const Icon(
-                Icons.fitness_center_rounded,
-                size: 18,
-                color: AppColors.onAccent,
-              ),
-            ),
+            const ElSafyLogo(size: 36, borderRadius: 9999),
             const SizedBox(width: AppTheme.gutterSm),
             Expanded(
               child: Column(
@@ -107,10 +97,11 @@ class _TrainerCheckInScreenState extends ConsumerState<TrainerCheckInScreen> {
           ],
         ),
         actions: [
-          IconButton(
+          IconButton.filledTonal(
             onPressed: () => context.push(RouteNames.settings),
-            icon: const Icon(Icons.person_outline_rounded),
+            icon: const Icon(Symbols.person, size: 20),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       bottomNavigationBar: const TrainerBottomNav(currentIndex: 0),
@@ -125,8 +116,8 @@ class _TrainerCheckInScreenState extends ConsumerState<TrainerCheckInScreen> {
                   Container(
                     width: 10,
                     height: 10,
-                    decoration: const BoxDecoration(
-                      color: AppColors.success,
+                    decoration: BoxDecoration(
+                      color: AppSemanticColors.of(context).success,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -138,7 +129,7 @@ class _TrainerCheckInScreenState extends ConsumerState<TrainerCheckInScreen> {
                     ),
                   ),
                   Icon(
-                    Icons.chevron_right_rounded,
+                    Symbols.chevron_right,
                     color: scheme.onSurfaceVariant,
                   ),
                 ],

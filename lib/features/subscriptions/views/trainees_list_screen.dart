@@ -1,12 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_button.dart';
+import '../../../../core/widgets/el_safy_logo.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -29,21 +30,10 @@ class TraineesListScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
         title: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
-              ),
-              child: const Icon(
-                Icons.fitness_center_rounded,
-                size: 18,
-                color: AppColors.onAccent,
-              ),
-            ),
+            const ElSafyLogo(size: 36, borderRadius: 9999),
             const SizedBox(width: AppTheme.gutterSm),
             Expanded(
               child: Column(
@@ -61,15 +51,17 @@ class TraineesListScreen extends ConsumerWidget {
           ],
         ),
         actions: [
-          IconButton(
+          IconButton.filledTonal(
             onPressed: () => context.push(RouteNames.trainerUpgradeRequests),
             tooltip: l10n.upgradeRequestsTitle,
-            icon: const Icon(Icons.workspace_premium_outlined),
+            icon: const Icon(Symbols.workspace_premium, size: 20),
           ),
-          IconButton(
+          const SizedBox(width: 4),
+          IconButton.filledTonal(
             onPressed: () => context.push(RouteNames.settings),
-            icon: const Icon(Icons.person_outline_rounded),
+            icon: const Icon(Symbols.person, size: 20),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       bottomNavigationBar: const TrainerBottomNav(currentIndex: 1),
@@ -86,7 +78,7 @@ class TraineesListScreen extends ConsumerWidget {
                       decoration: InputDecoration(
                         hintText: l10n.searchTraineeHint,
                         prefixIcon: Icon(
-                          Icons.search_rounded,
+                          Symbols.search,
                           color: scheme.onSurfaceVariant,
                         ),
                       ),
@@ -95,7 +87,7 @@ class TraineesListScreen extends ConsumerWidget {
                   const SizedBox(width: AppTheme.gutterSm),
                   ElSafyButton(
                     label: l10n.newButton,
-                    icon: Icons.person_add_alt_1_rounded,
+                    icon: Symbols.person_add,
                     fullWidth: false,
                     onPressed: () => context.push(RouteNames.newSubscription),
                   ),
@@ -137,7 +129,7 @@ class TraineesListScreen extends ConsumerWidget {
                     if (filtered.isEmpty) {
                       return EmptyView(
                         title: l10n.noTraineesFound,
-                        icon: Icons.group_outlined,
+                        icon: Symbols.group,
                       );
                     }
                     return ListView.separated(
@@ -184,13 +176,13 @@ class _TierChip extends StatelessWidget {
       label: Text(label),
       selected: selected,
       onSelected: (_) => onTap(),
-      selectedColor: AppColors.accent,
+      selectedColor: scheme.primary,
       backgroundColor: scheme.surfaceContainer,
       labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
-            color: selected ? AppColors.onAccent : scheme.onSurfaceVariant,
+            color: selected ? scheme.onPrimary : scheme.onSurfaceVariant,
           ),
       side: BorderSide(
-        color: selected ? AppColors.accent : scheme.outlineVariant,
+        color: selected ? scheme.primary : scheme.outlineVariant,
       ),
       shape: const StadiumBorder(),
       showCheckmark: false,

@@ -6,12 +6,17 @@ import '../../../auth/views/managers/auth_view_model.dart';
 import '../../data/models/discount.dart';
 import '../../data/repositories/discount_repository.dart';
 
-final discountsProvider = StreamProvider<List<Discount>>((ref) {
+final discountsProvider = StreamProvider.autoDispose<List<Discount>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(discountRepositoryProvider).watchDiscounts();
 });
 
 final applicableDiscountsProvider =
-    StreamProvider.family<List<Discount>, TraineeLevel>((ref, level) {
+    StreamProvider.autoDispose.family<List<Discount>, TraineeLevel>(
+        (ref, level) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(discountRepositoryProvider).watchApplicableDiscounts(level);
 });
 

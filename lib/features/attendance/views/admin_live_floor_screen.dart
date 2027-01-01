@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -38,9 +38,15 @@ class _AdminLiveFloorScreenState extends ConsumerState<AdminLiveFloorScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(
+          bottom: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+        ),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,7 +134,7 @@ class _AdminLiveFloorScreenState extends ConsumerState<AdminLiveFloorScreen> {
               if (items.isEmpty)
                 EmptyView(
                   title: l10n.noOneInGym,
-                  icon: Icons.groups_outlined,
+                  icon: Symbols.groups,
                 )
               else
                 for (final r in items) ...[
@@ -163,15 +169,16 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final warning = AppSemanticColors.of(context).warning;
     return ElSafyCard(
       padding: const EdgeInsets.all(AppTheme.gutterMd),
-      borderColor: highlightWarning ? AppColors.warning : null,
+      borderColor: highlightWarning ? warning : null,
       child: Column(
         children: [
           Text(
             label,
             style: textTheme.labelSmall?.copyWith(
-              color: highlightWarning ? AppColors.warning : null,
+              color: highlightWarning ? warning : null,
             ),
             overflow: TextOverflow.ellipsis,
           ),
@@ -179,7 +186,7 @@ class _StatCard extends StatelessWidget {
           Text(
             value,
             style: textTheme.headlineSmall?.copyWith(
-              color: highlightWarning ? AppColors.warning : null,
+              color: highlightWarning ? warning : null,
             ),
           ),
         ],
@@ -211,10 +218,10 @@ class _TabPill extends StatelessWidget {
           vertical: AppTheme.gutterSm,
         ),
         decoration: BoxDecoration(
-          color: selected ? AppColors.accent : scheme.surfaceContainer,
+          color: selected ? scheme.primary : scheme.surfaceContainer,
           borderRadius: BorderRadius.circular(9999),
           border: Border.all(
-            color: selected ? AppColors.accent : scheme.outlineVariant,
+            color: selected ? scheme.primary : scheme.outlineVariant,
           ),
         ),
         alignment: Alignment.center,
@@ -222,7 +229,7 @@ class _TabPill extends StatelessWidget {
           label,
           overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: selected ? AppColors.onAccent : scheme.onSurfaceVariant,
+                color: selected ? scheme.onPrimary : scheme.onSurfaceVariant,
               ),
         ),
       ),

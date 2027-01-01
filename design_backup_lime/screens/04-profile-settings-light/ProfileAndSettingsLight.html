@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>El-Safy — Profile &amp; Settings (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div class="min-h-screen w-full max-w-md mx-auto px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-xl">
+ <div class="flex flex-col gap-gutter-xl">
+ <!-- Contextual Header -->
+ <header class="flex items-center gap-gutter-md">
+ <button
+ data-component-id="button-icon"
+ data-component-type="button"
+ data-component-variant="icon"
+ type="button"
+ aria-label="Go back"
+ class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F] transition-colors duration-state-change hover:bg-[#E3E6DD]"
+ >
+ <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+ </button>
+ <h1 id="page-title" class="font-headline text-headline-md-mobile text-[#14170F]" data-design-text-token="headline-md-mobile">Profile &amp; settings</h1>
+ </header>
+
+ <!-- Identity Block -->
+ <article
+ data-component-id="card-elevated"
+ data-component-type="card"
+ data-component-variant="elevated"
+ class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center gap-gutter-lg"
+ >
+ <div class="w-14 h-14 rounded-full bg-[#B8F200] text-[#14170F] flex items-center justify-center shrink-0">
+ <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">OA</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+ <div class="flex items-center justify-between gap-gutter-sm">
+ <h2 id="profile-name" class="font-title text-title-lg text-[#14170F] truncate" data-design-text-token="title-lg">Omar Al-Mansoor</h2>
+ <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label shrink-0">
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">VIP</span>
+ </span>
+ </div>
+ <p class="font-mono text-mono-md text-[#5C6154] tabular-nums" data-design-text-token="mono-md">+966 50 482 1920</p>
+ </div>
+ </article>
+
+ <!-- Preferences Section -->
+ <section class="flex flex-col gap-gutter-sm">
+ <h3 id="sec-prefs" class="font-label text-label-md text-[#5C6154] px-gutter-xs" data-design-text-token="label-md">Preferences</h3>
+ <div class="w-full rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] divide-y divide-[#E3E6DD]">
+ <!-- Language Row -->
+ <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-lg text-[#4A6300]" aria-hidden="true">translate</span>
+ <div class="flex flex-col">
+ <span id="lbl-language" class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Language</span>
+ <span id="sub-language" class="font-body text-body-sm text-[#5C6154]" data-design-text-token="body-sm">English (LTR)</span>
+ </div>
+ </div>
+ <div class="inline-flex items-center p-gutter-xs rounded-full bg-[#F0F2EC] border border-[#E3E6DD] shrink-0">
+ <button id="lang-en" type="button" onclick="setLang('en')" class="px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm">
+ <span data-design-text-token="label-sm">English</span>
+ </button>
+ <button id="lang-ar" type="button" onclick="setLang('ar')" class="px-gutter-md py-gutter-xs rounded-full text-[#5C6154] font-label text-label-sm">
+ <span data-design-text-token="label-sm">العربية</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- Theme Row -->
+ <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-lg text-[#4A6300]" aria-hidden="true">contrast</span>
+ <div class="flex flex-col">
+ <span id="lbl-theme" class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Theme</span>
+ <span id="sub-theme" class="font-body text-body-sm text-[#5C6154]" data-design-text-token="body-sm">Dark mode</span>
+ </div>
+ </div>
+ <div class="inline-flex items-center p-gutter-xs rounded-full bg-[#F0F2EC] border border-[#E3E6DD]">
+ <button id="theme-dark" type="button" onclick="setTheme('dark')" class="px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm">
+ <span data-design-text-token="label-sm">Dark</span>
+ </button>
+ <button id="theme-light" type="button" onclick="setTheme('light')" class="px-gutter-md py-gutter-xs rounded-full text-[#5C6154] font-label text-label-sm">
+ <span data-design-text-token="label-sm">Light</span>
+ </button>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Account Section -->
+ <section class="flex flex-col gap-gutter-sm">
+ <h3 id="sec-account" class="font-label text-label-md text-[#5C6154] px-gutter-xs" data-design-text-token="label-md">Account</h3>
+ <div class="w-full rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] divide-y divide-[#E3E6DD]">
+ <button type="button" class="w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-start hover:bg-[#F0F2EC] rounded-t-lg transition-colors duration-state-change">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-lg text-[#5C6154]" aria-hidden="true">key</span>
+ <span id="lbl-password" class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Change password</span>
+ </div>
+ <span class="material-symbols-outlined text-title-md text-[#5C6154] rtl:rotate-180" aria-hidden="true">chevron_right</span>
+ </button>
+
+ <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-lg text-[#5C6154]" aria-hidden="true">info</span>
+ <span id="lbl-version" class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">App version</span>
+ </div>
+ <span class="font-mono text-mono-md text-[#5C6154] tabular-nums" data-design-text-token="mono-md">2.4.0</span>
+ </div>
+ </div>
+ </section>
+ </div>
+
+ <!-- Destructive Action Isolated at Bottom -->
+ <footer class="pt-gutter-md">
+ <button
+ data-component-id="button-destructive"
+ data-component-type="button"
+ data-component-variant="destructive"
+ type="button"
+ class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-[#FEE2E2] text-[#7F1D1D] font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+ >
+ <span class="material-symbols-outlined text-title-md rtl:rotate-180" aria-hidden="true">logout</span>
+ <span id="lbl-logout" data-design-text-token="label-lg">Log out</span>
+ </button>
+ </footer>
+ </div>
+
+ <script>
+ function setTheme(mode) {
+ const root = document.documentElement;
+ const darkBtn = document.getElementById('theme-dark');
+ const lightBtn = document.getElementById('theme-light');
+ const sub = document.getElementById('sub-theme');
+ const active = 'px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm';
+ const idle = 'px-gutter-md py-gutter-xs rounded-full text-[#5C6154] font-label text-label-sm';
+
+ if (mode === 'dark') {
+ root.classList.add('dark');
+ darkBtn.className = active;
+ lightBtn.className = idle;
+ sub.textContent = root.lang === 'ar' ? 'الوضع الداكن' : 'Dark mode';
+ } else {
+ root.classList.remove('dark');
+ lightBtn.className = active;
+ darkBtn.className = idle;
+ sub.textContent = root.lang === 'ar' ? 'الوضع الفاتح' : 'Light mode';
+ }
+ }
+
+ const i18n = {
+ en: {
+ dir: 'ltr',
+ title: 'Profile & settings',
+ prefs: 'Preferences',
+ lang: 'Language',
+ langSub: 'English (LTR)',
+ theme: 'Theme',
+ account: 'Account',
+ pw: 'Change password',
+ ver: 'App version',
+ logout: 'Log out'
+ },
+ ar: {
+ dir: 'rtl',
+ title: 'الملف الشخصي والإعدادات',
+ prefs: 'التفضيلات',
+ lang: 'اللغة',
+ langSub: 'العربية (RTL)',
+ theme: 'المظهر',
+ account: 'الحساب',
+ pw: 'تغيير كلمة المرور',
+ ver: 'إصدار التطبيق',
+ logout: 'تسجيل الخروج'
+ }
+ };
+
+ function setLang(lang) {
+ const t = i18n[lang];
+ document.documentElement.lang = lang;
+ document.documentElement.dir = t.dir;
+ document.getElementById('page-title').textContent = t.title;
+ document.getElementById('sec-prefs').textContent = t.prefs;
+ document.getElementById('lbl-language').textContent = t.lang;
+ document.getElementById('sub-language').textContent = t.langSub;
+ document.getElementById('lbl-theme').textContent = t.theme;
+ document.getElementById('sec-account').textContent = t.account;
+ document.getElementById('lbl-password').textContent = t.pw;
+ document.getElementById('lbl-version').textContent = t.ver;
+ document.getElementById('lbl-logout').textContent = t.logout;
+
+ const isDark = document.documentElement.classList.contains('dark');
+ document.getElementById('sub-theme').textContent = lang === 'ar' ? (isDark ? 'الوضع الداكن' : 'الوضع الفاتح') : (isDark ? 'Dark mode' : 'Light mode');
+
+ const active = 'px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm';
+ const idle = 'px-gutter-md py-gutter-xs rounded-full text-[#5C6154] font-label text-label-sm';
+ document.getElementById('lang-en').className = lang === 'en' ? active : idle;
+ document.getElementById('lang-ar').className = lang === 'ar' ? active : idle;
+ }
+ </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى المدير — الصيانة (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Standard Admin App Header -->
+ <header class="sticky top-0 z-20 bg-[#F7F8F5] border-b border-[#E3E6DD] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <div class="w-9 h-9 rounded bg-[#B8F200] text-[#14170F] flex items-center justify-center shrink-0">
+ <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+ </div>
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">الصافى المدير</span>
+ <h1 class="font-headline text-headline-sm leading-snug text-[#14170F]" data-design-text-token="headline-sm">الصيانة</h1>
+ </div>
+ </div>
+
+ <div class="flex items-center gap-gutter-sm">
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 end-2 w-2 h-2 rounded-full bg-[#B8F200]"></span>
+ </button>
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الملف الشخصي والإعدادات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+ </button>
+ </div>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+ <!-- Equipment List -->
+ <section class="flex flex-col gap-gutter-md">
+ <h2 class="font-title text-title-md leading-normal text-[#14170F]" data-design-text-token="title-md">حالة الأجهزة</h2>
+
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <h3 class="font-title text-title-md leading-normal text-[#14170F]" data-design-text-token="title-md">جهاز الجري #4 · لايف فيتنس</h3>
+ <span class="font-body text-body-sm leading-normal text-[#5C6154] tabular-nums" data-design-text-token="body-sm">الصيانة القادمة: 28 يناير 2027</span>
+ </div>
+ <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-[#15803D] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">يعمل</span>
+ </article>
+
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#B45309] flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <h3 class="font-title text-title-md leading-normal text-[#14170F]" data-design-text-token="title-md">جهاز الكابل كروس أوفر #2</h3>
+ <span class="font-body text-body-sm leading-normal text-[#5C6154] tabular-nums" data-design-text-token="body-sm">الصيانة القادمة: 30 ديسمبر 2026</span>
+ </div>
+ <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-[#B45309] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">يحتاج صيانة</span>
+ </article>
+
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#B91C1C] flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <h3 class="font-title text-title-md leading-normal text-[#14170F]" data-design-text-token="title-md">جهاز دفع الأرجل #1 · هامر</h3>
+ <span class="font-body text-body-sm leading-normal text-[#5C6154]" data-design-text-token="body-sm">بانتظار استبدال مانع التسرب الهيدروليكي</span>
+ </div>
+ <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-[#B91C1C] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">خارج الخدمة</span>
+ </article>
+ </section>
+
+ <!-- Selected Equipment Service History -->
+ <section class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col gap-gutter-md">
+ <header class="flex items-center justify-between">
+ <h2 class="font-title text-title-md leading-normal text-[#14170F]" data-design-text-token="title-md">سجل الصيانة · الكابل كروس أوفر #2</h2>
+ <span class="font-label text-label-sm leading-normal text-[#B45309] tabular-nums" data-design-text-token="label-sm">مستحق خلال يومين</span>
+ </header>
+ <div class="divide-y divide-[#E3E6DD]">
+ <div class="py-gutter-sm flex items-center justify-between">
+ <div class="flex flex-col">
+ <span class="font-body text-body-md leading-normal text-[#14170F]" data-design-text-token="body-md">فحص البكرات والشد</span>
+ <span class="font-body text-body-sm leading-normal text-[#5C6154] tabular-nums" data-design-text-token="body-sm">30 سبتمبر 2026</span>
+ </div>
+ <span class="font-mono text-mono-md text-[#14170F] tabular-nums" data-design-text-token="mono-md">140 ج.م</span>
+ </div>
+ <div class="py-gutter-sm flex items-center justify-between">
+ <div class="flex flex-col">
+ <span class="font-body text-body-md leading-normal text-[#14170F]" data-design-text-token="body-md">استبدال السلك الفولاذي</span>
+ <span class="font-body text-body-sm leading-normal text-[#5C6154] tabular-nums" data-design-text-token="body-sm">14 يونيو 2026</span>
+ </div>
+ <span class="font-mono text-mono-md text-[#14170F] tabular-nums" data-design-text-token="mono-md">280 ج.م</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Log Maintenance Form -->
+ <section class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col gap-gutter-md">
+ <h2 class="font-title text-title-lg leading-normal text-[#14170F]" data-design-text-token="title-lg">تسجيل صيانة</h2>
+ <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault()">
+ <label class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#14170F]" data-design-text-token="label-md">الجهاز</span>
+ <select class="w-full px-gutter-lg py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md leading-normal focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ <option>جهاز الكابل كروس أوفر #2</option>
+ <option>جهاز دفع الأرجل #1 · هامر</option>
+ <option>جهاز الجري #4 · لايف فيتنس</option>
+ </select>
+ </label>
+ <div class="grid grid-cols-2 gap-gutter-md">
+ <label class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#14170F]" data-design-text-token="label-md">التكلفة (ج.م)</span>
+ <input type="number" inputmode="decimal" placeholder="180.00" class="w-full px-gutter-md py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md tabular-nums focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+ <label class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#14170F]" data-design-text-token="label-md">الصيانة القادمة</span>
+ <input type="date" value="2027-03-28" dir="ltr" class="w-full px-gutter-md py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-sm tabular-nums focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+ </div>
+ <label class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#14170F]" data-design-text-token="label-md">العمل المنفذ</span>
+ <input type="text" placeholder="اذكر القطع المستبدلة أو أعمال الصيانة" class="w-full px-gutter-lg py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md leading-normal focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+ <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded bg-[#B8F200] text-[#14170F] font-label text-label-lg leading-normal">
+ <span data-design-text-token="label-lg">تسجيل الصيانة</span>
+ </button>
+ </form>
+ </section>
+ </main>
+
+ <!-- Admin Bottom Navigation -->
+ <nav aria-label="التنقل الرئيسي للمدير" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E3E6DD] px-gutter-sm py-gutter-xs grid grid-cols-5">
+ <a href="#dashboard" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <svg class="w-5 h-5 my-[2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3.5" y="3.5" width="7.25" height="9.25" rx="2.25"/><rect x="13.25" y="3.5" width="7.25" height="5.5" rx="2.25"/><rect x="13.25" y="11.25" width="7.25" height="9.25" rx="2.25"/><rect x="3.5" y="15" width="7.25" height="5.5" rx="2.25"/></svg>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+ </a>
+ <a href="#members" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الأعضاء</span>
+ </a>
+ <a href="#finance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المالية</span>
+ </a>
+ <a href="#maintenance" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">build</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الصيانة</span>
+ </a>
+ <a href="#more" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المزيد</span>
+ </a>
+ </nav>
+ </div>
+</body>
+</html>

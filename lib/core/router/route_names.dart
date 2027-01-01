@@ -16,6 +16,7 @@ abstract final class RouteNames {
   static const String adminDiscounts = '/admin/discounts';
   static const String adminExpenses = '/admin/expenses';
   static const String adminMaintenance = '/admin/maintenance';
+  static const String adminMore = '/admin/more';
 
   // Trainer
   static const String trainerHome = '/trainer/home';

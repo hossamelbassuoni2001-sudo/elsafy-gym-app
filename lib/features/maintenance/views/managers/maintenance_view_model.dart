@@ -6,12 +6,18 @@ import '../../data/models/equipment_item.dart';
 import '../../data/models/maintenance_log.dart';
 import '../../data/repositories/maintenance_repository.dart';
 
-final equipmentListProvider = StreamProvider<List<EquipmentItem>>((ref) {
+final equipmentListProvider =
+    StreamProvider.autoDispose<List<EquipmentItem>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(maintenanceRepositoryProvider).watchEquipment();
 });
 
 final equipmentLogsProvider =
-    StreamProvider.family<List<MaintenanceLog>, String>((ref, equipmentId) {
+    StreamProvider.autoDispose.family<List<MaintenanceLog>, String>(
+        (ref, equipmentId) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref
       .watch(maintenanceRepositoryProvider)
       .watchLogsForEquipment(equipmentId);

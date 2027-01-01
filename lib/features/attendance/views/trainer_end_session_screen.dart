@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -30,16 +30,24 @@ class TrainerEndSessionScreen extends ConsumerWidget {
         (actionState.error as AttendanceFailure).reason ==
             AttendanceErrorCode.alreadyCheckedOut;
 
+    final semantic = AppSemanticColors.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            ref.read(presentTraineesViewModelProvider.notifier).reset();
-            context.pop();
-          },
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(
+          bottom: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
         ),
-        title: Text(l10n.endSessionTitle),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () {
+              ref.read(presentTraineesViewModelProvider.notifier).reset();
+              context.pop();
+            },
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
+        ),
+        title: Text(l10n.endSessionTitle, style: textTheme.headlineSmall),
       ),
       bottomNavigationBar: const TrainerBottomNav(currentIndex: 0),
       body: SafeArea(
@@ -54,16 +62,16 @@ class TrainerEndSessionScreen extends ConsumerWidget {
                   children: [
                     Icon(
                       isSuccess
-                          ? Icons.check_circle_rounded
+                          ? Symbols.check_circle
                           : (isAlreadyOut
-                              ? Icons.info_outline_rounded
-                              : Icons.logout_rounded),
+                              ? Symbols.info
+                              : Symbols.logout),
                       size: 48,
                       color: isSuccess
-                          ? AppColors.success
+                          ? semantic.success
                           : (isAlreadyOut
-                              ? AppColors.warning
-                              : AppColors.accent),
+                              ? semantic.warning
+                              : semantic.accentHighlight),
                     ),
                     const SizedBox(height: AppTheme.gutterMd),
                     Text(record.traineeName, style: textTheme.headlineMedium),

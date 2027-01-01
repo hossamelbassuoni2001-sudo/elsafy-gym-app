@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
 import '../../../../core/widgets/el_safy_button.dart';
@@ -75,6 +75,7 @@ class _SendNotificationScreenState
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
+    final semantic = AppSemanticColors.of(context);
     final usersAsync = ref.watch(activeNotificationRecipientsProvider);
     final sendState = ref.watch(sendNotificationViewModelProvider);
 
@@ -89,9 +90,13 @@ class _SendNotificationScreenState
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
         title: Text(l10n.sendNotificationTitle, style: textTheme.headlineSmall),
       ),
@@ -103,11 +108,11 @@ class _SendNotificationScreenState
             padding: const EdgeInsets.all(AppTheme.pageMargin),
             children: [
               ElSafyCard(
-                borderColor: AppColors.accent.withValues(alpha: 0.45),
+                borderColor: semantic.accentHighlight.withValues(alpha: 0.45),
                 child: Row(
                   children: [
-                    const Icon(Icons.info_outline_rounded,
-                        color: AppColors.accent, size: 20),
+                    Icon(Symbols.info,
+                        color: semantic.accentHighlight, size: 20),
                     const SizedBox(width: AppTheme.gutterSm),
                     Expanded(
                       child: Text(
@@ -129,6 +134,8 @@ class _SendNotificationScreenState
                     ChoiceChip(
                       label: Text(entry.$2),
                       selected: _audience == entry.$1,
+                      showCheckmark: false,
+                      shape: const StadiumBorder(),
                       onSelected: (_) {
                         setState(() {
                           _audience = entry.$1;
@@ -202,14 +209,14 @@ class _SendNotificationScreenState
                   Text(
                     l10n.toPrefix(_audienceLabel(l10n)),
                     style: textTheme.labelSmall?.copyWith(
-                      color: AppColors.accent,
+                      color: semantic.accentHighlight,
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: AppTheme.gutterXs),
               ElSafyCard(
-                borderColor: AppColors.accent,
+                borderColor: semantic.accentHighlight,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -218,8 +225,8 @@ class _SendNotificationScreenState
                         Container(
                           width: 9,
                           height: 9,
-                          decoration: const BoxDecoration(
-                            color: AppColors.accent,
+                          decoration: BoxDecoration(
+                            color: semantic.accentHighlight,
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -261,7 +268,7 @@ class _SendNotificationScreenState
               const SizedBox(height: AppTheme.gutterLg),
               ElSafyButton(
                 label: l10n.sendNotificationTitle,
-                icon: Icons.send_rounded,
+                icon: Symbols.send,
                 isLoading: sendState is SendNotificationSubmitting,
                 onPressed: _submit,
               ),

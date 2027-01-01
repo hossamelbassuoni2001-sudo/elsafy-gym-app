@@ -1,11 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
 import '../../../../core/widgets/el_safy_card.dart';
 import '../../../../core/widgets/empty_view.dart';
@@ -24,16 +25,22 @@ class AdminAttendanceReportScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).languageCode;
+    final scheme = Theme.of(context).colorScheme;
+    final semantic = AppSemanticColors.of(context);
     final dateKey = ref.watch(selectedReportDateProvider);
     final recordsAsync = ref.watch(attendanceByDateProvider(dateKey));
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
-        title: Text(l10n.attendanceReportTitle),
+        title: Text(l10n.attendanceReportTitle, style: textTheme.headlineSmall),
       ),
       bottomNavigationBar: const AdminBottomNav(currentIndex: 0),
       body: SafeArea(
@@ -60,7 +67,10 @@ class AdminAttendanceReportScreen extends ConsumerWidget {
                         children: [
                           Text(l10n.checkInsToday, style: textTheme.labelSmall),
                           Text(
-                            '${records.length}',
+                            CurrencyFormatter.formatNumber(
+                              records.length,
+                              locale: locale,
+                            ),
                             style: textTheme.headlineMedium,
                           ),
                         ],
@@ -75,7 +85,7 @@ class AdminAttendanceReportScreen extends ConsumerWidget {
                           Text(
                             avgText,
                             style: textTheme.headlineMedium?.copyWith(
-                              color: AppColors.accent,
+                              color: semantic.accentHighlight,
                             ),
                           ),
                         ],
@@ -87,7 +97,7 @@ class AdminAttendanceReportScreen extends ConsumerWidget {
                 if (records.isEmpty)
                   EmptyView(
                     title: l10n.noAttendanceForDate,
-                    icon: Icons.event_busy_outlined,
+                    icon: Symbols.event_busy,
                   )
                 else
                   for (final r in records) ...[

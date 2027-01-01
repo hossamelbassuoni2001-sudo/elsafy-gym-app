@@ -1,7 +1,7 @@
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_card.dart';
 import '../../../../core/widgets/status_badge.dart';
@@ -31,11 +31,11 @@ class TrainerCard extends StatelessWidget {
           CircleAvatar(
             radius: 22,
             backgroundColor:
-                trainer.active ? AppColors.accent : scheme.surfaceContainerHigh,
+                trainer.active ? scheme.primary : scheme.surfaceContainerHigh,
             child: Text(
               initials,
               style: textTheme.titleMedium?.copyWith(
-                color: trainer.active ? AppColors.onAccent : scheme.onSurface,
+                color: trainer.active ? scheme.onPrimary : scheme.onSurface,
               ),
             ),
           ),
@@ -68,9 +68,7 @@ class TrainerCard extends StatelessWidget {
             onPressed: onToggleActive,
             tooltip: trainer.active ? l10n.deactivate : l10n.activate,
             icon: Icon(
-              trainer.active
-                  ? Icons.person_off_outlined
-                  : Icons.person_add_alt_1_outlined,
+              trainer.active ? Symbols.person_off : Symbols.person_add,
               color: scheme.onSurfaceVariant,
             ),
           ),

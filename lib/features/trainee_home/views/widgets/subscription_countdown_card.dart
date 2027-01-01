@@ -2,7 +2,6 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_card.dart';
 
@@ -33,10 +32,11 @@ class SubscriptionCountdownCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).languageCode;
     final fmt = DateFormat.yMMMd(locale);
 
+    final semantic = AppSemanticColors.of(context);
     final progress = totalDays > 0 ? (daysLeft / totalDays).clamp(0.0, 1.0) : 0.0;
     final ringColor = isExpired
-        ? AppColors.danger
-        : (isExpiringSoon ? AppColors.warning : AppColors.accent);
+        ? semantic.danger
+        : (isExpiringSoon ? semantic.warning : semantic.accentHighlight);
 
     return ElSafyCard(
       padding: const EdgeInsets.all(AppTheme.gutterXl),

@@ -1,14 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
+import '../../../../core/widgets/el_safy_logo.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -44,23 +45,14 @@ class TraineeHomeScreen extends ConsumerWidget {
         ),
       ),
       data: (state) {
+        final scheme = Theme.of(context).colorScheme;
+        final semantic = AppSemanticColors.of(context);
         return Scaffold(
           appBar: AppBar(
+            shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
             title: Row(
               children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: AppColors.accent,
-                    borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
-                  ),
-                  child: const Icon(
-                    Icons.fitness_center_rounded,
-                    size: 18,
-                    color: AppColors.onAccent,
-                  ),
-                ),
+                const ElSafyLogo(size: 36, borderRadius: 9999),
                 const SizedBox(width: AppTheme.gutterSm),
                 Expanded(
                   child: Column(
@@ -74,18 +66,20 @@ class TraineeHomeScreen extends ConsumerWidget {
               ],
             ),
             actions: [
-              IconButton(
+              IconButton.filledTonal(
                 onPressed: () => context.push(RouteNames.notifications),
                 icon: Badge.count(
                   count: unreadCount,
                   isLabelVisible: unreadCount > 0,
-                  child: const Icon(Icons.notifications_outlined),
+                  child: const Icon(Symbols.notifications, size: 20),
                 ),
               ),
-              IconButton(
+              const SizedBox(width: 4),
+              IconButton.filledTonal(
                 onPressed: () => context.push(RouteNames.settings),
-                icon: const Icon(Icons.person_outline_rounded),
+                icon: const Icon(Symbols.person, size: 20),
               ),
+              const SizedBox(width: 8),
             ],
           ),
           bottomNavigationBar: TraineeBottomNav(
@@ -123,12 +117,12 @@ class TraineeHomeScreen extends ConsumerWidget {
                 const SizedBox(height: AppTheme.gutterMd),
                 if (state.hasActiveSession) ...[
                   ElSafyCard(
-                    borderColor: AppColors.success,
+                    borderColor: semantic.success,
                     child: Row(
                       children: [
-                        const Icon(
-                          Icons.directions_run_rounded,
-                          color: AppColors.success,
+                        Icon(
+                          Symbols.directions_run,
+                          color: semantic.success,
                         ),
                         const SizedBox(width: AppTheme.gutterMd),
                         Expanded(
@@ -149,10 +143,10 @@ class TraineeHomeScreen extends ConsumerWidget {
                 ],
                 if (state.isExpired) ...[
                   ElSafyCard(
-                    borderColor: AppColors.danger,
+                    borderColor: semantic.danger,
                     child: Row(
                       children: [
-                        const Icon(Icons.error_outline, color: AppColors.danger),
+                        Icon(Symbols.error, color: semantic.danger),
                         const SizedBox(width: AppTheme.gutterMd),
                         Expanded(
                           child: Column(
@@ -175,12 +169,12 @@ class TraineeHomeScreen extends ConsumerWidget {
                   const SizedBox(height: AppTheme.gutterMd),
                 ] else if (state.isExpiringSoon) ...[
                   ElSafyCard(
-                    borderColor: AppColors.warning,
+                    borderColor: semantic.warning,
                     child: Row(
                       children: [
-                        const Icon(
-                          Icons.warning_amber_rounded,
-                          color: AppColors.warning,
+                        Icon(
+                          Symbols.warning,
+                          color: semantic.warning,
                         ),
                         const SizedBox(width: AppTheme.gutterMd),
                         Expanded(
@@ -205,7 +199,7 @@ class TraineeHomeScreen extends ConsumerWidget {
                 ],
                 if (!state.isVip && state.pendingUpgradeRequest != null) ...[
                   ElSafyCard(
-                    borderColor: AppColors.accent,
+                    borderColor: semantic.accentHighlight,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -236,7 +230,7 @@ class TraineeHomeScreen extends ConsumerWidget {
                 ] else if (!state.isVip) ...[
                   ElSafyButton(
                     label: l10n.upgradeToVipTitle,
-                    icon: Icons.workspace_premium_outlined,
+                    icon: Symbols.workspace_premium,
                     onPressed: () => context.push(RouteNames.traineeVipBenefits),
                   ),
                   const SizedBox(height: AppTheme.gutterMd),
@@ -259,7 +253,7 @@ class TraineeHomeScreen extends ConsumerWidget {
                 if (state.recentAttendance.isEmpty)
                   EmptyView(
                     title: l10n.noAttendanceYet,
-                    icon: Icons.event_available_outlined,
+                    icon: Symbols.event_available,
                   )
                 else
                   for (final r in state.recentAttendance.take(5)) ...[
@@ -270,9 +264,9 @@ class TraineeHomeScreen extends ConsumerWidget {
                           Expanded(
                             child: Row(
                               children: [
-                                const Icon(
-                                  Icons.check_circle_outline_rounded,
-                                  color: AppColors.accent,
+                                Icon(
+                                  Symbols.check_circle,
+                                  color: semantic.accentHighlight,
                                 ),
                                 const SizedBox(width: AppTheme.gutterMd),
                                 Flexible(

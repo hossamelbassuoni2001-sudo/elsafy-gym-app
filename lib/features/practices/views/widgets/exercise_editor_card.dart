@@ -1,7 +1,7 @@
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_card.dart';
 import '../../data/models/practice_plan.dart';
@@ -65,7 +65,10 @@ class ExerciseEditorCard extends StatelessWidget {
               if (onRemove != null)
                 IconButton(
                   onPressed: onRemove,
-                  icon: const Icon(Icons.delete_outline, color: AppColors.danger),
+                  icon: Icon(
+                    Symbols.delete,
+                    color: AppSemanticColors.of(context).danger,
+                  ),
                 ),
             ],
           ),

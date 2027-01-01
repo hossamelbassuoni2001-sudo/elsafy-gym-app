@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>El-Safy Trainer — End Session (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div class="min-h-screen w-full max-w-md mx-auto flex flex-col relative overflow-hidden">
+ <!-- Dimmed Background: Currently in Gym -->
+ <div aria-hidden="true" class="flex-1 flex flex-col opacity-40 pointer-events-none select-none">
+ <header class="bg-[#F7F8F5] border-b border-[#E3E6DD] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <div class="w-10 h-10 rounded-full bg-[#F0F2EC] flex items-center justify-center">
+ <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+ </div>
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm text-[#5C6154]" data-design-text-token="label-sm">El-Safy Trainer</span>
+ <span class="font-headline text-headline-sm text-[#14170F]" data-design-text-token="headline-sm">Currently in Gym</span>
+ </div>
+ </div>
+ <span class="px-gutter-md py-gutter-xs rounded-full bg-[#15803D]/10 text-[#15803D] border border-[#15803D]/30 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14 Active</span>
+ </header>
+
+ <div class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-md">
+ <div class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#B45309]/60 flex flex-col gap-gutter-sm">
+ <div class="flex items-center justify-between">
+ <span class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Khaled Mansour</span>
+ <span class="px-gutter-sm py-0.5 rounded-full bg-[#B45309]/10 text-[#B45309] font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3h 45m</span>
+ </div>
+ <span class="font-body text-body-sm text-[#5C6154] tabular-nums" data-design-text-token="body-sm">Checked in at 06:15 · #519204</span>
+ </div>
+
+ <div class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col gap-gutter-sm">
+ <div class="flex items-center justify-between">
+ <span class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Omar Al-Qahtani</span>
+ <span class="px-gutter-sm py-0.5 rounded-full bg-[#15803D]/10 text-[#15803D] font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1h 18m</span>
+ </div>
+ <span class="font-body text-body-sm text-[#5C6154] tabular-nums" data-design-text-token="body-sm">Checked in at 08:42 · #482910</span>
+ </div>
+ </div>
+
+ <nav class="bg-[#FFFFFF] border-t border-[#E3E6DD] px-gutter-sm py-gutter-xs grid grid-cols-4">
+ <div class="flex flex-col items-center py-gutter-xs text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-lg">qr_code_scanner</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Check-in</span>
+ </div>
+ <div class="flex flex-col items-center py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg">group</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Trainees</span>
+ </div>
+ <div class="flex flex-col items-center py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg">fitness_center</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Practices</span>
+ </div>
+ <div class="flex flex-col items-center py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg">notifications</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Notifications</span>
+ </div>
+ </nav>
+ </div>
+
+ <!-- Modal Scrim + Bottom Sheet -->
+ <div role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="fixed inset-0 z-40 max-w-md mx-auto bg-black/40 backdrop-blur-sm flex flex-col justify-end">
+ <a href="../39-trainer-currently-in-gym/TrainerCurrentlyInGym.html" aria-label="Close sheet" class="flex-1 w-full"></a>
+
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-t-2xl bg-[#FFFFFF] border-t border-x border-[#E3E6DD] flex flex-col gap-gutter-lg">
+ <div class="w-12 h-1.5 rounded-full bg-[#E3E6DD] mx-auto" aria-hidden="true"></div>
+
+ <div class="flex flex-col gap-gutter-xs text-center">
+ <h1 id="sheet-title" class="font-headline text-headline-md-mobile text-[#14170F]" data-design-text-token="headline-md-mobile">End Khaled's session?</h1>
+ <p class="font-body text-body-sm text-[#5C6154]" data-design-text-token="body-sm">This will manually check the trainee out and record their session as Completed / Left.</p>
+ </div>
+
+ <div class="p-gutter-md rounded-lg bg-[#F0F2EC] border border-[#E3E6DD] flex flex-col gap-gutter-sm">
+ <div class="flex items-center justify-between gap-gutter-sm">
+ <span class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Khaled Mansour</span>
+ <span class="px-gutter-sm py-0.5 rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm" data-design-text-token="label-sm">VIP</span>
+ </div>
+ <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs border-t border-[#E3E6DD]">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm text-[#5C6154]" data-design-text-token="label-sm">Check-in</span>
+ <span class="font-mono text-mono-md text-[#14170F] tabular-nums" data-design-text-token="mono-md">06:15</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs text-end">
+ <span class="font-label text-label-sm text-[#5C6154]" data-design-text-token="label-sm">Time inside</span>
+ <span class="font-title text-title-md text-[#B45309] tabular-nums" data-design-text-token="title-md">3h 45m</span>
+ </div>
+ </div>
+ </div>
+
+ <div class="flex flex-col gap-gutter-sm">
+ <a href="../40a-trainer-end-session-success/TrainerEndSessionSuccess.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md px-gutter-lg rounded bg-[#B8F200] text-[#14170F] font-label text-label-lg flex items-center justify-center">
+ <span data-design-text-token="label-lg">End Session</span>
+ </a>
+ <a href="../39-trainer-currently-in-gym/TrainerCurrentlyInGym.html" class="w-full py-gutter-md px-gutter-lg rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-label text-label-lg flex items-center justify-center">
+ <span data-design-text-token="label-lg">Cancel</span>
+ </a>
+ </div>
+ </article>
+ </div>
+ </div>
+</body>
+</html>

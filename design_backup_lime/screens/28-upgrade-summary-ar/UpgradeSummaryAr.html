@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى المتدرب — ملخص الترقية</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col relative">
+    <!-- Dimmed Background Context (VIP Benefits) -->
+    <header class="bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md opacity-40">
+      <div class="w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+      </div>
+      <span class="font-headline text-headline-sm leading-snug" data-design-text-token="headline-sm">الترقية إلى مميز</span>
+    </header>
+
+    <div class="flex-1 px-page-margin pt-gutter-lg opacity-30 flex flex-col gap-gutter-lg" aria-hidden="true">
+      <div class="p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-accent flex flex-col items-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-accent text-on-accent flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg-mobile">workspace_premium</span>
+        </div>
+        <span class="font-headline text-headline-md-mobile leading-snug" data-design-text-token="headline-md-mobile">تدرّب بذكاء مع العضوية المميزة</span>
+      </div>
+    </div>
+
+    <!-- Modal Scrim -->
+    <div class="fixed inset-0 z-30 max-w-md mx-auto bg-dark-background/70 flex flex-col justify-end">
+      <!-- Bottom Sheet -->
+      <section role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="w-full rounded-t-2xl bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Drag Handle -->
+        <div class="w-10 h-1 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant mx-auto"></div>
+
+        <!-- Sheet Header -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h1 id="sheet-title" class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">اختر خيار الترقية</h1>
+          <a href="../27-vip-benefits-ar/VipBenefitsAr.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="إغلاق" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </a>
+        </div>
+
+        <!-- Option 1: Upgrade for remaining days -->
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="opt-remaining" type="button" onclick="selectOption('remaining')" class="w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-accent flex items-start justify-between gap-gutter-md text-start">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">الترقية للأيام المتبقية</span>
+              <span class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">ادفع فرق السعر لعدد 22 يوم متبقي</span>
+            </div>
+            <span id="radio-remaining" class="material-symbols-outlined text-title-lg text-accent shrink-0" aria-hidden="true">radio_button_checked</span>
+          </button>
+
+          <!-- Option 2: Renew as VIP -->
+          <div id="opt-renew-box" class="w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <button type="button" onclick="selectOption('renew')" class="w-full flex items-start justify-between gap-gutter-md text-start">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">التجديد كعضو مميز</span>
+                <span class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">ابدأ مدة عضوية مميزة جديدة اليوم</span>
+              </div>
+              <span id="radio-renew" class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            </button>
+
+            <!-- Duration Pills (1, 3, 6 months) -->
+            <div id="duration-pills" hidden class="grid grid-cols-3 gap-gutter-sm pt-gutter-xs">
+              <button id="dur-1" type="button" onclick="selectDuration(1)" class="py-gutter-sm rounded bg-accent text-on-accent font-label text-label-md leading-normal tabular-nums">
+                <span data-design-text-token="label-md">شهر واحد</span>
+              </button>
+              <button id="dur-3" type="button" onclick="selectDuration(3)" class="py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md leading-normal text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                <span data-design-text-token="label-md">3 أشهر</span>
+              </button>
+              <button id="dur-6" type="button" onclick="selectDuration(6)" class="py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md leading-normal text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                <span data-design-text-token="label-md">6 أشهر</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Price Breakdown -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">السعر الأصلي</span>
+            <span id="price-original" class="font-body text-body-md leading-relaxed text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="body-md">220 ج.م</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">الخصم (10%)</span>
+            <span id="price-discount" class="font-body text-body-md leading-relaxed text-success tabular-nums" data-design-text-token="body-md">-22 ج.م</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">الإجمالي للدفع في الاستقبال</span>
+            <span id="price-total" class="font-headline text-headline-md-mobile leading-snug text-accent tabular-nums" data-design-text-token="headline-md-mobile">198 ج.م</span>
+          </div>
+        </article>
+
+        <!-- Primary Action -->
+        <a href="../29-request-sent-ar/RequestSentAr.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md rounded bg-accent text-on-accent font-label text-label-lg leading-normal flex items-center justify-center">
+          <span data-design-text-token="label-lg">طلب الترقية</span>
+        </a>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let currentOption = 'remaining';
+    let currentDuration = 1;
+
+    const prices = {
+      remaining: { original: '220 ج.م', discount: '-22 ج.م', total: '198 ج.م' },
+      1: { original: '750 ج.م', discount: '-75 ج.م', total: '675 ج.م' },
+      3: { original: '2,100 ج.م', discount: '-210 ج.م', total: '1,890 ج.م' },
+      6: { original: '3,900 ج.م', discount: '-390 ج.م', total: '3,510 ج.م' }
+    };
+
+    function selectOption(opt) {
+      currentOption = opt;
+      const optRem = document.getElementById('opt-remaining');
+      const optRenew = document.getElementById('opt-renew-box');
+      const radRem = document.getElementById('radio-remaining');
+      const radRenew = document.getElementById('radio-renew');
+      const pills = document.getElementById('duration-pills');
+
+      if (opt === 'remaining') {
+        optRem.classList.add('border-accent');
+        optRem.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant');
+        optRenew.classList.remove('border-accent');
+        optRenew.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant');
+        radRem.textContent = 'radio_button_checked';
+        radRem.classList.add('text-accent');
+        radRem.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        radRenew.textContent = 'radio_button_unchecked';
+        radRenew.classList.remove('text-accent');
+        radRenew.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        pills.hidden = true;
+        updatePrices(prices.remaining);
+      } else {
+        optRenew.classList.add('border-accent');
+        optRenew.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant');
+        optRem.classList.remove('border-accent');
+        optRem.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant');
+        radRenew.textContent = 'radio_button_checked';
+        radRenew.classList.add('text-accent');
+        radRenew.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        radRem.textContent = 'radio_button_unchecked';
+        radRem.classList.remove('text-accent');
+        radRem.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        pills.hidden = false;
+        updatePrices(prices[currentDuration]);
+      }
+    }
+
+    function selectDuration(months) {
+      currentDuration = months;
+      [1, 3, 6].forEach((m) => {
+        const btn = document.getElementById('dur-' + m);
+        if (m === months) {
+          btn.className = 'py-gutter-sm rounded bg-accent text-on-accent font-label text-label-md leading-normal tabular-nums';
+        } else {
+          btn.className = 'py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md leading-normal text-light-on-surface dark:text-dark-on-surface tabular-nums';
+        }
+      });
+      if (currentOption === 'renew') {
+        updatePrices(prices[months]);
+      }
+    }
+
+    function updatePrices(p) {
+      document.getElementById('price-original').textContent = p.original;
+      document.getElementById('price-discount').textContent = p.discount;
+      document.getElementById('price-total').textContent = p.total;
+    }
+  </script>
+</body>
+</html>

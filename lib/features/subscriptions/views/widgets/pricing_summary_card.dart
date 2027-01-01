@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -27,6 +26,8 @@ class PricingSummaryCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).languageCode;
 
+    final semantic = AppSemanticColors.of(context);
+
     return ElSafyCard(
       child: Column(
         children: [
@@ -50,14 +51,14 @@ class PricingSummaryCard extends StatelessWidget {
                   child: Text(
                     discountTitle ?? l10n.discountLabel,
                     style:
-                        textTheme.bodyMedium?.copyWith(color: AppColors.success),
+                        textTheme.bodyMedium?.copyWith(color: semantic.success),
                   ),
                 ),
                 const SizedBox(width: AppTheme.gutterSm),
                 Text(
                   '-${CurrencyFormatter.formatEgp(discountAmount, locale: locale)}',
                   style: textTheme.titleMedium?.copyWith(
-                    color: AppColors.success,
+                    color: semantic.success,
                   ),
                 ),
               ],
@@ -75,7 +76,7 @@ class PricingSummaryCard extends StatelessWidget {
               Text(
                 CurrencyFormatter.formatEgp(finalTotal, locale: locale),
                 style: textTheme.headlineMedium?.copyWith(
-                  color: AppColors.accent,
+                  color: semantic.accentHighlight,
                 ),
               ),
             ],

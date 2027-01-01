@@ -12,7 +12,9 @@ final myDeletionRequestProvider = StreamProvider<DeletionRequest?>((ref) {
 });
 
 final allDeletionRequestsProvider =
-    StreamProvider<List<DeletionRequest>>((ref) {
+    StreamProvider.autoDispose<List<DeletionRequest>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(deletionRequestRepositoryProvider).watchAllRequests();
 });
 

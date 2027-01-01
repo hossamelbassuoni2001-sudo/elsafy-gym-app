@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى المتدرب — تفاصيل التمرين (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Contextual Header -->
+ <header class="sticky top-0 z-20 bg-[#F7F8F5] border-b border-[#E3E6DD] px-page-margin py-gutter-md flex items-center gap-gutter-md">
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="رجوع" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F] shrink-0">
+ <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+ </button>
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154] tabular-nums" data-design-text-token="label-sm">اليوم · 28 ديسمبر · المدرب طارق</span>
+ <h1 class="font-headline text-headline-sm leading-snug text-[#14170F]" data-design-text-token="headline-sm">تضخيم الجزء العلوي</h1>
+ </div>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+ <!-- Progress Summary -->
+ <div class="flex items-center justify-between">
+ <span class="font-label text-label-md leading-normal text-[#5C6154]" data-design-text-token="label-md">قائمة التمارين</span>
+ <span id="progress-counter" class="font-label text-label-md leading-normal text-[#4A6300] tabular-nums" data-design-text-token="label-md">1 / 4 مكتمل</span>
+ </div>
+
+ <!-- Exercise Cards -->
+ <section class="flex flex-col gap-gutter-md">
+ <!-- Exercise 1 (Checked) -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col gap-gutter-sm">
+ <div class="flex items-start justify-between gap-gutter-md">
+ <label class="flex items-center gap-gutter-md cursor-pointer flex-1">
+ <input type="checkbox" checked onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-[#E3E6DD] bg-[#F0F2EC] text-[#4A6300] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md leading-snug text-[#14170F]" data-design-text-token="title-md">ضغط دمبل مائل للأعلى</span>
+ <span class="font-body text-body-sm leading-relaxed text-[#5C6154] tabular-nums" data-design-text-token="body-sm">4 مجموعات · 10–12 تكرار · 90 ث راحة</span>
+ </div>
+ </label>
+ </div>
+ <p class="font-body text-body-sm leading-relaxed text-[#5C6154] ps-8" data-design-text-token="body-sm">تحكم في النزول لمدة 3 ثوانٍ؛ وحافظ على المرفقين بزاوية 45 درجة.</p>
+ <div class="ps-8">
+ <a href="#video-1" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-[#F0F2EC] font-label text-label-sm leading-normal text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+ <span data-design-text-token="label-sm">فيديو الأداء</span>
+ </a>
+ </div>
+ </article>
+
+ <!-- Exercise 2 -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col gap-gutter-sm">
+ <div class="flex items-start justify-between gap-gutter-md">
+ <label class="flex items-center gap-gutter-md cursor-pointer flex-1">
+ <input type="checkbox" onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-[#E3E6DD] bg-[#F0F2EC] text-[#4A6300] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md leading-snug text-[#14170F]" data-design-text-token="title-md">سحب علوي (قبضة واسعة)</span>
+ <span class="font-body text-body-sm leading-relaxed text-[#5C6154] tabular-nums" data-design-text-token="body-sm">4 مجموعات · 12 تكرار · 75 ث راحة</span>
+ </div>
+ </label>
+ </div>
+ <p class="font-body text-body-sm leading-relaxed text-[#5C6154] ps-8" data-design-text-token="body-sm">توقف لثانية واحدة عند أعلى الصدر قبل الصعود.</p>
+ <div class="ps-8">
+ <a href="#video-2" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-[#F0F2EC] font-label text-label-sm leading-normal text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+ <span data-design-text-token="label-sm">فيديو الأداء</span>
+ </a>
+ </div>
+ </article>
+
+ <!-- Exercise 3 -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col gap-gutter-sm">
+ <div class="flex items-start justify-between gap-gutter-md">
+ <label class="flex items-center gap-gutter-md cursor-pointer flex-1">
+ <input type="checkbox" onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-[#E3E6DD] bg-[#F0F2EC] text-[#4A6300] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md leading-snug text-[#14170F]" data-design-text-token="title-md">تجديف بالكابل جالساً</span>
+ <span class="font-body text-body-sm leading-relaxed text-[#5C6154] tabular-nums" data-design-text-token="body-sm">3 مجموعات · 12–15 تكرار · 60 ث راحة</span>
+ </div>
+ </label>
+ </div>
+ <p class="font-body text-body-sm leading-relaxed text-[#5C6154] ps-8" data-design-text-token="body-sm">حافظ على استقامة الجذع واضغط لوحي الكتف للخلف.</p>
+ </article>
+
+ <!-- Exercise 4 -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col gap-gutter-sm">
+ <div class="flex items-start justify-between gap-gutter-md">
+ <label class="flex items-center gap-gutter-md cursor-pointer flex-1">
+ <input type="checkbox" onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-[#E3E6DD] bg-[#F0F2EC] text-[#4A6300] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md leading-snug text-[#14170F]" data-design-text-token="title-md">رفرفة جانبية للكتف</span>
+ <span class="font-body text-body-sm leading-relaxed text-[#5C6154] tabular-nums" data-design-text-token="body-sm">3 مجموعات · 15 تكرار · 45 ث راحة</span>
+ </div>
+ </label>
+ </div>
+ </article>
+ </section>
+
+ <!-- Mark as Done CTA -->
+ <button id="mark-done-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="toggleDone()" class="w-full py-gutter-md rounded bg-[#B8F200] text-[#14170F] font-label text-label-lg leading-normal flex items-center justify-center gap-gutter-sm">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+ <span id="mark-done-text" data-design-text-token="label-lg">تحديد كمكتمل</span>
+ </button>
+ </main>
+
+ <!-- Trainee VIP Bottom Navigation (4 tabs) -->
+ <nav aria-label="تنقل المتدرب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E3E6DD] px-gutter-sm py-gutter-xs grid grid-cols-4">
+ <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+ </a>
+ <a href="#my-qr" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">رمزي</span>
+ </a>
+ <a href="#practices" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">التمارين</span>
+ </a>
+ <a href="#notifications" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الإشعارات</span>
+ </a>
+ </nav>
+ </div>
+
+ <script>
+ function updateProgress() {
+ const boxes = document.querySelectorAll('main input[type="checkbox"]');
+ const checked = Array.from(boxes).filter((b) => b.checked).length;
+ document.getElementById('progress-counter').textContent = checked + ' / ' + boxes.length + ' مكتمل';
+ }
+
+ let isDone = false;
+ function toggleDone() {
+ isDone = !isDone;
+ const btn = document.getElementById('mark-done-btn');
+ const label = document.getElementById('mark-done-text');
+ if (isDone) {
+ btn.classList.remove('bg-[#B8F200]', 'text-[#14170F]');
+ btn.classList.add('bg-[#15803D]', 'text-[#FFFFFF]');
+ label.textContent = 'مكتمل';
+ } else {
+ btn.classList.add('bg-[#B8F200]', 'text-[#14170F]');
+ btn.classList.remove('bg-[#15803D]', 'text-[#FFFFFF]');
+ label.textContent = 'تحديد كمكتمل';
+ }
+ }
+ </script>
+</body>
+</html>

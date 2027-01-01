@@ -1,16 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/cairo_time.dart';
+import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
+import '../../../../core/widgets/el_safy_logo.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -132,12 +134,12 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
 
   IconData _categoryIcon(ExpenseCategory cat) {
     return switch (cat) {
-      ExpenseCategory.electricity => Icons.bolt_rounded,
-      ExpenseCategory.water => Icons.water_drop_rounded,
-      ExpenseCategory.maintenance => Icons.build_rounded,
-      ExpenseCategory.salaries => Icons.badge_rounded,
-      ExpenseCategory.rent => Icons.apartment_rounded,
-      ExpenseCategory.other => Icons.receipt_long_rounded,
+      ExpenseCategory.electricity => Symbols.bolt,
+      ExpenseCategory.water => Symbols.water_drop,
+      ExpenseCategory.maintenance => Symbols.build,
+      ExpenseCategory.salaries => Symbols.badge,
+      ExpenseCategory.rent => Symbols.apartment,
+      ExpenseCategory.other => Symbols.receipt_long,
     };
   }
 
@@ -160,21 +162,12 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        shape: Border(
+          bottom: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+        ),
         title: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
-              ),
-              child: const Icon(
-                Icons.fitness_center_rounded,
-                size: 18,
-                color: AppColors.onAccent,
-              ),
-            ),
+            const ElSafyLogo(size: 36, borderRadius: 9999),
             const SizedBox(width: AppTheme.gutterSm),
             Expanded(
               child: Column(
@@ -188,18 +181,20 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
           ],
         ),
         actions: [
-          IconButton(
+          IconButton.filledTonal(
             onPressed: () => context.push(RouteNames.notifications),
             icon: Badge.count(
               count: unread,
               isLabelVisible: unread > 0,
-              child: const Icon(Icons.notifications_outlined),
+              child: const Icon(Symbols.notifications, size: 20),
             ),
           ),
-          IconButton(
+          const SizedBox(width: 4),
+          IconButton.filledTonal(
             onPressed: () => context.push(RouteNames.settings),
-            icon: const Icon(Icons.person_outline_rounded),
+            icon: const Icon(Symbols.person, size: 20),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       bottomNavigationBar: const AdminBottomNav(currentIndex: 2),
@@ -280,9 +275,10 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                       children: [
                         Text(l10n.expensesTitle, style: textTheme.titleMedium),
                         Text(
-                          '${total.toStringAsFixed(0)} EGP',
-                          style: textTheme.headlineSmall
-                              ?.copyWith(color: AppColors.accent),
+                          CurrencyFormatter.formatEgp(total, locale: locale),
+                          style: textTheme.headlineSmall?.copyWith(
+                            color: AppSemanticColors.of(context).accentHighlight,
+                          ),
                         ),
                       ],
                     ),
@@ -290,20 +286,21 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                     if (items.isEmpty)
                       EmptyView(
                         title: l10n.noExpensesForMonth,
-                        icon: Icons.receipt_long_outlined,
+                        icon: Symbols.receipt_long,
                       )
                     else
                       for (final e in items) ...[
                         ElSafyCard(
                           onTap: () => _startEdit(e),
                           borderColor: _editing?.id == e.id
-                              ? AppColors.accent
+                              ? AppSemanticColors.of(context).accentHighlight
                               : null,
                           child: Row(
                             children: [
                               Icon(
                                 _categoryIcon(e.category),
-                                color: AppColors.accent,
+                                color: AppSemanticColors.of(context)
+                                    .accentHighlight,
                               ),
                               const SizedBox(width: AppTheme.gutterMd),
                               Expanded(
@@ -317,9 +314,15 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                                     Text(
                                       [
                                         if (e.kwhReading != null)
-                                          '${e.kwhReading!.toStringAsFixed(0)} kWh',
+                                          CurrencyFormatter.formatKwh(
+                                            e.kwhReading!,
+                                            locale: locale,
+                                          ),
                                         if (e.m3Reading != null)
-                                          '${e.m3Reading!.toStringAsFixed(0)} m³',
+                                          CurrencyFormatter.formatM3(
+                                            e.m3Reading!,
+                                            locale: locale,
+                                          ),
                                         if (e.note.isNotEmpty) e.note,
                                         DateFormat.MMMd(locale).format(e.date),
                                       ].join(' · '),
@@ -331,7 +334,10 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                               ),
                               const SizedBox(width: AppTheme.gutterSm),
                               Text(
-                                '${e.amount.toStringAsFixed(0)} EGP',
+                                CurrencyFormatter.formatEgp(
+                                  e.amount,
+                                  locale: locale,
+                                ),
                                 style: textTheme.titleMedium,
                               ),
                             ],
@@ -418,7 +424,7 @@ class _ExpensesScreenState extends ConsumerState<ExpensesScreen> {
                               const SizedBox(height: AppTheme.gutterXs),
                               OutlinedButton.icon(
                                 onPressed: _pickDate,
-                                icon: const Icon(Icons.calendar_today_rounded,
+                                icon: const Icon(Symbols.calendar_today,
                                     size: 16),
                                 label: Text(
                                   DateFormat.yMd(locale).format(_date),

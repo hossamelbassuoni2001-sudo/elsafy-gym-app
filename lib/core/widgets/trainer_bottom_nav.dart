@@ -1,9 +1,10 @@
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../router/route_names.dart';
-import '../theme/app_colors.dart';
+import 'el_safy_bottom_nav.dart';
 
 /// Shared bottom navigation bar for Trainer screens.
 class TrainerBottomNav extends StatelessWidget {
@@ -14,13 +15,10 @@ class TrainerBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final scheme = Theme.of(context).colorScheme;
 
-    return NavigationBar(
-      selectedIndex: currentIndex,
-      backgroundColor: scheme.surfaceContainerLow,
-      indicatorColor: AppColors.accent.withValues(alpha: 0.16),
-      onDestinationSelected: (index) {
+    return ElSafyBottomNav(
+      currentIndex: currentIndex,
+      onTap: (index) {
         switch (index) {
           case 0:
             context.go(RouteNames.trainerCheckIn);
@@ -29,27 +27,14 @@ class TrainerBottomNav extends StatelessWidget {
           case 2:
             context.go(RouteNames.trainerPracticesHistory);
           case 3:
-            context.go(RouteNames.trainerTrainees);
+            context.go(RouteNames.notifications);
         }
       },
-      destinations: [
-        NavigationDestination(
-          icon: const Icon(Icons.qr_code_scanner_rounded),
-          label: l10n.navCheckIn,
-        ),
-        NavigationDestination(
-          icon: const Icon(Icons.group_outlined),
-          selectedIcon: const Icon(Icons.group_rounded, color: AppColors.accent),
-          label: l10n.navTrainees,
-        ),
-        NavigationDestination(
-          icon: const Icon(Icons.fitness_center_rounded),
-          label: l10n.navPractices,
-        ),
-        NavigationDestination(
-          icon: const Icon(Icons.notifications_outlined),
-          label: l10n.navNotifications,
-        ),
+      items: [
+        ElSafyNavItem(icon: Symbols.qr_code_scanner, label: l10n.navCheckIn),
+        ElSafyNavItem(icon: Symbols.group, label: l10n.navTrainees),
+        ElSafyNavItem(icon: Symbols.fitness_center, label: l10n.navPractices),
+        ElSafyNavItem(icon: Symbols.notifications, label: l10n.navNotifications),
       ],
     );
   }

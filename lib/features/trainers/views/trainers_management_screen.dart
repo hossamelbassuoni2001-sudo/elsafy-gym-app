@@ -1,9 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
+import '../../../core/router/route_names.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
 import '../../../../core/widgets/el_safy_button.dart';
@@ -85,11 +87,21 @@ class _TrainersManagementScreenState
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () {
+              if (context.canPop()) {
+                context.pop();
+              } else {
+                context.go(RouteNames.adminDashboard);
+              }
+            },
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
-        title: Text(l10n.trainersTitle),
+        title: Text(l10n.trainersTitle, style: textTheme.headlineSmall),
         actions: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTheme.pageMargin),
@@ -123,7 +135,7 @@ class _TrainersManagementScreenState
                 if (trainers.isEmpty) {
                   return EmptyView(
                     title: l10n.noTrainersYet,
-                    icon: Icons.badge_outlined,
+                    icon: Symbols.badge,
                   );
                 }
                 return Column(
@@ -181,7 +193,7 @@ class _TrainersManagementScreenState
                     const SizedBox(height: AppTheme.gutterLg),
                     ElSafyButton(
                       label: l10n.createTrainerAccount,
-                      icon: Icons.person_add_alt_1_rounded,
+                      icon: Symbols.person_add,
                       isLoading: actionState is TrainersActionSubmitting,
                       onPressed: _createTrainer,
                     ),

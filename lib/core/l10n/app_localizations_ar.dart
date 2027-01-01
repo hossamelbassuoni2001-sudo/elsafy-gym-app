@@ -115,10 +115,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get language => 'اللغة';
 
   @override
-  String get languageSubEn => 'الإنجليزية (LTR)';
+  String get languageSubEn => 'الإنجليزية (من اليسار لليمين)';
 
   @override
-  String get languageSubAr => 'العربية (RTL)';
+  String get languageSubAr => 'العربية (من اليمين لليسار)';
 
   @override
   String get theme => 'المظهر';
@@ -130,10 +130,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lightMode => 'الوضع الفاتح';
 
   @override
+  String get systemMode => 'تلقائي (النظام)';
+
+  @override
   String get dark => 'داكن';
 
   @override
   String get light => 'فاتح';
+
+  @override
+  String get system => 'النظام';
 
   @override
   String get account => 'الحساب';
@@ -187,6 +193,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get screenRecordingBody => 'أوقف التسجيل للمتابعة.';
 
   @override
+  String get screenshotWarningTitle => 'تم التقاط لقطة شاشة';
+
+  @override
+  String get screenshotWarningBody =>
+      'لحماية حسابك، لا تشارك لقطات الشاشة التي تحتوي على رموز QR أو رموز الدخول أو كلمات المرور المؤقتة.';
+
+  @override
   String get gymSettings => 'إعدادات الصالة';
 
   @override
@@ -220,7 +233,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navNotifications => 'الإشعارات';
 
   @override
-  String get navDashboard => 'لوحة التحكم';
+  String get navDashboard => 'الرئيسية';
 
   @override
   String get navMembers => 'الأعضاء';
@@ -1033,7 +1046,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adminSubtitle => 'إدارة الصافى';
 
   @override
-  String get dashboardTitle => 'لوحة التحكم';
+  String get dashboardTitle => 'الرئيسية';
 
   @override
   String get overviewPeriod => 'الفترة';
@@ -1136,6 +1149,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noExpensesForMonth => 'لا توجد مصروفات مسجلة لهذا الشهر';
+
+  @override
+  String get noUtilityDataForMonth =>
+      'لا توجد مصروفات كهرباء أو مياه مسجلة لهذه الفترة';
+
+  @override
+  String get vsPreviousPeriod => 'مقارنة بالفترة السابقة';
+
+  @override
+  String get notRecorded => 'غير مسجل';
 
   @override
   String get maintenanceTitle => 'الصيانة';

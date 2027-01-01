@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى جيم المدير — إدارة المدربين (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F5F5F6] text-[#121214] font-body antialiased">
+ <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Contextual Header -->
+ <header class="sticky top-0 z-20 bg-[#F5F5F6] border-b border-[#E1E2E5] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="رجوع" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F5F6] text-[#121214]">
+ <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+ </button>
+ <h1 class="font-headline text-headline-sm leading-snug text-[#121214]" data-design-text-token="headline-sm">المدربون</h1>
+ </div>
+ <span class="font-label text-label-md leading-normal text-[#55575D] tabular-nums" data-design-text-token="label-md">14 نشط</span>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+ <!-- Trainers List -->
+ <section class="flex flex-col gap-gutter-md">
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <div class="w-11 h-11 rounded-full bg-[#D71920] text-[#FFFFFF] flex items-center justify-center shrink-0">
+ <span class="font-title text-title-md" data-design-text-token="title-md">ط</span>
+ </div>
+ <div class="flex flex-col">
+ <h2 class="font-title text-title-md leading-normal text-[#121214]" data-design-text-token="title-md">المدرب طارق الزهراني</h2>
+ <span class="font-body text-body-sm leading-normal text-[#55575D]" data-design-text-token="body-sm">القوة واللياقة المميزة · الفترة الصباحية</span>
+ </div>
+ </div>
+ <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="px-gutter-md py-gutter-xs rounded-full bg-[#15803D] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">في الخدمة</span>
+ </article>
+
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <div class="w-11 h-11 rounded-full bg-[#F5F5F6] text-[#121214] flex items-center justify-center shrink-0">
+ <span class="font-title text-title-md" data-design-text-token="title-md">س</span>
+ </div>
+ <div class="flex flex-col">
+ <h2 class="font-title text-title-md leading-normal text-[#121214]" data-design-text-token="title-md">المدربة سارة المطيري</h2>
+ <span class="font-body text-body-sm leading-normal text-[#55575D]" data-design-text-token="body-sm">التحمل واللياقة · الفترة المسائية</span>
+ </div>
+ </div>
+ <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="px-gutter-md py-gutter-xs rounded-full bg-[#15803D] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">في الخدمة</span>
+ </article>
+ </section>
+
+ <!-- Add Trainer Form -->
+ <section class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex flex-col gap-gutter-md">
+ <h2 class="font-title text-title-lg leading-normal text-[#121214]" data-design-text-token="title-lg">إضافة مدرب</h2>
+ <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault()">
+ <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#121214]" data-design-text-token="label-md">الاسم الكامل</span>
+ <input type="text" placeholder="مثال: خالد العتيبي" class="w-full px-gutter-lg py-gutter-md rounded bg-[#F5F5F6] border border-[#E1E2E5] text-[#121214] font-body text-body-md leading-normal focus:outline-none focus:border-[#B51218] focus-visible:ring-2 focus-visible:ring-[#B51218]">
+ </label>
+ <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#121214]" data-design-text-token="label-md">رقم الهاتف</span>
+ <input type="tel" inputmode="numeric" dir="ltr" placeholder="+20 100 000 0000" class="w-full px-gutter-lg py-gutter-md rounded bg-[#F5F5F6] border border-[#E1E2E5] text-[#121214] font-body text-body-md text-right focus:outline-none focus:border-[#B51218] focus-visible:ring-2 focus-visible:ring-[#B51218]">
+ </label>
+ <label class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#121214]" data-design-text-token="label-md">التخصص والفترة</span>
+ <select class="w-full px-gutter-lg py-gutter-md rounded bg-[#F5F5F6] border border-[#E1E2E5] text-[#121214] font-body text-body-md leading-normal focus:outline-none focus:border-[#B51218] focus-visible:ring-2 focus-visible:ring-[#B51218]">
+ <option>القوة واللياقة المميزة · صباحي</option>
+ <option>التحمل واللياقة · مسائي</option>
+ <option>اللياقة الوظيفية · دوام كامل</option>
+ </select>
+ </label>
+ <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-[#D71920] text-[#FFFFFF] font-label text-label-lg leading-normal">
+ <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+ <span data-design-text-token="label-lg">إنشاء حساب مدرب</span>
+ </button>
+ </form>
+ </section>
+ </main>
+
+ <!-- Admin Bottom Navigation -->
+ <nav aria-label="التنقل الرئيسي للمدير" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E1E2E5] px-gutter-sm py-gutter-xs grid grid-cols-5">
+ <a href="#dashboard" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <svg class="w-5 h-5 my-[2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V19a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19v-8.5Z"/><path d="M9.5 17h5"/></svg>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+ </a>
+ <a href="#members" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الأعضاء</span>
+ </a>
+ <a href="#finance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المالية</span>
+ </a>
+ <a href="#maintenance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الصيانة</span>
+ </a>
+ <a href="#more" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#B51218]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">menu</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المزيد</span>
+ </a>
+ </nav>
+ </div>
+</body>
+</html>

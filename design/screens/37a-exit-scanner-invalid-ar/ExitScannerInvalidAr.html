@@ -1,16 +1,65 @@
 <!DOCTYPE html>
-<html lang=\"ar\" class=\"dark\">
+<html lang="ar" class="dark">
 <head>
-  <meta charset=\"UTF-8\">
-  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
-  <title>الصافى المتدرب — ماسح الخروج (رمز غير صالح)</title>
-  <script src=\"https://cdn.tailwindcss.com?plugins=forms,container-queries\"></script>\n  <script id=\"tailwind-config\" src=\"../../tailwind.config.js\"></script>
-  <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap\" rel=\"stylesheet\">
-  <link href=\"https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap\" rel=\"stylesheet\">
-  <link href=\"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block\" rel=\"stylesheet\">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى جيم المتدرب — ماسح الخروج (رمز غير صالح)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
   </style>
 </head>
-<body class=\"bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased\">
-  <div id=\"app-shell\" dir=\"rtl\" class=\"min-h-screen w-full max-w-md mx-auto flex flex-col\">\n    <header class=\"sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md\">\n      <div class=\"flex items-center gap-gutter-sm\">\n        <a href=\"../37-exit-scanner-ar/ExitScannerAr.html\" aria-label=\"العودة لماسح الخروج\" class=\"inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shrink-0\">\n          <span class=\"material-symbols-outlined text-title-lg\" aria-hidden=\"true\">arrow_forward</span>\n        </a>\n        <div class=\"flex flex-col\">\n          <span class=\"font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant\" data-design-text-token=\"label-sm\">الصافى</span>\n          <h1 class=\"font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface\" data-design-text-token=\"headline-sm\">ماسح الخروج</h1>\n        </div>\n      </div>\n\n      <span class=\"inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm leading-normal shrink-0\">\n        <span class=\"w-2 h-2 rounded-full bg-success\" aria-hidden=\"true\"></span>\n        <span data-design-text-token=\"label-sm\">داخل الجيم</span>\n      </span>\n    </header>\n\n    <main class=\"flex-1 px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-lg\">\n      <section class=\"flex-1 flex flex-col items-center justify-center gap-gutter-md\">\n        <div class=\"w-full aspect-square max-w-[320px] rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-danger/60 relative flex flex-col items-center justify-center p-gutter-xl overflow-hidden\">\n          <span class=\"absolute top-5 left-5 w-8 h-8 border-t-4 border-l-4 border-danger rounded-tl-md\"></span>\n          <span class=\"absolute top-5 right-5 w-8 h-8 border-t-4 border-r-4 border-danger rounded-tr-md\"></span>\n          <span class=\"absolute bottom-5 left-5 w-8 h-8 border-b-4 border-l-4 border-danger rounded-bl-md\"></span>\n          <span class=\"absolute bottom-5 right-5 w-8 h-8 border-b-4 border-r-4 border-danger rounded-br-md\"></span>\n\n          <div class=\"flex flex-col items-center text-center gap-gutter-sm\">\n            <div class=\"w-16 h-16 rounded-full bg-danger/15 text-danger flex items-center justify-center\">\n              <span class=\"material-symbols-outlined text-headline-md-mobile\" aria-hidden=\"true\">error</span>\n            </div>\n            <h2 class=\"font-title text-title-lg leading-snug text-light-on-surface dark:text-dark-on-surface\" data-design-text-token=\"title-lg\">رمز QR غير صالح</h2>\n            <p class=\"font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant\" data-design-text-token=\"body-sm\">هذا الرمز ليس رمز خروج صالحاً للصافى. امسح الرمز المثبت عند باب الخروج.</p>\n          </div>\n        </div>\n      </section>\n\n      <section class=\"flex flex-col gap-gutter-sm\">\n        <a href=\"../37-exit-scanner-ar/ExitScannerAr.html\" data-component-id=\"button-primary\" data-component-type=\"button\" data-component-variant=\"primary\" class=\"w-full py-gutter-md px-gutter-lg rounded bg-accent text-on-accent font-label text-label-lg leading-normal flex items-center justify-center gap-gutter-sm\">\n          <span class=\"material-symbols-outlined text-title-lg\" aria-hidden=\"true\">refresh</span>\n          <span data-design-text-token=\"label-lg\">حاول مرة أخرى</span>\n        </a>\n        <a href=\"../36-trainee-home-active-ar/TraineeHomeActiveAr.html\" class=\"w-full py-gutter-md px-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg leading-normal flex items-center justify-center\">\n          <span data-design-text-token=\"label-lg\">العودة للرئيسية</span>\n        </a>\n      </section>\n    </main>\n  </div>\n</body>\n</html>\n
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../37-exit-scanner-ar/ExitScannerAr.html" aria-label="العودة لماسح الخروج" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الصافى جيم</span>
+          <h1 class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">ماسح الخروج</h1>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm leading-normal shrink-0">
+        <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm">داخل الجيم</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <section class="flex-1 flex flex-col items-center justify-center gap-gutter-md">
+        <div class="w-full aspect-square max-w-[320px] rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-danger/60 relative flex flex-col items-center justify-center p-gutter-xl overflow-hidden">
+          <span class="absolute top-5 left-5 w-8 h-8 border-t-4 border-l-4 border-danger rounded-tl-md"></span>
+          <span class="absolute top-5 right-5 w-8 h-8 border-t-4 border-r-4 border-danger rounded-tr-md"></span>
+          <span class="absolute bottom-5 left-5 w-8 h-8 border-b-4 border-l-4 border-danger rounded-bl-md"></span>
+          <span class="absolute bottom-5 right-5 w-8 h-8 border-b-4 border-r-4 border-danger rounded-br-md"></span>
+
+          <div class="flex flex-col items-center text-center gap-gutter-sm">
+            <div class="w-16 h-16 rounded-full bg-danger/15 text-danger flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md-mobile" aria-hidden="true">error</span>
+            </div>
+            <h2 class="font-title text-title-lg leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">رمز QR غير صالح</h2>
+            <p class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">هذا الرمز ليس رمز خروج صالحاً للصافى. امسح الرمز المثبت عند باب الخروج.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-gutter-sm">
+        <a href="../37-exit-scanner-ar/ExitScannerAr.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md px-gutter-lg rounded bg-accent text-on-accent font-label text-label-lg leading-normal flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-lg">حاول مرة أخرى</span>
+        </a>
+        <a href="../36-trainee-home-active-ar/TraineeHomeActiveAr.html" class="w-full py-gutter-md px-gutter-lg rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg leading-normal flex items-center justify-center">
+          <span data-design-text-token="label-lg">العودة للرئيسية</span>
+        </a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

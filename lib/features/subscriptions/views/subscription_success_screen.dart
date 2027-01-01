@@ -1,11 +1,11 @@
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/el_safy_button.dart';
@@ -26,6 +26,7 @@ class SubscriptionSuccessScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
+    final semantic = AppSemanticColors.of(context);
     final trainee = result.trainee;
     final sub = result.subscription;
     final isVip = sub.level == TraineeLevel.vip;
@@ -36,11 +37,15 @@ class SubscriptionSuccessScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.go(RouteNames.trainerTrainees),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.go(RouteNames.trainerTrainees),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
-        title: Text(l10n.subscriptionActivated),
+        title: Text(l10n.subscriptionActivated, style: textTheme.headlineSmall),
       ),
       bottomNavigationBar: const TrainerBottomNav(currentIndex: 1),
       body: SafeArea(
@@ -52,13 +57,13 @@ class SubscriptionSuccessScreen extends StatelessWidget {
                 Container(
                   width: 48,
                   height: 48,
-                  decoration: const BoxDecoration(
-                    color: AppColors.success,
+                  decoration: BoxDecoration(
+                    color: semantic.success,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
-                    Icons.check_rounded,
-                    color: AppColors.onSuccess,
+                  child: Icon(
+                    Symbols.check,
+                    color: semantic.onSuccess,
                     size: 28,
                   ),
                 ),
@@ -100,7 +105,7 @@ class SubscriptionSuccessScreen extends StatelessWidget {
                   const SizedBox(height: AppTheme.gutterXs),
                   Text(
                     formattedCode,
-                    style: AppTypography.monoLarge(AppColors.accent),
+                    style: AppTypography.monoLarge(semantic.accentHighlight),
                   ),
                 ],
               ),
@@ -156,10 +161,10 @@ class SubscriptionSuccessScreen extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
-                      Icons.shield_outlined,
+                    Icon(
+                      Symbols.shield,
                       size: 16,
-                      color: AppColors.accent,
+                      color: semantic.accentHighlight,
                     ),
                     const SizedBox(width: AppTheme.gutterXs),
                     Flexible(

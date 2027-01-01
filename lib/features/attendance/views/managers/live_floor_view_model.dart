@@ -9,16 +9,24 @@ import '../../data/models/attendance_record.dart';
 import '../../data/repositories/attendance_repository.dart';
 import 'my_session_view_model.dart';
 
-final todayAttendanceProvider = StreamProvider<List<AttendanceRecord>>((ref) {
+final todayAttendanceProvider =
+    StreamProvider.autoDispose<List<AttendanceRecord>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(attendanceRepositoryProvider).watchToday();
 });
 
-final exitTokenProvider = StreamProvider<String>((ref) {
+final exitTokenProvider = StreamProvider.autoDispose<String>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value('');
   return ref.watch(attendanceRepositoryProvider).watchExitToken();
 });
 
 final attendanceByDateProvider =
-    StreamProvider.family<List<AttendanceRecord>, String>((ref, dateKey) {
+    StreamProvider.autoDispose.family<List<AttendanceRecord>, String>(
+        (ref, dateKey) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(attendanceRepositoryProvider).watchAttendanceByDate(dateKey);
 });
 

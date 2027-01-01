@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
 /// Primary, secondary, or destructive button styled per `design/components/button.html`.
@@ -10,6 +9,7 @@ class ElSafyButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.mirrorIconInRtl = false,
     this.isLoading = false,
     this.isDestructive = false,
     this.fullWidth = true,
@@ -18,6 +18,7 @@ class ElSafyButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final bool mirrorIconInRtl;
   final bool isLoading;
   final bool isDestructive;
   final bool fullWidth;
@@ -25,10 +26,11 @@ class ElSafyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final bgColor = isDestructive ? scheme.errorContainer : AppColors.accent;
-    final fgColor = isDestructive
-        ? scheme.onErrorContainer
-        : AppColors.onAccent;
+    final semantic = AppSemanticColors.of(context);
+    final bgColor =
+        isDestructive ? scheme.errorContainer : semantic.accentHighlight;
+    final fgColor =
+        isDestructive ? scheme.onErrorContainer : semantic.onAccentHighlight;
 
     final button = ElevatedButton(
       onPressed: isLoading ? null : onPressed,
@@ -64,7 +66,14 @@ class ElSafyButton extends StatelessWidget {
                 ),
                 if (icon != null) ...[
                   const SizedBox(width: AppTheme.gutterSm),
-                  Icon(icon, size: 18, color: fgColor),
+                  if (mirrorIconInRtl &&
+                      Directionality.of(context) == TextDirection.rtl)
+                    Transform.flip(
+                      flipX: true,
+                      child: Icon(icon, size: 18, color: fgColor),
+                    )
+                  else
+                    Icon(icon, size: 18, color: fgColor),
                 ],
               ],
             ),

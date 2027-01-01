@@ -98,7 +98,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'El-Safy'**
+  /// **'El Safy Gym'**
   String get appTitle;
 
   /// No description provided for @appTagline.
@@ -329,6 +329,12 @@ abstract class AppLocalizations {
   /// **'Light mode'**
   String get lightMode;
 
+  /// No description provided for @systemMode.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get systemMode;
+
   /// No description provided for @dark.
   ///
   /// In en, this message translates to:
@@ -340,6 +346,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Light'**
   String get light;
+
+  /// No description provided for @system.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get system;
 
   /// No description provided for @account.
   ///
@@ -442,6 +454,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop recording to continue.'**
   String get screenRecordingBody;
+
+  /// No description provided for @screenshotWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot detected'**
+  String get screenshotWarningTitle;
+
+  /// No description provided for @screenshotWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security, do not share screenshots of QR codes, access codes, or temporary passwords.'**
+  String get screenshotWarningBody;
 
   /// No description provided for @gymSettings.
   ///
@@ -2024,7 +2048,7 @@ abstract class AppLocalizations {
   /// No description provided for @adminSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'El-Safy Admin'**
+  /// **'El Safy Gym Admin'**
   String get adminSubtitle;
 
   /// No description provided for @dashboardTitle.
@@ -2230,6 +2254,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No expenses recorded for this month'**
   String get noExpensesForMonth;
+
+  /// No description provided for @noUtilityDataForMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No utility expenses recorded for this period'**
+  String get noUtilityDataForMonth;
+
+  /// No description provided for @vsPreviousPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'vs previous period'**
+  String get vsPreviousPeriod;
+
+  /// No description provided for @notRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get notRecorded;
 
   /// No description provided for @maintenanceTitle.
   ///

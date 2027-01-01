@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى جيم المدير — المتواجدون الآن (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F5F5F6] text-[#121214] font-body antialiased">
+ <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Standard Admin Header with Back -->
+ <header class="sticky top-0 z-20 bg-[#F5F5F6] border-b border-[#E1E2E5] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <a href="../05-admin-dashboard-ar/AdminDashboardAr.html" aria-label="العودة للرئيسية" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F5F6] text-[#121214] shrink-0">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+ </a>
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الصافى جيم المدير</span>
+ <h1 class="font-headline text-headline-sm leading-snug text-[#121214]" data-design-text-token="headline-sm">المتواجدون الآن</h1>
+ </div>
+ </div>
+
+ <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-[#15803D]/10 text-[#15803D] border border-[#15803D]/30 font-label text-label-sm leading-normal tabular-nums shrink-0">
+ <span class="w-2 h-2 rounded-full bg-[#15803D] animate-pulse" aria-hidden="true"></span>
+ <span data-design-text-token="label-sm">14 نشط</span>
+ </span>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+ <!-- Today's Summary Strip -->
+ <section class="grid grid-cols-3 gap-gutter-sm">
+ <article class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex flex-col gap-gutter-xs text-center">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الدخول</span>
+ <span class="font-headline text-headline-sm text-[#121214] tabular-nums" data-design-text-token="headline-sm">142</span>
+ </article>
+ <article class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex flex-col gap-gutter-xs text-center">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">غادروا</span>
+ <span class="font-headline text-headline-sm text-[#121214] tabular-nums" data-design-text-token="headline-sm">125</span>
+ </article>
+ <article class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#B45309]/40 flex flex-col gap-gutter-xs text-center">
+ <span class="font-label text-label-sm leading-normal text-[#B45309]" data-design-text-token="label-sm">لم يسجل</span>
+ <span class="font-headline text-headline-sm text-[#B45309] tabular-nums" data-design-text-token="headline-sm">3</span>
+ </article>
+ </section>
+
+ <!-- Tabs: Active in Gym / Left today -->
+ <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-[#FFFFFF] border border-[#E1E2E5]" role="tablist" aria-label="تبويبات حالة المتواجدين">
+ <button id="tab-active" type="button" onclick="setFloorTab('active')" class="py-gutter-xs rounded-full bg-[#D71920] text-[#FFFFFF] font-label text-label-md leading-normal tabular-nums">
+ <span data-design-text-token="label-md">داخل الجيم (14)</span>
+ </button>
+ <button id="tab-left" type="button" onclick="setFloorTab('left')" class="py-gutter-xs rounded-full text-[#55575D] font-label text-label-md leading-normal tabular-nums">
+ <span data-design-text-token="label-md">غادروا اليوم (128)</span>
+ </button>
+ </div>
+
+ <!-- Tab 1: Active in Gym -->
+ <section id="panel-active" class="flex flex-col gap-gutter-sm">
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#B45309]/60 flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <h2 class="font-title text-title-md leading-snug text-[#121214]" data-design-text-token="title-md">خالد منصور</h2>
+ <span class="px-gutter-sm py-0.5 rounded-full bg-[#D71920] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+ </div>
+ <span class="font-body text-body-sm leading-relaxed text-[#55575D] tabular-nums" data-design-text-token="body-sm">دخول 06:15 · بالداخل 3 س 45 د</span>
+ </div>
+ <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-[#B45309]/10 text-[#B45309] border border-[#B45309]/30 font-label text-label-sm leading-normal shrink-0">
+ <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+ <span data-design-text-token="label-sm">طويلة</span>
+ </span>
+ </article>
+
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <h2 class="font-title text-title-md leading-snug text-[#121214]" data-design-text-token="title-md">عمر القحطاني</h2>
+ <span class="px-gutter-sm py-0.5 rounded-full bg-[#D71920] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+ </div>
+ <span class="font-body text-body-sm leading-relaxed text-[#55575D] tabular-nums" data-design-text-token="body-sm">دخول 08:42 · بالداخل 1 س 18 د</span>
+ </div>
+ <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-[#15803D]/10 text-[#15803D] border border-[#15803D]/30 font-label text-label-sm leading-normal shrink-0">
+ <span class="w-1.5 h-1.5 rounded-full bg-[#15803D]" aria-hidden="true"></span>
+ <span data-design-text-token="label-sm">داخل الجيم</span>
+ </span>
+ </article>
+
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <h2 class="font-title text-title-md leading-snug text-[#121214]" data-design-text-token="title-md">يوسف عادل</h2>
+ <span class="px-gutter-sm py-0.5 rounded-full bg-[#F5F5F6] text-[#55575D] font-label text-label-sm leading-normal" data-design-text-token="label-sm">عادي</span>
+ </div>
+ <span class="font-body text-body-sm leading-relaxed text-[#55575D] tabular-nums" data-design-text-token="body-sm">دخول 09:15 · بالداخل 45 د</span>
+ </div>
+ <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-[#15803D]/10 text-[#15803D] border border-[#15803D]/30 font-label text-label-sm leading-normal shrink-0">
+ <span class="w-1.5 h-1.5 rounded-full bg-[#15803D]" aria-hidden="true"></span>
+ <span data-design-text-token="label-sm">داخل الجيم</span>
+ </span>
+ </article>
+ </section>
+
+ <!-- Tab 2: Left today -->
+ <section id="panel-left" hidden class="flex flex-col gap-gutter-sm">
+ <!-- Method: Exit QR -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex flex-col gap-gutter-sm">
+ <div class="flex items-center justify-between gap-gutter-sm">
+ <h2 class="font-title text-title-md leading-snug text-[#121214]" data-design-text-token="title-md">كريم نبيل</h2>
+ <span class="px-gutter-sm py-0.5 rounded-full bg-[#F5F5F6] text-[#55575D] border border-[#E1E2E5] font-label text-label-sm leading-normal shrink-0" data-design-text-token="label-sm">أنهى التمرين</span>
+ </div>
+ <div class="grid grid-cols-3 gap-gutter-sm text-body-sm">
+ <div class="flex flex-col items-start">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الدخول</span>
+ <span dir="ltr" class="w-fit font-mono text-mono-md text-[#121214] tabular-nums" data-design-text-token="mono-md">07:10</span>
+ </div>
+ <div class="flex flex-col items-start">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الخروج</span>
+ <span dir="ltr" class="w-fit font-mono text-mono-md text-[#121214] tabular-nums" data-design-text-token="mono-md">08:25</span>
+ </div>
+ <div class="flex flex-col items-end">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">المدة</span>
+ <span class="font-title text-title-md leading-snug text-[#121214] tabular-nums" data-design-text-token="title-md">1 س 15 د</span>
+ </div>
+ </div>
+ <div class="pt-gutter-xs border-t border-[#E1E2E5] flex items-center justify-between">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">طريقة الخروج</span>
+ <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm leading-normal text-[#B51218]" data-design-text-token="label-sm">مسح رمز الخروج</span>
+ </div>
+ </article>
+
+ <!-- Method: Ended by trainer -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex flex-col gap-gutter-sm">
+ <div class="flex items-center justify-between gap-gutter-sm">
+ <h2 class="font-title text-title-md leading-snug text-[#121214]" data-design-text-token="title-md">مصطفى حسن</h2>
+ <span class="px-gutter-sm py-0.5 rounded-full bg-[#F5F5F6] text-[#55575D] border border-[#E1E2E5] font-label text-label-sm leading-normal shrink-0" data-design-text-token="label-sm">أنهى التمرين</span>
+ </div>
+ <div class="grid grid-cols-3 gap-gutter-sm text-body-sm">
+ <div class="flex flex-col items-start">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الدخول</span>
+ <span dir="ltr" class="w-fit font-mono text-mono-md text-[#121214] tabular-nums" data-design-text-token="mono-md">07:30</span>
+ </div>
+ <div class="flex flex-col items-start">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الخروج</span>
+ <span dir="ltr" class="w-fit font-mono text-mono-md text-[#121214] tabular-nums" data-design-text-token="mono-md">09:00</span>
+ </div>
+ <div class="flex flex-col items-end">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">المدة</span>
+ <span class="font-title text-title-md leading-snug text-[#121214] tabular-nums" data-design-text-token="title-md">1 س 30 د</span>
+ </div>
+ </div>
+ <div class="pt-gutter-xs border-t border-[#E1E2E5] flex items-center justify-between">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">طريقة الخروج</span>
+ <span class="font-label text-label-sm leading-normal text-[#121214]" data-design-text-token="label-sm">أنهى الجلسة مدرب</span>
+ </div>
+ </article>
+
+ <!-- Method: Auto-closed (Missed check-out) -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#B45309]/50 flex flex-col gap-gutter-sm">
+ <div class="flex items-center justify-between gap-gutter-sm">
+ <h2 class="font-title text-title-md leading-snug text-[#121214]" data-design-text-token="title-md">إبراهيم سالم</h2>
+ <span class="px-gutter-sm py-0.5 rounded-full bg-[#B45309]/10 text-[#B45309] border border-[#B45309]/30 font-label text-label-sm leading-normal shrink-0" data-design-text-token="label-sm">لم يسجل الخروج</span>
+ </div>
+ <div class="grid grid-cols-3 gap-gutter-sm text-body-sm">
+ <div class="flex flex-col items-start">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الدخول</span>
+ <span dir="ltr" class="w-fit font-mono text-mono-md text-[#121214] tabular-nums" data-design-text-token="mono-md">05:30</span>
+ </div>
+ <div class="flex flex-col items-start">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الخروج</span>
+ <span dir="ltr" class="w-fit font-mono text-mono-md text-[#121214] tabular-nums" data-design-text-token="mono-md">09:30</span>
+ </div>
+ <div class="flex flex-col items-end">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">المدة</span>
+ <span class="font-title text-title-md leading-snug text-[#B45309] tabular-nums" data-design-text-token="title-md">4 س 00 د</span>
+ </div>
+ </div>
+ <div class="pt-gutter-xs border-t border-[#E1E2E5] flex items-center justify-between">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">طريقة الخروج</span>
+ <span class="font-label text-label-sm leading-normal text-[#B45309]" data-design-text-token="label-sm">إغلاق تلقائي</span>
+ </div>
+ </article>
+ </section>
+ </main>
+
+ <!-- Admin Bottom Navigation -->
+ <nav aria-label="التنقل الرئيسي للمدير" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E1E2E5] px-gutter-sm py-gutter-xs grid grid-cols-5">
+ <a href="../05-admin-dashboard-ar/AdminDashboardAr.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#B51218]">
+ <svg class="w-5 h-5 my-[2px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.71 2.29a1 1 0 0 0-1.42 0l-8 7.5A2 2 0 0 0 2.66 11.25V19a3 3 0 0 0 3 3h12.68a3 3 0 0 0 3-3v-7.75a2 2 0 0 0-.63-1.46l-8-7.5ZM14 18h-4a1 1 0 0 1 0-2h4a1 1 0 0 1 0 2Z"/></svg>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+ </a>
+ <a href="../06-subscriptions-list-ar/SubscriptionsListAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الأعضاء</span>
+ </a>
+ <a href="../12-expenses-ar/ExpensesAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المالية</span>
+ </a>
+ <a href="../13-maintenance-ar/MaintenanceAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الصيانة</span>
+ </a>
+ <a href="../42-admin-exit-qr-ar/AdminExitQRAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المزيد</span>
+ </a>
+ </nav>
+ </div>
+
+ <script>
+ function setFloorTab(tab) {
+ const activeBtn = document.getElementById('tab-active');
+ const leftBtn = document.getElementById('tab-left');
+ const activePanel = document.getElementById('panel-active');
+ const leftPanel = document.getElementById('panel-left');
+
+ if (tab === 'active') {
+ activeBtn.classList.add('bg-[#D71920]', 'text-[#121214]');
+ activeBtn.classList.remove('text-[#55575D]', '');
+ leftBtn.classList.remove('bg-[#D71920]', 'text-[#121214]');
+ leftBtn.classList.add('text-[#55575D]', '');
+ activePanel.hidden = false;
+ leftPanel.hidden = true;
+ } else {
+ leftBtn.classList.add('bg-[#D71920]', 'text-[#121214]');
+ leftBtn.classList.remove('text-[#55575D]', '');
+ activeBtn.classList.remove('bg-[#D71920]', 'text-[#121214]');
+ activeBtn.classList.add('text-[#55575D]', '');
+ leftPanel.hidden = false;
+ activePanel.hidden = true;
+ }
+ }
+ </script>
+</body>
+</html>

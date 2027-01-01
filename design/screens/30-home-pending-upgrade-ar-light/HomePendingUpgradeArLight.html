@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى جيم المتدرب — الرئيسية (بانتظار الترقية) (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F5F5F6] text-[#121214] font-body antialiased">
+ <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Standard Trainee App Header -->
+ <header class="sticky top-0 z-20 bg-[#F5F5F6] border-b border-[#E1E2E5] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <img src="../../images/el-safy-logo.png" alt="الصافى جيم" class="w-9 h-9 object-contain rounded-full shrink-0">
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الصافى جيم</span>
+ <h1 class="font-headline text-headline-sm leading-snug text-[#121214]" data-design-text-token="headline-sm">الرئيسية</h1>
+ </div>
+ </div>
+
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الملف الشخصي والإعدادات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F5F6] text-[#121214]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+ </button>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+ <!-- Greeting + Regular Badge -->
+ <section class="flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-body text-body-md leading-relaxed text-[#55575D]" data-design-text-token="body-md">أهلاً بعودتك،</span>
+ <h2 class="font-headline text-headline-md-mobile leading-snug text-[#121214]" data-design-text-token="headline-md-mobile">طارق الزهراني</h2>
+ </div>
+ <span data-component-id="badge-regular" data-component-type="badge" data-component-variant="status" class="px-gutter-md py-gutter-xs rounded-full bg-[#F5F5F6] border border-[#E1E2E5] font-label text-label-sm leading-normal text-[#121214] shrink-0" data-design-text-token="label-sm">عادي</span>
+ </section>
+
+ <!-- Circular Countdown Card -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex flex-col items-center gap-gutter-lg">
+ <div class="relative w-44 h-44 flex items-center justify-center">
+ <svg class="w-44 h-44 -rotate-90" viewBox="0 0 160 160" role="img" aria-label="العد التنازلي للأيام المتبقية">
+ <circle cx="80" cy="80" r="68" fill="none" stroke="currentColor" stroke-width="12" class="text-[#E1E2E5]"/>
+ <circle cx="80" cy="80" r="68" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="427.26" stroke-dashoffset="114" class="text-[#B51218]"/>
+ </svg>
+ <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+ <span class="font-display text-display-lg-mobile text-[#121214] tabular-nums" data-design-text-token="display-lg-mobile">22</span>
+ <span class="font-label text-label-md leading-normal text-[#55575D]" data-design-text-token="label-md">الأيام المتبقية</span>
+ </div>
+ </div>
+
+ <!-- Start and End Dates -->
+ <div class="w-full pt-gutter-md border-t border-[#E1E2E5] grid grid-cols-2 gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">تاريخ البدء</span>
+ <span class="font-title text-title-md leading-snug text-[#121214] tabular-nums" data-design-text-token="title-md">20 ديسمبر 2026</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs text-end">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">تاريخ الانتهاء</span>
+ <span class="font-title text-title-md leading-snug text-[#121214] tabular-nums" data-design-text-token="title-md">19 يناير 2027</span>
+ </div>
+ </div>
+ </article>
+
+ <!-- VIP Upgrade Pending Card (Tappable) -->
+ <a href="../29-request-sent-ar/RequestSentAr.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-dashed border-[#B45309] flex items-center justify-between gap-gutter-md text-start">
+ <div class="flex items-center gap-gutter-md">
+ <div class="w-10 h-10 rounded-full bg-[#B45309] text-[#FFFFFF] flex items-center justify-center shrink-0">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md leading-snug text-[#121214]" data-design-text-token="title-md">الترقية إلى مميز قيد الانتظار</span>
+ <span class="font-body text-body-sm leading-relaxed text-[#55575D] tabular-nums" data-design-text-token="body-sm">الرمز: <strong dir="ltr" class="font-mono text-[#B51218]">739 412</strong> · 198 ج.م في الاستقبال</span>
+ </div>
+ </div>
+ <span class="material-symbols-outlined text-title-lg text-[#55575D] rtl:rotate-180 shrink-0" aria-hidden="true">chevron_right</span>
+ </a>
+
+ <!-- Recent Attendance -->
+ <section class="flex flex-col gap-gutter-md">
+ <div class="flex items-center justify-between">
+ <h3 class="font-title text-title-lg leading-snug text-[#121214]" data-design-text-token="title-lg">الحضور الأخير</h3>
+ <span class="font-label text-label-sm leading-normal text-[#55575D] tabular-nums" data-design-text-token="label-sm">6 زيارات هذا الشهر</span>
+ </div>
+
+ <div class="flex flex-col gap-gutter-sm">
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <div class="w-10 h-10 rounded-full bg-[#F5F5F6] flex items-center justify-center text-[#B51218] shrink-0">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md leading-snug text-[#121214]" data-design-text-token="title-md">27 ديسمبر 2026</span>
+ <span class="font-body text-body-sm leading-relaxed text-[#55575D]" data-design-text-token="body-sm">تم التسجيل بواسطة المدرب سامي</span>
+ </div>
+ </div>
+ <span dir="ltr" class="font-mono text-mono-md text-[#121214] tabular-nums" data-design-text-token="mono-md">19:10</span>
+ </article>
+ </div>
+ </section>
+ </main>
+
+ <!-- Trainee Regular Bottom Navigation (3 tabs) -->
+ <nav aria-label="تنقل المتدرب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E1E2E5] px-gutter-sm py-gutter-xs grid grid-cols-3">
+ <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#B51218]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+ </a>
+ <a href="../23-trainee-qr-ar/MyQRAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">رمزي</span>
+ </a>
+ <a href="../03-notifications-ar/NotificationsListAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الإشعارات</span>
+ </a>
+ </nav>
+ </div>
+</body>
+</html>

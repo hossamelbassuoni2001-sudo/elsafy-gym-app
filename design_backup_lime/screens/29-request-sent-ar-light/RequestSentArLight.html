@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى المتدرب — تم إرسال الطلب (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Contextual Header -->
+ <header class="sticky top-0 z-20 bg-[#F7F8F5] border-b border-[#E3E6DD] px-page-margin py-gutter-md flex items-center gap-gutter-md">
+ <a href="../30-home-pending-upgrade-ar/HomePendingUpgradeAr.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="رجوع" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F] shrink-0">
+ <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+ </a>
+ <h1 class="font-headline text-headline-sm leading-snug text-[#14170F]" data-design-text-token="headline-sm">طلب الترقية</h1>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col justify-center gap-gutter-lg">
+ <!-- Status Header -->
+ <div class="flex flex-col items-center text-center gap-gutter-sm">
+ <span data-component-id="badge-pending" data-component-type="badge" data-component-variant="status" class="px-gutter-md py-gutter-xs rounded-full bg-[#B45309] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">بانتظار الدفع</span>
+ <h2 class="font-headline text-headline-md-mobile leading-snug text-[#14170F]" data-design-text-token="headline-md-mobile">أظهر هذا الرمز في الاستقبال</h2>
+ <p class="font-body text-body-md leading-relaxed text-[#5C6154]" data-design-text-token="body-md">سيؤكد المدرب أو موظف الاستقبال دفعتك ويفعّل العضوية المميزة.</p>
+ </div>
+
+ <!-- 6-Digit Request Code & Amount Card -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col items-center gap-gutter-lg">
+ <div class="flex flex-col items-center gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">رمز الطلب</span>
+ <span dir="ltr" class="font-mono text-mono-lg text-[#4A6300] tabular-nums" data-design-text-token="mono-lg">739 412</span>
+ </div>
+
+ <div class="w-full pt-gutter-md border-t border-[#E3E6DD] flex items-center justify-between">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">الخيار المحدد</span>
+ <span class="font-title text-title-md leading-snug text-[#14170F] tabular-nums" data-design-text-token="title-md">الأيام المتبقية 22 يوم</span>
+ </div>
+ <div class="flex flex-col items-end gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">المبلغ المطلوب</span>
+ <span class="font-headline text-headline-md-mobile leading-snug text-[#14170F] tabular-nums" data-design-text-token="headline-md-mobile">198 ج.م</span>
+ </div>
+ </div>
+ </article>
+
+ <!-- Secondary Cancel Action -->
+ <a href="../26-trainee-home-regular-ar/TraineeHomeRegularAr.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] font-label text-label-lg leading-normal text-[#14170F] flex items-center justify-center">
+ <span data-design-text-token="label-lg">إلغاء الطلب</span>
+ </a>
+ </main>
+
+ <!-- Trainee Regular Bottom Navigation (3 tabs) -->
+ <nav aria-label="تنقل المتدرب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E3E6DD] px-gutter-sm py-gutter-xs grid grid-cols-3">
+ <a href="../30-home-pending-upgrade-ar/HomePendingUpgradeAr.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+ </a>
+ <a href="../23-trainee-qr-ar/MyQRAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">رمزي</span>
+ </a>
+ <a href="../03-notifications-ar/NotificationsListAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الإشعارات</span>
+ </a>
+ </nav>
+ </div>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>El-Safy Trainee — Home (VIP) (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Standard Trainee App Header -->
+ <header class="sticky top-0 z-20 bg-[#F7F8F5] border-b border-[#E3E6DD] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <div class="w-9 h-9 rounded bg-[#B8F200] text-[#14170F] flex items-center justify-center shrink-0">
+ <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+ </div>
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm text-[#5C6154]" data-design-text-token="label-sm">El-Safy</span>
+ <h1 class="font-headline text-headline-sm text-[#14170F]" data-design-text-token="headline-sm">Home</h1>
+ </div>
+ </div>
+
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Profile and settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#FFFFFF] border border-[#E3E6DD] text-[#14170F]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+ </button>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+ <!-- Greeting + Level Badge -->
+ <section class="flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-body text-body-md text-[#5C6154]" data-design-text-token="body-md">Welcome back,</span>
+ <h2 class="font-headline text-headline-md-mobile text-[#14170F]" data-design-text-token="headline-md-mobile">Omar Al-Qahtani</h2>
+ </div>
+ <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm shrink-0" data-design-text-token="label-sm">VIP</span>
+ </section>
+
+ <!-- Subscription State Preview Switcher (Active / < 7 Days Warning / Expired) -->
+ <div class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-full bg-[#FFFFFF] border border-[#E3E6DD]" role="tablist" aria-label="Subscription state preview">
+ <button id="tab-active" type="button" onclick="setHomeState('active')" class="py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm">
+ <span data-design-text-token="label-sm">Active</span>
+ </button>
+ <button id="tab-warning" type="button" onclick="setHomeState('warning')" class="py-gutter-xs rounded-full text-[#5C6154] font-label text-label-sm">
+ <span data-design-text-token="label-sm">&lt; 7 days</span>
+ </button>
+ <button id="tab-expired" type="button" onclick="setHomeState('expired')" class="py-gutter-xs rounded-full text-[#5C6154] font-label text-label-sm">
+ <span data-design-text-token="label-sm">Expired</span>
+ </button>
+ </div>
+
+ <!-- Warning Banner (< 7 days) -->
+ <div id="banner-warning" hidden class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#B45309] flex items-center gap-gutter-md">
+ <div class="w-10 h-10 rounded-full bg-[#B45309] text-[#FFFFFF] flex items-center justify-center shrink-0">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Expiring soon</span>
+ <span class="font-body text-body-sm text-[#5C6154]" data-design-text-token="body-sm">4 days left. Renew at reception to keep VIP access.</span>
+ </div>
+ </div>
+
+ <!-- Expired Banner -->
+ <div id="banner-expired" hidden class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#B91C1C] flex items-center gap-gutter-md">
+ <div class="w-10 h-10 rounded-full bg-[#B91C1C] text-[#FFFFFF] flex items-center justify-center shrink-0">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">error</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Subscription expired</span>
+ <span class="font-body text-body-sm text-[#5C6154]" data-design-text-token="body-sm">Your plan ended on Dec 24. Visit reception to renew.</span>
+ </div>
+ </div>
+
+ <!-- Circular Countdown Card -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col items-center gap-gutter-lg">
+ <div class="relative w-44 h-44 flex items-center justify-center">
+ <svg class="w-44 h-44 -rotate-90" viewBox="0 0 160 160" role="img" aria-label="Days remaining countdown">
+ <circle cx="80" cy="80" r="68" fill="none" stroke="currentColor" stroke-width="12" class="text-[#E3E6DD]"/>
+ <circle id="ring-progress" cx="80" cy="80" r="68" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-dasharray="427.26" stroke-dashoffset="106.8" class="text-[#B8F200]"/>
+ </svg>
+ <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+ <span id="days-count" class="font-display text-display-lg-mobile text-[#14170F] tabular-nums" data-design-text-token="display-lg-mobile">68</span>
+ <span id="days-label" class="font-label text-label-md text-[#5C6154]" data-design-text-token="label-md">days left</span>
+ </div>
+ </div>
+
+ <!-- Start and End Dates -->
+ <div class="w-full pt-gutter-md border-t border-[#E3E6DD] grid grid-cols-2 gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm text-[#5C6154]" data-design-text-token="label-sm">Start date</span>
+ <span class="font-title text-title-md text-[#14170F] tabular-nums" data-design-text-token="title-md">Oct 15, 2026</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs text-end">
+ <span class="font-label text-label-sm text-[#5C6154]" data-design-text-token="label-sm">End date</span>
+ <span id="end-date" class="font-title text-title-md text-[#14170F] tabular-nums" data-design-text-token="title-md">Jan 13, 2027</span>
+ </div>
+ </div>
+ </article>
+
+ <!-- Recent Attendance -->
+ <section class="flex flex-col gap-gutter-md">
+ <div class="flex items-center justify-between">
+ <h3 class="font-title text-title-lg text-[#14170F]" data-design-text-token="title-lg">Recent attendance</h3>
+ <span class="font-label text-label-sm text-[#5C6154] tabular-nums" data-design-text-token="label-sm">18 visits this month</span>
+ </div>
+
+ <div class="flex flex-col gap-gutter-sm">
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <div class="w-10 h-10 rounded-full bg-[#F7F8F5] border border-[#E3E6DD] flex items-center justify-center text-[#4A6300] shrink-0">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Today, Dec 28</span>
+ <span class="font-body text-body-sm text-[#5C6154]" data-design-text-token="body-sm">Checked in by Coach Tariq</span>
+ </div>
+ </div>
+ <span class="font-mono text-mono-md text-[#14170F] tabular-nums" data-design-text-token="mono-md">08:42</span>
+ </article>
+
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <div class="w-10 h-10 rounded-full bg-[#F7F8F5] border border-[#E3E6DD] flex items-center justify-center text-[#4A6300] shrink-0">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Dec 26, 2026</span>
+ <span class="font-body text-body-sm text-[#5C6154]" data-design-text-token="body-sm">Checked in by Coach Sami</span>
+ </div>
+ </div>
+ <span class="font-mono text-mono-md text-[#14170F] tabular-nums" data-design-text-token="mono-md">17:15</span>
+ </article>
+
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <div class="w-10 h-10 rounded-full bg-[#F7F8F5] border border-[#E3E6DD] flex items-center justify-center text-[#4A6300] shrink-0">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-title text-title-md text-[#14170F]" data-design-text-token="title-md">Dec 24, 2026</span>
+ <span class="font-body text-body-sm text-[#5C6154]" data-design-text-token="body-sm">Checked in by Coach Tariq</span>
+ </div>
+ </div>
+ <span class="font-mono text-mono-md text-[#14170F] tabular-nums" data-design-text-token="mono-md">18:05</span>
+ </article>
+ </div>
+ </section>
+ </main>
+
+ <!-- Trainee VIP Bottom Navigation (4 tabs) -->
+ <nav aria-label="Trainee navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E3E6DD] px-gutter-sm py-gutter-xs grid grid-cols-4">
+ <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+ </a>
+ <a href="#my-qr" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">My QR</span>
+ </a>
+ <a href="#practices" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Practices</span>
+ </a>
+ <a href="#notifications" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Notifications</span>
+ </a>
+ </nav>
+ </div>
+
+ <script>
+ function setHomeState(state) {
+ const states = ['active', 'warning', 'expired'];
+ const activeClasses = ['bg-[#B8F200]', 'text-[#14170F]'];
+ const idleClasses = ['text-[#5C6154]'];
+
+ states.forEach((key) => {
+ const tab = document.getElementById('tab-' + key);
+ if (key === state) {
+ tab.classList.add(...activeClasses);
+ tab.classList.remove(...idleClasses);
+ } else {
+ tab.classList.remove(...activeClasses);
+ tab.classList.add(...idleClasses);
+ }
+ });
+
+ const bannerWarning = document.getElementById('banner-warning');
+ const bannerExpired = document.getElementById('banner-expired');
+ const ring = document.getElementById('ring-progress');
+ const daysCount = document.getElementById('days-count');
+ const daysLabel = document.getElementById('days-label');
+ const endDate = document.getElementById('end-date');
+
+ ring.classList.remove('text-[#B8F200]', 'text-[#B45309]', 'text-[#B91C1C]');
+
+ if (state === 'active') {
+ bannerWarning.hidden = true;
+ bannerExpired.hidden = true;
+ ring.classList.add('text-[#B8F200]');
+ ring.setAttribute('stroke-dashoffset', '106.8');
+ daysCount.textContent = '68';
+ daysLabel.textContent = 'days left';
+ endDate.textContent = 'Jan 13, 2027';
+ } else if (state === 'warning') {
+ bannerWarning.hidden = false;
+ bannerExpired.hidden = true;
+ ring.classList.add('text-[#B45309]');
+ ring.setAttribute('stroke-dashoffset', '390');
+ daysCount.textContent = '4';
+ daysLabel.textContent = 'days left';
+ endDate.textContent = 'Jan 01, 2027';
+ } else {
+ bannerWarning.hidden = true;
+ bannerExpired.hidden = false;
+ ring.classList.add('text-[#B91C1C]');
+ ring.setAttribute('stroke-dashoffset', '427.26');
+ daysCount.textContent = '0';
+ daysLabel.textContent = 'expired';
+ endDate.textContent = 'Dec 24, 2026';
+ }
+ }
+ </script>
+</body>
+</html>

@@ -8,7 +8,10 @@ import '../../data/models/attendance_record.dart';
 import '../../data/repositories/attendance_repository.dart';
 import 'my_session_view_model.dart';
 
-final activeAttendanceProvider = StreamProvider<List<AttendanceRecord>>((ref) {
+final activeAttendanceProvider =
+    StreamProvider.autoDispose<List<AttendanceRecord>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(attendanceRepositoryProvider).watchActive();
 });
 

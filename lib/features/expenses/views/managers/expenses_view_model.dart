@@ -54,7 +54,9 @@ final expensesFilterProvider =
   ExpensesFilterNotifier.new,
 );
 
-final monthlyExpensesProvider = StreamProvider<List<Expense>>((ref) {
+final monthlyExpensesProvider = StreamProvider.autoDispose<List<Expense>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   final filter = ref.watch(expensesFilterProvider);
   return ref
       .watch(expenseRepositoryProvider)

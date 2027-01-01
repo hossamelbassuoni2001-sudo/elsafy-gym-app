@@ -1,12 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
+import '../../../../core/widgets/el_safy_logo.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -28,27 +29,16 @@ class SubscriptionsListScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
         title: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
-              ),
-              child: const Icon(
-                Icons.fitness_center_rounded,
-                size: 18,
-                color: AppColors.onAccent,
-              ),
-            ),
+            const ElSafyLogo(size: 36, borderRadius: 9999),
             const SizedBox(width: AppTheme.gutterSm),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(l10n.roleAdmin, style: textTheme.labelSmall),
+                  Text(l10n.adminSubtitle, style: textTheme.labelSmall),
                   Text(
                     l10n.subscriptionsTitle,
                     style: textTheme.headlineSmall,
@@ -60,10 +50,16 @@ class SubscriptionsListScreen extends ConsumerWidget {
           ],
         ),
         actions: [
-          IconButton(
-            onPressed: () => context.push(RouteNames.settings),
-            icon: const Icon(Icons.person_outline_rounded),
+          IconButton.filledTonal(
+            onPressed: () => context.push(RouteNames.notifications),
+            icon: const Icon(Symbols.notifications, size: 20),
           ),
+          const SizedBox(width: 4),
+          IconButton.filledTonal(
+            onPressed: () => context.push(RouteNames.settings),
+            icon: const Icon(Symbols.person, size: 20),
+          ),
+          const SizedBox(width: 8),
         ],
       ),
       bottomNavigationBar: const AdminBottomNav(currentIndex: 1),
@@ -77,7 +73,7 @@ class SubscriptionsListScreen extends ConsumerWidget {
                 decoration: InputDecoration(
                   hintText: l10n.searchSubscriptionsHint,
                   prefixIcon: Icon(
-                    Icons.search_rounded,
+                    Symbols.search,
                     color: scheme.onSurfaceVariant,
                   ),
                 ),
@@ -99,16 +95,16 @@ class SubscriptionsListScreen extends ConsumerWidget {
                         label: Text(entry.$2),
                         selected: filterState.filter == entry.$1,
                         onSelected: (_) => filterVm.setFilter(entry.$1),
-                        selectedColor: AppColors.accent,
+                        selectedColor: scheme.primary,
                         backgroundColor: scheme.surfaceContainer,
                         labelStyle: textTheme.labelMedium?.copyWith(
                           color: filterState.filter == entry.$1
-                              ? AppColors.onAccent
+                              ? scheme.onPrimary
                               : scheme.onSurfaceVariant,
                         ),
                         side: BorderSide(
                           color: filterState.filter == entry.$1
-                              ? AppColors.accent
+                              ? scheme.primary
                               : scheme.outlineVariant,
                         ),
                         shape: const StadiumBorder(),
@@ -133,7 +129,7 @@ class SubscriptionsListScreen extends ConsumerWidget {
                     if (filtered.isEmpty) {
                       return EmptyView(
                         title: l10n.noSubscriptionsFound,
-                        icon: Icons.receipt_long_outlined,
+                        icon: Symbols.receipt_long,
                       );
                     }
                     return ListView.separated(

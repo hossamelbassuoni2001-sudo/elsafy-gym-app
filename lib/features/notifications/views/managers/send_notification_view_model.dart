@@ -6,7 +6,10 @@ import '../../../auth/views/managers/auth_view_model.dart';
 import '../../data/models/app_notification.dart';
 import '../../data/repositories/notification_repository.dart';
 
-final activeNotificationRecipientsProvider = StreamProvider<List<AppUser>>((ref) {
+final activeNotificationRecipientsProvider =
+    StreamProvider.autoDispose<List<AppUser>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(notificationRepositoryProvider).watchAllActiveUsers();
 });
 

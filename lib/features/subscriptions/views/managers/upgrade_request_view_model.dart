@@ -6,7 +6,9 @@ import '../../data/models/upgrade_request.dart';
 import '../../data/repositories/upgrade_request_repository.dart';
 
 final pendingUpgradeRequestsProvider =
-    StreamProvider<List<UpgradeRequest>>((ref) {
+    StreamProvider.autoDispose<List<UpgradeRequest>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(upgradeRequestRepositoryProvider).watchPendingRequests();
 });
 

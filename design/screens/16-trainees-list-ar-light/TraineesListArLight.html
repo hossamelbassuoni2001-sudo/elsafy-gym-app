@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى جيم المدرب — قائمة المتدربين (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F5F5F6] text-[#121214] font-body antialiased">
+ <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Standard Trainer App Header -->
+ <header class="sticky top-0 z-20 bg-[#F5F5F6] border-b border-[#E1E2E5] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <img src="../../images/el-safy-logo.png" alt="الصافى جيم" class="w-9 h-9 object-contain rounded-full shrink-0">
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm leading-normal text-[#55575D]" data-design-text-token="label-sm">الصافى جيم المدرب</span>
+ <h1 class="font-headline text-headline-sm leading-snug text-[#121214]" data-design-text-token="headline-sm">المتدربون</h1>
+ </div>
+ </div>
+
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الملف الشخصي والإعدادات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F5F6] text-[#121214]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+ </button>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+ <!-- Search + Add New Subscription CTA -->
+ <div class="flex items-center gap-gutter-sm">
+ <div class="relative flex-1 flex items-center">
+ <span class="material-symbols-outlined absolute start-gutter-lg text-[#55575D] text-title-md pointer-events-none" aria-hidden="true">search</span>
+ <input id="trainee-search" type="search" oninput="filterTrainees()" placeholder="ابحث عن متدرب..." class="w-full ps-11 pe-gutter-lg py-gutter-md rounded bg-[#F5F5F6] border border-[#E1E2E5] text-[#121214] font-body text-body-md leading-normal focus:outline-none focus:border-[#B51218] focus-visible:ring-2 focus-visible:ring-[#B51218]">
+ </div>
+ <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-[#D71920] text-[#FFFFFF] font-label text-label-md leading-normal">
+ <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+ <span data-design-text-token="label-md">جديد</span>
+ </button>
+ </div>
+
+ <!-- Regular / VIP Filter -->
+ <div class="flex items-center gap-gutter-sm" role="group" aria-label="تصفية حسب الفئة">
+ <button type="button" data-tier="all" onclick="setTierFilter('all')" class="tier-chip px-gutter-lg py-gutter-xs rounded-full bg-[#D71920] text-[#FFFFFF] font-label text-label-md leading-normal">
+ <span data-design-text-token="label-md">الكل</span>
+ </button>
+ <button type="button" data-tier="vip" onclick="setTierFilter('vip')" class="tier-chip px-gutter-lg py-gutter-xs rounded-full bg-[#FFFFFF] text-[#55575D] border border-[#E1E2E5] font-label text-label-md leading-normal">
+ <span data-design-text-token="label-md">مميز</span>
+ </button>
+ <button type="button" data-tier="regular" onclick="setTierFilter('regular')" class="tier-chip px-gutter-lg py-gutter-xs rounded-full bg-[#FFFFFF] text-[#55575D] border border-[#E1E2E5] font-label text-label-md leading-normal">
+ <span data-design-text-token="label-md">عادي</span>
+ </button>
+ </div>
+
+ <!-- "New" Section for Recently Subscribed -->
+ <section class="flex flex-col gap-gutter-sm">
+ <h2 class="font-title text-title-md leading-normal text-[#121214]" data-design-text-token="title-md">اشتراكات جديدة</h2>
+ <a href="#details" data-tier="vip" data-name="يزيد الشهري" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="trainee-row w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#B51218]/45 flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <span class="font-title text-title-md leading-normal text-[#121214]" data-design-text-token="title-md">يزيد الشهري</span>
+ <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-gutter-xs rounded-full bg-[#D71920] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+ </div>
+ <span class="font-body text-body-sm leading-normal text-[#55575D] tabular-nums" data-design-text-token="body-sm">اشترك اليوم · 30 يوماً متبقياً</span>
+ </div>
+ <span class="material-symbols-outlined text-title-md text-[#55575D] rtl:rotate-180" aria-hidden="true">chevron_right</span>
+ </a>
+ </section>
+
+ <!-- All Trainees -->
+ <section class="flex flex-col gap-gutter-sm">
+ <h2 class="font-title text-title-md leading-normal text-[#121214]" data-design-text-token="title-md">جميع المتدربين</h2>
+ <a href="#details" data-tier="vip" data-name="عمر المنصور" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="trainee-row w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <span class="font-title text-title-md leading-normal text-[#121214]" data-design-text-token="title-md">عمر المنصور</span>
+ <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-gutter-xs rounded-full bg-[#D71920] text-[#FFFFFF] font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+ </div>
+ <span class="font-body text-body-sm leading-normal text-[#B45309] tabular-nums" data-design-text-token="body-sm">4 أيام متبقية · ينتهي قريباً</span>
+ </div>
+ <span class="material-symbols-outlined text-title-md text-[#55575D] rtl:rotate-180" aria-hidden="true">chevron_right</span>
+ </a>
+
+ <a href="#details" data-tier="regular" data-name="فيصل القحطاني" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="trainee-row w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <span class="font-title text-title-md leading-normal text-[#121214]" data-design-text-token="title-md">فيصل القحطاني</span>
+ <span class="px-gutter-sm py-gutter-xs rounded-full bg-[#F5F5F6] text-[#55575D] font-label text-label-sm leading-normal" data-design-text-token="label-sm">عادي</span>
+ </div>
+ <span class="font-body text-body-sm leading-normal text-[#55575D] tabular-nums" data-design-text-token="body-sm">22 يوماً متبقياً · نشط</span>
+ </div>
+ <span class="material-symbols-outlined text-title-md text-[#55575D] rtl:rotate-180" aria-hidden="true">chevron_right</span>
+ </a>
+ </section>
+ </main>
+
+ <!-- Trainer Bottom Navigation -->
+ <nav aria-label="التنقل الرئيسي للمدرب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E1E2E5] px-gutter-sm py-gutter-xs grid grid-cols-4">
+ <a href="#checkin" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">تسجيل الحضور</span>
+ </a>
+ <a href="#trainees" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#B51218]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">group</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المتدربون</span>
+ </a>
+ <a href="#practices" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">التمارين</span>
+ </a>
+ <a href="#notifications" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الإشعارات</span>
+ </a>
+ </nav>
+ </div>
+
+ <script>
+ let currentTier = 'all';
+ function setTierFilter(tier) {
+ currentTier = tier;
+ document.querySelectorAll('.tier-chip').forEach(c => {
+ const active = c.getAttribute('data-tier') === tier;
+ c.className = active
+ ? 'tier-chip px-gutter-lg py-gutter-xs rounded-full bg-[#D71920] text-[#121214] font-label text-label-md leading-normal'
+ : 'tier-chip px-gutter-lg py-gutter-xs rounded-full bg-[#FFFFFF] text-[#55575D] border border-[#E1E2E5] font-label text-label-md leading-normal';
+ });
+ filterTrainees();
+ }
+ function filterTrainees() {
+ const q = document.getElementById('trainee-search').value.trim().toLowerCase();
+ document.querySelectorAll('.trainee-row').forEach(r => {
+ const matchTier = currentTier === 'all' || r.getAttribute('data-tier') === currentTier;
+ const matchName = !q || r.getAttribute('data-name').includes(q);
+ r.hidden = !(matchTier && matchName);
+ });
+ }
+ </script>
+</body>
+</html>

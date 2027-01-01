@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -40,17 +40,25 @@ class CheckInResultScreen extends ConsumerWidget {
       _ => l10n.errorGeneric,
     };
 
+    final scheme = Theme.of(context).colorScheme;
+    final semantic = AppSemanticColors.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            ref.read(checkInViewModelProvider.notifier).reset();
-            context.pop();
-          },
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () {
+              ref.read(checkInViewModelProvider.notifier).reset();
+              context.pop();
+            },
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
         title: Text(
           isSuccess ? l10n.checkInSuccessTitle : l10n.checkInRejectedTitle,
+          style: textTheme.headlineSmall,
         ),
       ),
       bottomNavigationBar: const TrainerBottomNav(currentIndex: 0),
@@ -68,16 +76,16 @@ class CheckInResultScreen extends ConsumerWidget {
                       width: 64,
                       height: 64,
                       decoration: BoxDecoration(
-                        color: (isSuccess ? AppColors.success : AppColors.danger)
+                        color: (isSuccess ? semantic.success : semantic.danger)
                             .withValues(alpha: 0.15),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         isSuccess
-                            ? Icons.check_circle_rounded
-                            : Icons.cancel_rounded,
+                            ? Symbols.check_circle
+                            : Symbols.cancel,
                         size: 36,
-                        color: isSuccess ? AppColors.success : AppColors.danger,
+                        color: isSuccess ? semantic.success : semantic.danger,
                       ),
                     ),
                     const SizedBox(height: AppTheme.gutterMd),

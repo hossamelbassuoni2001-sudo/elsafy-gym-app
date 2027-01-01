@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El-Safy Trainer — Currently in Gym</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Standard Trainer App Header with Back -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../14-trainer-checkin/TrainerCheckIn.html" aria-label="Back to Check-in" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">El-Safy Trainer</span>
+          <h1 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Currently in Gym</h1>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm tabular-nums shrink-0">
+        <span class="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm">14 Active</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Live Count + Empty State Preview Toggle -->
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">14 trainees inside</span>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2 long</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant" role="tablist" aria-label="List state preview">
+          <button id="view-btn-list" type="button" onclick="setListMode('list')" class="px-gutter-md py-1 rounded-full bg-accent text-on-accent font-label text-label-sm">
+            <span data-design-text-token="label-sm">List</span>
+          </button>
+          <button id="view-btn-empty" type="button" onclick="setListMode('empty')" class="px-gutter-md py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Empty</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="relative">
+        <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input id="search-input" type="search" oninput="filterRows()" placeholder="Search by name or code..." aria-label="Search trainees currently in gym" class="w-full ps-12 pe-4 py-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent">
+      </div>
+
+      <!-- Active Trainees Rows -->
+      <section id="trainees-list" class="flex flex-col gap-gutter-sm">
+        <!-- Long Session Row 1 (Amber Highlight) -->
+        <article data-name="khaled mansour" data-code="519204" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="trainee-row p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning/60 flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Khaled Mansour</h2>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">VIP</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked in at 06:15 · #519204</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-warning/15 text-warning border border-warning/30 font-label text-label-sm tabular-nums shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm">3h 45m</span>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-warning" data-design-text-token="label-sm">Long session (&gt; 3h)</span>
+            <a href="../40-trainer-end-session/TrainerEndSession.html" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">End Session</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Normal Session Row 2 -->
+        <article data-name="omar al-qahtani" data-code="482910" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="trainee-row p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Omar Al-Qahtani</h2>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm" data-design-text-token="label-sm">VIP</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked in at 08:42 · #482910</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm tabular-nums shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">1h 18m</span>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Active in Gym</span>
+            <a href="../40-trainer-end-session/TrainerEndSession.html" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">End Session</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Normal Session Row 3 -->
+        <article data-name="youssef adel" data-code="310482" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="trainee-row p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Youssef Adel</h2>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Regular</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked in at 09:15 · #310482</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm tabular-nums shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">45m</span>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Active in Gym</span>
+            <a href="../40-trainer-end-session/TrainerEndSession.html" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">End Session</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Long Session Row 4 (Amber Highlight) -->
+        <article data-name="tariq zayed" data-code="774129" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="trainee-row p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning/60 flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Tariq Zayed</h2>
+                <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Regular</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checked in at 06:40 · #774129</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-warning/15 text-warning border border-warning/30 font-label text-label-sm tabular-nums shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm">3h 20m</span>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-warning" data-design-text-token="label-sm">Long session (&gt; 3h)</span>
+            <a href="../40-trainer-end-session/TrainerEndSession.html" class="px-gutter-lg py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md shrink-0">
+              <span data-design-text-token="label-md">End Session</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Empty State -->
+      <section id="empty-state" hidden class="flex-1 py-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md-mobile" aria-hidden="true">directions_run</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-xs">
+          <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">No trainees currently in the gym</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Checked-in trainees will appear here until they scan the exit QR or a trainer ends their session.</p>
+        </div>
+        <a href="../14-trainer-checkin/TrainerCheckIn.html" class="px-gutter-xl py-gutter-md rounded bg-accent text-on-accent font-label text-label-lg">
+          <span data-design-text-token="label-lg">Back to Check-in</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Trainer Bottom Navigation -->
+    <nav aria-label="Trainer navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4">
+      <a href="../14-trainer-checkin/TrainerCheckIn.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-accent">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">qr_code_scanner</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Check-in</span>
+      </a>
+      <a href="../16-trainees-list/TraineesList.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Trainees</span>
+      </a>
+      <a href="../20-practice-builder/PracticeBuilder.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Practices</span>
+      </a>
+      <a href="../03-notifications/NotificationsList.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Notifications</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function setListMode(mode) {
+      const listBtn = document.getElementById('view-btn-list');
+      const emptyBtn = document.getElementById('view-btn-empty');
+      const listSection = document.getElementById('trainees-list');
+      const emptySection = document.getElementById('empty-state');
+
+      if (mode === 'empty') {
+        emptyBtn.classList.add('bg-accent', 'text-on-accent');
+        emptyBtn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        listBtn.classList.remove('bg-accent', 'text-on-accent');
+        listBtn.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        listSection.hidden = true;
+        emptySection.hidden = false;
+      } else {
+        listBtn.classList.add('bg-accent', 'text-on-accent');
+        listBtn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        emptyBtn.classList.remove('bg-accent', 'text-on-accent');
+        emptyBtn.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        listSection.hidden = false;
+        emptySection.hidden = true;
+      }
+    }
+
+    function filterRows() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const rows = document.querySelectorAll('.trainee-row');
+      let visible = 0;
+      rows.forEach((row) => {
+        const match = row.dataset.name.includes(q) || row.dataset.code.includes(q);
+        row.hidden = !match;
+        if (match) visible++;
+      });
+      document.getElementById('trainees-list').hidden = visible === 0;
+      document.getElementById('empty-state').hidden = visible > 0;
+    }
+  </script>
+</body>
+</html>

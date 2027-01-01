@@ -1,6 +1,6 @@
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'el_safy_button.dart';
 import 'el_safy_card.dart';
@@ -27,10 +27,10 @@ class ErrorView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.error_outline_rounded,
+              Icon(
+                Symbols.error,
                 size: 40,
-                color: AppColors.danger,
+                color: AppSemanticColors.of(context).danger,
               ),
               const SizedBox(height: AppTheme.gutterMd),
               Text(

@@ -1,9 +1,9 @@
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -19,6 +19,7 @@ class SessionCompleteScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final semantic = AppSemanticColors.of(context);
     final dur = record.duration ?? Duration.zero;
     final durText = '${dur.inHours}h ${dur.inMinutes % 60}m';
 
@@ -37,13 +38,13 @@ class SessionCompleteScreen extends StatelessWidget {
                       width: 64,
                       height: 64,
                       decoration: BoxDecoration(
-                        color: AppColors.success.withValues(alpha: 0.15),
+                        color: semantic.success.withValues(alpha: 0.15),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
-                        Icons.check_circle_rounded,
+                      child: Icon(
+                        Symbols.check_circle,
                         size: 36,
-                        color: AppColors.success,
+                        color: semantic.success,
                       ),
                     ),
                     const SizedBox(height: AppTheme.gutterMd),
@@ -63,7 +64,7 @@ class SessionCompleteScreen extends StatelessWidget {
                     Text(
                       durText,
                       style: textTheme.headlineLarge?.copyWith(
-                        color: AppColors.accent,
+                        color: semantic.accentHighlight,
                       ),
                     ),
                   ],

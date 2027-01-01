@@ -1,10 +1,10 @@
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
@@ -28,9 +28,13 @@ class AdminExitQrScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,7 +93,7 @@ class AdminExitQrScreen extends ConsumerWidget {
                   const SizedBox(height: AppTheme.gutterLg),
                   ElSafyButton(
                     label: l10n.generateNewCode,
-                    icon: Icons.refresh_rounded,
+                    icon: Symbols.refresh,
                     isLoading: actionState is ExitQrSubmitting,
                     onPressed: () => _confirmRotate(context, ref),
                   ),
@@ -118,12 +122,13 @@ class AdminExitQrScreen extends ConsumerWidget {
                             onSelected: (_) => ref
                                 .read(adminExitQrViewModelProvider.notifier)
                                 .updateMaxSessionMinutes(hours * 60),
-                            selectedColor: AppColors.accent,
+                            selectedColor: scheme.primary,
                             labelStyle: textTheme.labelMedium?.copyWith(
                               color: maxMinutes == hours * 60
-                                  ? AppColors.onAccent
+                                  ? scheme.onPrimary
                                   : scheme.onSurface,
                             ),
+                            shape: const StadiumBorder(),
                             showCheckmark: false,
                           ),
                         ),

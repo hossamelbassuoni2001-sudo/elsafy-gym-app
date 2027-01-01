@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
 enum StatusBadgeTone { accent, success, warning, danger, neutral }
@@ -19,11 +18,15 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final semantic = AppSemanticColors.of(context);
     final (bg, fg) = switch (tone) {
-      StatusBadgeTone.accent => (AppColors.accent, AppColors.onAccent),
-      StatusBadgeTone.success => (AppColors.success, AppColors.onSuccess),
-      StatusBadgeTone.warning => (AppColors.warning, AppColors.onWarning),
-      StatusBadgeTone.danger => (AppColors.danger, AppColors.onDanger),
+      StatusBadgeTone.accent => (
+        semantic.accentHighlight,
+        semantic.onAccentHighlight,
+      ),
+      StatusBadgeTone.success => (semantic.success, semantic.onSuccess),
+      StatusBadgeTone.warning => (semantic.warning, semantic.onWarning),
+      StatusBadgeTone.danger => (semantic.danger, semantic.onDanger),
       StatusBadgeTone.neutral => (
         scheme.surfaceContainerHigh,
         scheme.onSurfaceVariant,

@@ -56,7 +56,6 @@ class DefaultFirebaseOptions {
     projectId: 'elsafy-72eef',
     storageBucket: 'elsafy-72eef.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyDxyYbOoxsGqhfF4nuvSaPxI6ote1ndsr0',
     appId: '1:233588589711:ios:dbf080c4faaa6f318e1cfa',

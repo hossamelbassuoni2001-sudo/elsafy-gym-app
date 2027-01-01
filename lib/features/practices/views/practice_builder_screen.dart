@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/status_badge.dart';
@@ -91,11 +91,15 @@ class _PracticeBuilderScreenState extends ConsumerState<PracticeBuilderScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
-        title: Text(l10n.practiceBuilderTitle),
+        title: Text(l10n.practiceBuilderTitle, style: textTheme.headlineSmall),
         actions: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTheme.pageMargin),
@@ -123,13 +127,14 @@ class _PracticeBuilderScreenState extends ConsumerState<PracticeBuilderScreen> {
                       FilterChip(
                         label: Text(t.name),
                         selected: _selectedIds.contains(t.uid),
-                        selectedColor: AppColors.accent,
+                        selectedColor: scheme.primary,
                         labelStyle: textTheme.labelMedium?.copyWith(
                           color: _selectedIds.contains(t.uid)
-                              ? AppColors.onAccent
+                              ? scheme.onPrimary
                               : scheme.onSurface,
                         ),
-                        checkmarkColor: AppColors.onAccent,
+                        checkmarkColor: scheme.onPrimary,
+                        shape: const StadiumBorder(),
                         onSelected: (selected) {
                           setState(() {
                             if (selected) {
@@ -175,7 +180,7 @@ class _PracticeBuilderScreenState extends ConsumerState<PracticeBuilderScreen> {
                         const SizedBox(height: AppTheme.gutterXs),
                         OutlinedButton.icon(
                           onPressed: _pickDate,
-                          icon: const Icon(Icons.calendar_today_outlined, size: 16),
+                          icon: const Icon(Symbols.calendar_today, size: 16),
                           label: Text(DateFormat.yMMMd(locale).format(_scheduledDate)),
                         ),
                       ],
@@ -199,13 +204,13 @@ class _PracticeBuilderScreenState extends ConsumerState<PracticeBuilderScreen> {
               ],
               OutlinedButton.icon(
                 onPressed: () => setState(() => _drafts.add(ExerciseDraft())),
-                icon: const Icon(Icons.add_rounded),
+                icon: const Icon(Symbols.add),
                 label: Text(l10n.addExercise),
               ),
               const SizedBox(height: AppTheme.gutterMd),
               ElSafyButton(
                 label: l10n.sendPractice,
-                icon: Icons.send_rounded,
+                icon: Symbols.send,
                 isLoading: actionState is PracticeBuilderSubmitting,
                 onPressed: () => _submit(vipTrainees),
               ),

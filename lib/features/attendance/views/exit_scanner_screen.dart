@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../../core/errors/app_exception.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -81,12 +81,18 @@ class _ExitScannerScreenState extends ConsumerState<ExitScannerScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () {
-            ref.read(exitScanViewModelProvider.notifier).reset();
-            context.pop();
-          },
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(
+          bottom: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+        ),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () {
+              ref.read(exitScanViewModelProvider.notifier).reset();
+              context.pop();
+            },
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,10 +127,10 @@ class _ExitScannerScreenState extends ConsumerState<ExitScannerScreen> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
-                                Icons.error_outline_rounded,
+                              Icon(
+                                Symbols.error,
                                 size: 48,
-                                color: AppColors.danger,
+                                color: AppSemanticColors.of(context).danger,
                               ),
                               const SizedBox(height: AppTheme.gutterMd),
                               Text(

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -44,13 +44,19 @@ class TrainerUpgradeRequestsScreen extends ConsumerWidget {
       }
     });
 
+    final scheme = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
-        title: Text(l10n.upgradeRequestsTitle),
+        title: Text(l10n.upgradeRequestsTitle, style: textTheme.headlineSmall),
       ),
       bottomNavigationBar: const TrainerBottomNav(currentIndex: 1),
       body: SafeArea(
@@ -65,7 +71,7 @@ class TrainerUpgradeRequestsScreen extends ConsumerWidget {
             if (requests.isEmpty) {
               return EmptyView(
                 title: l10n.noPendingRequests,
-                icon: Icons.verified_user_outlined,
+                icon: Symbols.verified_user,
               );
             }
             return ListView.separated(
@@ -119,7 +125,8 @@ class TrainerUpgradeRequestsScreen extends ConsumerWidget {
                                     )
                                     .rejectByTrainer(req.id),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.danger,
+                              foregroundColor:
+                                  AppSemanticColors.of(context).danger,
                             ),
                             child: Text(l10n.rejectUpgrade),
                           ),

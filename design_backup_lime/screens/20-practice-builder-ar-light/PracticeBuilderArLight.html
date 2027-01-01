@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى المدرب — منشئ التمارين (مميز) (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Contextual Header -->
+ <header class="sticky top-0 z-20 bg-[#F7F8F5] border-b border-[#E3E6DD] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-md">
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="رجوع" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F]">
+ <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+ </button>
+ <h1 class="font-headline text-headline-sm leading-snug text-[#14170F]" data-design-text-token="headline-sm">منشئ التمارين</h1>
+ </div>
+ <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+ <form class="flex flex-col gap-gutter-lg" onsubmit="event.preventDefault()">
+ <!-- Trainee + Title + Date -->
+ <div class="flex flex-col gap-gutter-md">
+ <label class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#14170F]" data-design-text-token="label-md">المتدرب المميز</span>
+ <select class="w-full px-gutter-lg py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md leading-relaxed focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ <option>عمر المنصور (#482910)</option>
+ <option>لينا الحربي (#319044)</option>
+ <option>يزيد الشهري (#914208)</option>
+ </select>
+ </label>
+
+ <div class="grid grid-cols-2 gap-gutter-md">
+ <label class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#14170F]" data-design-text-token="label-md">عنوان التمرين</span>
+ <input type="text" value="قوة الجزء العلوي" class="w-full px-gutter-md py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md leading-relaxed focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+ <label class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md leading-normal text-[#14170F]" data-design-text-token="label-md">التاريخ المجدول</span>
+ <input type="date" dir="ltr" value="2026-12-28" class="w-full px-gutter-md py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-sm tabular-nums focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+ </div>
+ </div>
+
+ <!-- Exercise 1 Card -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col gap-gutter-md">
+ <header class="flex items-center justify-between">
+ <h2 class="font-title text-title-md leading-snug text-[#14170F]" data-design-text-token="title-md">التمرين 1</h2>
+ <span class="font-label text-label-sm leading-normal text-[#4A6300]" data-design-text-token="label-sm">مركب</span>
+ </header>
+
+ <label class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">اسم التمرين</span>
+ <input type="text" value="ضغط دمبل مائل للأعلى" class="w-full px-gutter-md py-gutter-sm rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md leading-relaxed focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+
+ <div class="grid grid-cols-3 gap-gutter-sm">
+ <label class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">المجموعات</span>
+ <input type="number" value="4" class="w-full px-gutter-md py-gutter-sm rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md tabular-nums focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+ <label class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">التكرارات</span>
+ <input type="text" dir="ltr" value="8–10" class="w-full px-gutter-md py-gutter-sm rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md tabular-nums text-end focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+ <label class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">الراحة</span>
+ <input type="text" value="90 ث" class="w-full px-gutter-md py-gutter-sm rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md tabular-nums focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+ </div>
+
+ <label class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">ملاحظات التدريب</span>
+ <input type="text" value="تحكم في النزول لمدة ثانيتين." class="w-full px-gutter-md py-gutter-sm rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-body text-body-md leading-relaxed focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+
+ <label class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">رابط الفيديو</span>
+ <input type="url" dir="ltr" value="https://elsafy.app/clips/incline-press" class="w-full px-gutter-md py-gutter-sm rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-mono text-mono-md text-start focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </label>
+ </article>
+
+ <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] font-label text-label-md leading-normal">
+ <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+ <span data-design-text-token="label-md">إضافة تمرين</span>
+ </button>
+
+ <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md rounded bg-[#B8F200] text-[#14170F] font-label text-label-lg leading-normal">
+ <span class="material-symbols-outlined text-title-md rtl:rotate-180" aria-hidden="true">send</span>
+ <span data-design-text-token="label-lg">إرسال التمرين للمتدرب</span>
+ </button>
+ </form>
+ </main>
+
+ <!-- Trainer Bottom Navigation -->
+ <nav aria-label="تنقل المدرب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E3E6DD] px-gutter-sm py-gutter-xs grid grid-cols-4">
+ <a href="#checkin" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">تسجيل الحضور</span>
+ </a>
+ <a href="#trainees" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المتدربون</span>
+ </a>
+ <a href="#practices" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">التمارين</span>
+ </a>
+ <a href="#notifications" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الإشعارات</span>
+ </a>
+ </nav>
+ </div>
+</body>
+</html>

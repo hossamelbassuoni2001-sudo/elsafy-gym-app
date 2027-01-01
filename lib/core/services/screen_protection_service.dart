@@ -9,6 +9,7 @@ enum ScreenProtectionOverlayMode {
   none,
   screenRecording,
   appSwitcher,
+  screenshotWarning,
 }
 
 /// Encapsulates Android FLAG_SECURE and iOS recording/app-switcher protection.
@@ -62,6 +63,10 @@ class ScreenProtectionService {
     }
   }
 
+  void dismissScreenshotWarning() {
+    _overlayController.add(ScreenProtectionOverlayMode.none);
+  }
+
   Future<dynamic> _handleNativeCallback(MethodCall call) async {
     if (!_enabled) return null;
     if (call.method == 'onScreenRecordingChanged') {
@@ -71,6 +76,8 @@ class ScreenProtectionService {
             ? ScreenProtectionOverlayMode.screenRecording
             : ScreenProtectionOverlayMode.none,
       );
+    } else if (call.method == 'onScreenshotTaken') {
+      _overlayController.add(ScreenProtectionOverlayMode.screenshotWarning);
     }
     return null;
   }

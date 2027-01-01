@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى المدرب — طلبات الترقية (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Standard Trainer App Header -->
+ <header class="sticky top-0 z-20 bg-[#F7F8F5] border-b border-[#E3E6DD] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <div class="w-9 h-9 rounded bg-[#B8F200] text-[#14170F] flex items-center justify-center shrink-0">
+ <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+ </div>
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">الصافى المدرب</span>
+ <h1 class="font-headline text-headline-sm leading-snug text-[#14170F]" data-design-text-token="headline-sm">طلبات الترقية</h1>
+ </div>
+ </div>
+
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الملف الشخصي والإعدادات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+ </button>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+ <!-- Pending Requests Count -->
+ <div class="flex items-center justify-between">
+ <span class="font-label text-label-md leading-normal text-[#5C6154]" data-design-text-token="label-md">بانتظار الدفع في الاستقبال</span>
+ <span class="px-gutter-md py-gutter-xs rounded-full bg-[#B45309] text-[#FFFFFF] font-label text-label-sm leading-normal tabular-nums" data-design-text-token="label-sm">3 قيد الانتظار</span>
+ </div>
+
+ <!-- Pending Requests List -->
+ <section class="flex flex-col gap-gutter-sm">
+ <button id="req-1" type="button" onclick="openRequest(1)" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#4A6300]/45 flex items-center justify-between gap-gutter-md text-start">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <span class="font-title text-title-md leading-snug text-[#14170F]" data-design-text-token="title-md">طارق الزهراني</span>
+ <span dir="ltr" class="font-mono text-mono-md text-[#4A6300] tabular-nums" data-design-text-token="mono-md">#739412</span>
+ </div>
+ <span class="font-body text-body-sm leading-relaxed text-[#5C6154] tabular-nums" data-design-text-token="body-sm">الأيام المتبقية 22 يوم · 198 ج.م</span>
+ </div>
+ <span class="material-symbols-outlined text-title-lg text-[#5C6154] rtl:rotate-180 shrink-0" aria-hidden="true">chevron_right</span>
+ </button>
+
+ <button id="req-2" type="button" onclick="openRequest(2)" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md text-start">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <span class="font-title text-title-md leading-snug text-[#14170F]" data-design-text-token="title-md">نورة الدوسري</span>
+ <span dir="ltr" class="font-mono text-mono-md text-[#4A6300] tabular-nums" data-design-text-token="mono-md">#581024</span>
+ </div>
+ <span class="font-body text-body-sm leading-relaxed text-[#5C6154] tabular-nums" data-design-text-token="body-sm">تجديد كعضو مميز (3 أشهر) · 1,890 ج.م</span>
+ </div>
+ <span class="material-symbols-outlined text-title-lg text-[#5C6154] rtl:rotate-180 shrink-0" aria-hidden="true">chevron_right</span>
+ </button>
+
+ <button id="req-3" type="button" onclick="openRequest(3)" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md text-start">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <span class="font-title text-title-md leading-snug text-[#14170F]" data-design-text-token="title-md">كريم منصور</span>
+ <span dir="ltr" class="font-mono text-mono-md text-[#4A6300] tabular-nums" data-design-text-token="mono-md">#204881</span>
+ </div>
+ <span class="font-body text-body-sm leading-relaxed text-[#5C6154] tabular-nums" data-design-text-token="body-sm">تجديد كعضو مميز (شهر واحد) · 675 ج.م</span>
+ </div>
+ <span class="material-symbols-outlined text-title-lg text-[#5C6154] rtl:rotate-180 shrink-0" aria-hidden="true">chevron_right</span>
+ </button>
+ </section>
+
+ <!-- Selected Request Detail Panel -->
+ <article id="request-detail" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex flex-col gap-gutter-md">
+ <div class="flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-sm leading-normal text-[#5C6154]" data-design-text-token="label-sm">الطلب المحدد</span>
+ <h2 id="detail-name" class="font-headline text-headline-sm leading-snug text-[#14170F]" data-design-text-token="headline-sm">طارق الزهراني</h2>
+ </div>
+ <span id="detail-code" dir="ltr" class="font-mono text-mono-lg text-[#4A6300] tabular-nums" data-design-text-token="mono-lg">739 412</span>
+ </div>
+
+ <div class="pt-gutter-md border-t border-[#E3E6DD] flex flex-col gap-gutter-sm">
+ <div class="flex items-center justify-between gap-gutter-sm">
+ <span class="font-body text-body-sm leading-relaxed text-[#5C6154]" data-design-text-token="body-sm">الخيار المحدد</span>
+ <span id="detail-option" class="font-title text-title-md leading-snug text-[#14170F] text-end" data-design-text-token="title-md">ترقية للأيام المتبقية (22 يوم)</span>
+ </div>
+ <div class="flex items-center justify-between gap-gutter-sm">
+ <span class="font-body text-body-sm leading-relaxed text-[#5C6154]" data-design-text-token="body-sm">المبلغ المستحق</span>
+ <span id="detail-amount" class="font-headline text-headline-md-mobile leading-snug text-[#4A6300] tabular-nums" data-design-text-token="headline-md-mobile">198 ج.م</span>
+ </div>
+ </div>
+
+ <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+ <button id="confirm-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="confirmUpgrade()" class="w-full py-gutter-md rounded bg-[#B8F200] text-[#14170F] font-label text-label-lg leading-normal">
+ <span data-design-text-token="label-lg">تأكيد الدفع والترقية</span>
+ </button>
+ <button id="reject-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="rejectUpgrade()" class="w-full py-gutter-md rounded bg-[#F0F2EC] border border-[#B91C1C] font-label text-label-lg leading-normal text-[#14170F]">
+ <span data-design-text-token="label-lg">رفض</span>
+ </button>
+ </div>
+ </article>
+ </main>
+
+ <!-- Trainer Bottom Navigation -->
+ <nav aria-label="تنقل المدرب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E3E6DD] px-gutter-sm py-gutter-xs grid grid-cols-4">
+ <a href="../14-trainer-checkin-ar/TrainerCheckInAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">تسجيل الحضور</span>
+ </a>
+ <a href="../16-trainees-list-ar/TraineesListAr.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">group</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المتدربون</span>
+ </a>
+ <a href="../20-practice-builder-ar/PracticeBuilderAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">التمارين</span>
+ </a>
+ <a href="../03-notifications-ar/NotificationsListAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الإشعارات</span>
+ </a>
+ </nav>
+ </div>
+
+ <script>
+ const requests = {
+ 1: { name: 'طارق الزهراني', code: '739 412', option: 'ترقية للأيام المتبقية (22 يوم)', amount: '198 ج.م' },
+ 2: { name: 'نورة الدوسري', code: '581 024', option: 'تجديد كعضو مميز (3 أشهر)', amount: '1,890 ج.م' },
+ 3: { name: 'كريم منصور', code: '204 881', option: 'تجديد كعضو مميز (شهر واحد)', amount: '675 ج.م' }
+ };
+
+ function openRequest(id) {
+ [1, 2, 3].forEach((i) => {
+ const el = document.getElementById('req-' + i);
+ if (i === id) {
+ el.classList.add('border-[#4A6300]/45');
+ el.classList.remove('border-[#E3E6DD]', '');
+ } else {
+ el.classList.remove('border-[#4A6300]/45');
+ el.classList.add('border-[#E3E6DD]', '');
+ }
+ });
+ const r = requests[id];
+ document.getElementById('detail-name').textContent = r.name;
+ document.getElementById('detail-code').textContent = r.code;
+ document.getElementById('detail-option').textContent = r.option;
+ document.getElementById('detail-amount').textContent = r.amount;
+
+ const confirmBtn = document.getElementById('confirm-btn');
+ confirmBtn.classList.remove('bg-[#15803D]', 'text-[#FFFFFF]');
+ confirmBtn.classList.add('bg-[#B8F200]', 'text-[#14170F]');
+ confirmBtn.querySelector('span').textContent = 'تأكيد الدفع والترقية';
+ }
+
+ function confirmUpgrade() {
+ const confirmBtn = document.getElementById('confirm-btn');
+ confirmBtn.classList.remove('bg-[#B8F200]', 'text-[#14170F]');
+ confirmBtn.classList.add('bg-[#15803D]', 'text-[#FFFFFF]');
+ confirmBtn.querySelector('span').textContent = 'تمت الترقية إلى مميز';
+ }
+
+ function rejectUpgrade() {
+ const confirmBtn = document.getElementById('confirm-btn');
+ confirmBtn.classList.remove('bg-[#15803D]', 'text-[#FFFFFF]');
+ confirmBtn.classList.add('bg-[#B8F200]', 'text-[#14170F]');
+ confirmBtn.querySelector('span').textContent = 'تم رفض الطلب';
+ }
+ </script>
+</body>
+</html>

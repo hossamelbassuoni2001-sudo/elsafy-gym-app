@@ -38,6 +38,7 @@ dependencies:
 
   cupertino_ui: any
   material_ui: any
+  material_symbols_icons: ^4.2960.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -49,3 +50,22 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/images/el-safy-logo.png
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Variable.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Variable.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Variable.ttf
+          weight: 700
+        - asset: assets/fonts/Cairo-Variable.ttf
+          weight: 800
+    - family: SourceCodePro
+      fonts:
+        - asset: assets/fonts/SourceCodePro-Variable.ttf
+          weight: 500
+        - asset: assets/fonts/SourceCodePro-Variable.ttf
+          weight: 700

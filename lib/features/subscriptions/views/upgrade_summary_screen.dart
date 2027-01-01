@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/el_safy_button.dart';
@@ -63,11 +63,15 @@ class _UpgradeSummaryScreenState extends ConsumerState<UpgradeSummaryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
-        title: Text(l10n.upgradeToVipTitle),
+        title: Text(l10n.upgradeToVipTitle, style: textTheme.headlineSmall),
       ),
       body: SafeArea(
         child: ListView(
@@ -83,12 +87,13 @@ class _UpgradeSummaryScreenState extends ConsumerState<UpgradeSummaryScreen> {
                     selected: _type == UpgradeType.remainingDays,
                     onSelected: (_) =>
                         setState(() => _type = UpgradeType.remainingDays),
-                    selectedColor: AppColors.accent,
+                    selectedColor: scheme.primary,
                     labelStyle: textTheme.labelMedium?.copyWith(
                       color: _type == UpgradeType.remainingDays
-                          ? AppColors.onAccent
+                          ? scheme.onPrimary
                           : scheme.onSurface,
                     ),
+                    shape: const StadiumBorder(),
                     showCheckmark: false,
                   ),
                 ),
@@ -99,12 +104,13 @@ class _UpgradeSummaryScreenState extends ConsumerState<UpgradeSummaryScreen> {
                     selected: _type == UpgradeType.renewAsVip,
                     onSelected: (_) =>
                         setState(() => _type = UpgradeType.renewAsVip),
-                    selectedColor: AppColors.accent,
+                    selectedColor: scheme.primary,
                     labelStyle: textTheme.labelMedium?.copyWith(
                       color: _type == UpgradeType.renewAsVip
-                          ? AppColors.onAccent
+                          ? scheme.onPrimary
                           : scheme.onSurface,
                     ),
+                    shape: const StadiumBorder(),
                     showCheckmark: false,
                   ),
                 ),
@@ -181,7 +187,7 @@ class _UpgradeSummaryScreenState extends ConsumerState<UpgradeSummaryScreen> {
                       Text(
                         CurrencyFormatter.formatEgp(estimated, locale: locale),
                         style: textTheme.headlineMedium?.copyWith(
-                          color: AppColors.accent,
+                          color: AppSemanticColors.of(context).accentHighlight,
                         ),
                       ),
                     ],
@@ -197,7 +203,7 @@ class _UpgradeSummaryScreenState extends ConsumerState<UpgradeSummaryScreen> {
             const SizedBox(height: AppTheme.gutterLg),
             ElSafyButton(
               label: l10n.confirmAndSendRequest,
-              icon: Icons.check_circle_outline_rounded,
+              icon: Symbols.check_circle,
               isLoading: actionState is UpgradeActionSubmitting,
               onPressed: () => ref
                   .read(upgradeRequestViewModelProvider.notifier)

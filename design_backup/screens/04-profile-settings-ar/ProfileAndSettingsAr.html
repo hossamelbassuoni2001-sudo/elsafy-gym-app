@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى — الملف الشخصي والإعدادات</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased leading-relaxed">
+  <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-xl">
+    <div class="flex flex-col gap-gutter-xl">
+      <!-- Contextual Header -->
+      <header class="flex items-center gap-gutter-md">
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="رجوع"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest"
+        >
+          <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 id="page-title" class="font-headline text-headline-md-mobile leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md-mobile">الملف الشخصي والإعدادات</h1>
+      </header>
+
+      <!-- Identity Block -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-gutter-lg"
+      >
+        <div class="w-14 h-14 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">عم</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="profile-name" class="font-title text-title-lg leading-normal text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-lg">عمر المنصور</h2>
+            <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label shrink-0">
+              <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+            </span>
+          </div>
+          <p dir="ltr" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums text-end" data-design-text-token="mono-md">+966 50 482 1920</p>
+        </div>
+      </article>
+
+      <!-- Preferences Section -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h3 id="sec-prefs" class="font-label text-label-md leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-md">التفضيلات</h3>
+        <div class="w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <!-- Language Row -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">translate</span>
+              <div class="flex flex-col">
+                <span id="lbl-language" class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">اللغة</span>
+                <span id="sub-language" class="font-body text-body-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">العربية</span>
+              </div>
+            </div>
+            <div class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <button id="lang-ar" type="button" onclick="setLang('ar')" class="px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm">
+                <span data-design-text-token="label-sm">العربية</span>
+              </button>
+              <button id="lang-en" type="button" onclick="setLang('en')" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm">English</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Theme Row -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">contrast</span>
+              <div class="flex flex-col">
+                <span id="lbl-theme" class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">المظهر</span>
+                <span id="sub-theme" class="font-body text-body-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">الوضع الداكن</span>
+              </div>
+            </div>
+            <div class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+              <button id="theme-dark" type="button" onclick="setTheme('dark')" class="px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm">
+                <span id="lbl-dark" data-design-text-token="label-sm">داكن</span>
+              </button>
+              <button id="theme-light" type="button" onclick="setTheme('light')" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                <span id="lbl-light" data-design-text-token="label-sm">فاتح</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account Section -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h3 id="sec-account" class="font-label text-label-md leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs" data-design-text-token="label-md">الحساب</h3>
+        <div class="w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <button type="button" class="w-full p-gutter-lg flex items-center justify-between gap-gutter-md text-start hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high rounded-t-lg transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">key</span>
+              <span id="lbl-password" class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">تغيير كلمة المرور</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant rtl:rotate-180" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">info</span>
+              <span id="lbl-version" class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">إصدار التطبيق</span>
+            </div>
+            <span dir="ltr" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">2.4.0</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Destructive Action Isolated at Bottom -->
+    <footer class="pt-gutter-md">
+      <button
+        data-component-id="button-destructive"
+        data-component-type="button"
+        data-component-variant="destructive"
+        type="button"
+        class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-lg leading-normal transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+      >
+        <span class="material-symbols-outlined text-title-md rtl:rotate-180" aria-hidden="true">logout</span>
+        <span id="lbl-logout" data-design-text-token="label-lg">تسجيل الخروج</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    function setTheme(mode) {
+      const root = document.documentElement;
+      const darkBtn = document.getElementById('theme-dark');
+      const lightBtn = document.getElementById('theme-light');
+      const sub = document.getElementById('sub-theme');
+      const active = 'px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm';
+      const idle = 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+
+      if (mode === 'dark') {
+        root.classList.add('dark');
+        darkBtn.className = active;
+        lightBtn.className = idle;
+        sub.textContent = root.lang === 'ar' ? 'الوضع الداكن' : 'Dark mode';
+      } else {
+        root.classList.remove('dark');
+        lightBtn.className = active;
+        darkBtn.className = idle;
+        sub.textContent = root.lang === 'ar' ? 'الوضع الفاتح' : 'Light mode';
+      }
+    }
+
+    const i18n = {
+      ar: {
+        dir: 'rtl',
+        title: 'الملف الشخصي والإعدادات',
+        prefs: 'التفضيلات',
+        lang: 'اللغة',
+        langSub: 'العربية',
+        theme: 'المظهر',
+        dark: 'داكن',
+        light: 'فاتح',
+        account: 'الحساب',
+        pw: 'تغيير كلمة المرور',
+        ver: 'إصدار التطبيق',
+        logout: 'تسجيل الخروج'
+      },
+      en: {
+        dir: 'ltr',
+        title: 'Profile & settings',
+        prefs: 'Preferences',
+        lang: 'Language',
+        langSub: 'English (LTR)',
+        theme: 'Theme',
+        dark: 'Dark',
+        light: 'Light',
+        account: 'Account',
+        pw: 'Change password',
+        ver: 'App version',
+        logout: 'Log out'
+      }
+    };
+
+    function setLang(lang) {
+      const t = i18n[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('app-shell').dir = t.dir;
+      document.getElementById('page-title').textContent = t.title;
+      document.getElementById('sec-prefs').textContent = t.prefs;
+      document.getElementById('lbl-language').textContent = t.lang;
+      document.getElementById('sub-language').textContent = t.langSub;
+      document.getElementById('lbl-theme').textContent = t.theme;
+      document.getElementById('lbl-dark').textContent = t.dark;
+      document.getElementById('lbl-light').textContent = t.light;
+      document.getElementById('sec-account').textContent = t.account;
+      document.getElementById('lbl-password').textContent = t.pw;
+      document.getElementById('lbl-version').textContent = t.ver;
+      document.getElementById('lbl-logout').textContent = t.logout;
+
+      const enBtn = document.getElementById('lang-en');
+      const arBtn = document.getElementById('lang-ar');
+      const active = 'px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm';
+      const idle = 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+      if (lang === 'ar') {
+        arBtn.className = active;
+        enBtn.className = idle;
+      } else {
+        enBtn.className = active;
+        arBtn.className = idle;
+      }
+    }
+  </script>
+</body>
+</html>

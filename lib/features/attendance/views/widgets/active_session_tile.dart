@@ -2,7 +2,6 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_card.dart';
 import '../../../../core/widgets/status_badge.dart';
@@ -37,8 +36,10 @@ class ActiveSessionTile extends StatelessWidget {
     final mins = elapsed.inMinutes % 60;
     final elapsedLabel = hours > 0 ? '${hours}h ${mins}m' : '${mins}m';
 
+    final semantic = AppSemanticColors.of(context);
+
     return ElSafyCard(
-      borderColor: isMissed ? AppColors.warning : null,
+      borderColor: isMissed ? semantic.warning : null,
       child: Column(
         children: [
           Row(
@@ -95,7 +96,7 @@ class ActiveSessionTile extends StatelessWidget {
                   isMissed ? l10n.missedCheckoutLabel : l10n.activeInGym,
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.labelSmall?.copyWith(
-                    color: isMissed ? AppColors.warning : AppColors.success,
+                    color: isMissed ? semantic.warning : semantic.success,
                   ),
                 ),
               ),

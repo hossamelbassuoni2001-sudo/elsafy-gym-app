@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
@@ -28,13 +28,20 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
     final locale = Localizations.localeOf(context).languageCode;
     final subAsync = ref.watch(subscriptionDetailProvider(subscriptionId));
 
+    final scheme = Theme.of(context).colorScheme;
+    final semantic = AppSemanticColors.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
-        title: Text(l10n.subscriptionDetailsTitle),
+        title: Text(l10n.subscriptionDetailsTitle, style: textTheme.headlineSmall),
       ),
       bottomNavigationBar: const AdminBottomNav(currentIndex: 1),
       body: subAsync.when(
@@ -52,6 +59,8 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
 
           final isVip = sub.level == TraineeLevel.vip;
           final daysLeft = sub.daysLeft();
+          final expired = sub.isExpired();
+          final expiring = sub.isExpiringSoon();
           final dateFmt = DateFormat.yMMMd(locale);
 
           return ListView(
@@ -95,11 +104,16 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          '$daysLeft',
+                          CurrencyFormatter.formatNumber(
+                            daysLeft,
+                            locale: locale,
+                          ),
                           style: textTheme.headlineLarge?.copyWith(
-                            color: daysLeft <= 7
-                                ? AppColors.warning
-                                : AppColors.success,
+                            color: expired
+                                ? semantic.danger
+                                : (daysLeft <= 7
+                                    ? semantic.warning
+                                    : semantic.success),
                           ),
                         ),
                         Text(
@@ -116,7 +130,24 @@ class SubscriptionDetailsScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l10n.planAndPayment, style: textTheme.titleMedium),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(l10n.planAndPayment, style: textTheme.titleMedium),
+                        StatusBadge(
+                          label: expired
+                              ? l10n.statusExpired
+                              : (expiring
+                                  ? l10n.statusExpiringSoon
+                                  : l10n.statusActive),
+                          tone: expired
+                              ? StatusBadgeTone.danger
+                              : (expiring
+                                  ? StatusBadgeTone.warning
+                                  : StatusBadgeTone.success),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: AppTheme.gutterMd),
                     Column(
                       children: [

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى المدير — المتواجدون الآن</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Standard Admin Header with Back -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../05-admin-dashboard-ar/AdminDashboardAr.html" aria-label="العودة للرئيسية" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الصافى المدير</span>
+          <h1 class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">المتواجدون الآن</h1>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm leading-normal tabular-nums shrink-0">
+        <span class="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm">14 نشط</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Today's Summary Strip -->
+      <section class="grid grid-cols-3 gap-gutter-sm">
+        <article class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs text-center">
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الدخول</span>
+          <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-sm">142</span>
+        </article>
+        <article class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs text-center">
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">غادروا</span>
+          <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-sm">125</span>
+        </article>
+        <article class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning/40 flex flex-col gap-gutter-xs text-center">
+          <span class="font-label text-label-sm leading-normal text-warning" data-design-text-token="label-sm">لم يسجل</span>
+          <span class="font-headline text-headline-sm text-warning tabular-nums" data-design-text-token="headline-sm">3</span>
+        </article>
+      </section>
+
+      <!-- Tabs: Active in Gym / Left today -->
+      <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant" role="tablist" aria-label="تبويبات حالة المتواجدين">
+        <button id="tab-active" type="button" onclick="setFloorTab('active')" class="py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md leading-normal tabular-nums">
+          <span data-design-text-token="label-md">داخل الجيم (14)</span>
+        </button>
+        <button id="tab-left" type="button" onclick="setFloorTab('left')" class="py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md leading-normal tabular-nums">
+          <span data-design-text-token="label-md">غادروا اليوم (128)</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: Active in Gym -->
+      <section id="panel-active" class="flex flex-col gap-gutter-sm">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning/60 flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">خالد منصور</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+            </div>
+            <span class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">دخول 06:15 · بالداخل 3 س 45 د</span>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-warning/15 text-warning border border-warning/30 font-label text-label-sm leading-normal shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-sm">طويلة</span>
+          </span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">عمر القحطاني</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-accent text-on-accent font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+            </div>
+            <span class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">دخول 08:42 · بالداخل 1 س 18 د</span>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm leading-normal shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">داخل الجيم</span>
+          </span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">يوسف عادل</h2>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm leading-normal" data-design-text-token="label-sm">عادي</span>
+            </div>
+            <span class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">دخول 09:15 · بالداخل 45 د</span>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm leading-normal shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">داخل الجيم</span>
+          </span>
+        </article>
+      </section>
+
+      <!-- Tab 2: Left today -->
+      <section id="panel-left" hidden class="flex flex-col gap-gutter-sm">
+        <!-- Method: Exit QR -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">كريم نبيل</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm leading-normal shrink-0" data-design-text-token="label-sm">أنهى التمرين</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm text-body-sm">
+            <div class="flex flex-col items-start">
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الدخول</span>
+              <span dir="ltr" class="w-fit font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">07:10</span>
+            </div>
+            <div class="flex flex-col items-start">
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الخروج</span>
+              <span dir="ltr" class="w-fit font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">08:25</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">المدة</span>
+              <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">1 س 15 د</span>
+            </div>
+          </div>
+          <div class="pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">طريقة الخروج</span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm leading-normal text-accent" data-design-text-token="label-sm">مسح رمز الخروج</span>
+          </div>
+        </article>
+
+        <!-- Method: Ended by trainer -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">مصطفى حسن</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm leading-normal shrink-0" data-design-text-token="label-sm">أنهى التمرين</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm text-body-sm">
+            <div class="flex flex-col items-start">
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الدخول</span>
+              <span dir="ltr" class="w-fit font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">07:30</span>
+            </div>
+            <div class="flex flex-col items-start">
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الخروج</span>
+              <span dir="ltr" class="w-fit font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">09:00</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">المدة</span>
+              <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">1 س 30 د</span>
+            </div>
+          </div>
+          <div class="pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">طريقة الخروج</span>
+            <span class="font-label text-label-sm leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">أنهى الجلسة مدرب</span>
+          </div>
+        </article>
+
+        <!-- Method: Auto-closed (Missed check-out) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning/50 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">إبراهيم سالم</h2>
+            <span class="px-gutter-sm py-0.5 rounded-full bg-warning/15 text-warning border border-warning/30 font-label text-label-sm leading-normal shrink-0" data-design-text-token="label-sm">لم يسجل الخروج</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm text-body-sm">
+            <div class="flex flex-col items-start">
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الدخول</span>
+              <span dir="ltr" class="w-fit font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">05:30</span>
+            </div>
+            <div class="flex flex-col items-start">
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الخروج</span>
+              <span dir="ltr" class="w-fit font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">09:30</span>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">المدة</span>
+              <span class="font-title text-title-md leading-snug text-warning tabular-nums" data-design-text-token="title-md">4 س 00 د</span>
+            </div>
+          </div>
+          <div class="pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">طريقة الخروج</span>
+            <span class="font-label text-label-sm leading-normal text-warning" data-design-text-token="label-sm">إغلاق تلقائي</span>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Admin Bottom Navigation -->
+    <nav aria-label="التنقل الرئيسي للمدير" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5">
+      <a href="../05-admin-dashboard-ar/AdminDashboardAr.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-accent">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+      </a>
+      <a href="../06-subscriptions-list-ar/SubscriptionsListAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الأعضاء</span>
+      </a>
+      <a href="../12-expenses-ar/ExpensesAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المالية</span>
+      </a>
+      <a href="../13-maintenance-ar/MaintenanceAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الصيانة</span>
+      </a>
+      <a href="../42-admin-exit-qr-ar/AdminExitQRAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المزيد</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function setFloorTab(tab) {
+      const activeBtn = document.getElementById('tab-active');
+      const leftBtn = document.getElementById('tab-left');
+      const activePanel = document.getElementById('panel-active');
+      const leftPanel = document.getElementById('panel-left');
+
+      if (tab === 'active') {
+        activeBtn.classList.add('bg-accent', 'text-on-accent');
+        activeBtn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        leftBtn.classList.remove('bg-accent', 'text-on-accent');
+        leftBtn.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        activePanel.hidden = false;
+        leftPanel.hidden = true;
+      } else {
+        leftBtn.classList.add('bg-accent', 'text-on-accent');
+        leftBtn.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        activeBtn.classList.remove('bg-accent', 'text-on-accent');
+        activeBtn.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+        leftPanel.hidden = false;
+        activePanel.hidden = true;
+      }
+    }
+  </script>
+</body>
+</html>

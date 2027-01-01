@@ -2,10 +2,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -54,9 +54,15 @@ class _PracticeDetailsScreenState extends ConsumerState<PracticeDetailsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(
+          bottom: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+        ),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -96,7 +102,7 @@ class _PracticeDetailsScreenState extends ConsumerState<PracticeDetailsScreen> {
                       plan.exercises.length,
                     ),
                     style: textTheme.labelMedium?.copyWith(
-                      color: AppColors.accent,
+                      color: AppSemanticColors.of(context).accentHighlight,
                     ),
                     textAlign: TextAlign.end,
                     overflow: TextOverflow.ellipsis,
@@ -124,7 +130,7 @@ class _PracticeDetailsScreenState extends ConsumerState<PracticeDetailsScreen> {
             const SizedBox(height: AppTheme.gutterSm),
             ElSafyButton(
               label: plan.isDone ? l10n.markAsNotDone : l10n.markAsDone,
-              icon: Icons.check_circle_outline_rounded,
+              icon: Symbols.check_circle,
               isLoading: markState is PracticeMarkSubmitting,
               onPressed: () => ref
                   .read(vipPracticesViewModelProvider.notifier)
@@ -165,8 +171,8 @@ class _ExerciseCard extends StatelessWidget {
             children: [
               Checkbox(
                 value: checked,
-                activeColor: AppColors.accent,
-                checkColor: AppColors.onAccent,
+                activeColor: Theme.of(context).colorScheme.primary,
+                checkColor: Theme.of(context).colorScheme.onPrimary,
                 onChanged: (_) => onToggle(),
               ),
               Expanded(
@@ -195,10 +201,10 @@ class _ExerciseCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 48),
               child: ActionChip(
-                avatar: const Icon(
-                  Icons.play_circle_outline_rounded,
+                avatar: Icon(
+                  Symbols.play_circle,
                   size: 18,
-                  color: AppColors.accent,
+                  color: AppSemanticColors.of(context).accentHighlight,
                 ),
                 label: Text(l10n.formVideo),
                 onPressed: () {

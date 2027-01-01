@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>El-Safy Trainee — Exit Scanner (No Active Session) (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <header class="sticky top-0 z-20 bg-[#F7F8F5] border-b border-[#E3E6DD] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <a href="../22-trainee-home/TraineeHome.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F] shrink-0">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+ </a>
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm text-[#5C6154]" data-design-text-token="label-sm">El-Safy</span>
+ <h1 class="font-headline text-headline-sm text-[#14170F]" data-design-text-token="headline-sm">Exit Scanner</h1>
+ </div>
+ </div>
+
+ <span class="px-gutter-md py-gutter-xs rounded-full bg-[#F0F2EC] text-[#5C6154] border border-[#E3E6DD] font-label text-label-sm shrink-0" data-design-text-token="label-sm">No active session</span>
+ </header>
+
+ <main class="flex-1 px-page-margin py-gutter-lg flex flex-col justify-between gap-gutter-lg">
+ <section class="flex-1 flex flex-col items-center justify-center gap-gutter-md">
+ <div class="w-full aspect-square max-w-[320px] rounded-xl bg-[#FFFFFF] border border-[#B45309]/60 relative flex flex-col items-center justify-center p-gutter-xl overflow-hidden">
+ <span class="absolute top-5 start-5 w-8 h-8 border-t-4 border-s-4 border-[#B45309] rounded-tl-md"></span>
+ <span class="absolute top-5 end-5 w-8 h-8 border-t-4 border-e-4 border-[#B45309] rounded-tr-md"></span>
+ <span class="absolute bottom-5 start-5 w-8 h-8 border-b-4 border-s-4 border-[#B45309] rounded-bl-md"></span>
+ <span class="absolute bottom-5 end-5 w-8 h-8 border-b-4 border-e-4 border-[#B45309] rounded-br-md"></span>
+
+ <div class="flex flex-col items-center text-center gap-gutter-sm">
+ <div class="w-16 h-16 rounded-full bg-[#B45309]/10 text-[#B45309] flex items-center justify-center">
+ <span class="material-symbols-outlined text-headline-md-mobile" aria-hidden="true">event_busy</span>
+ </div>
+ <h2 class="font-title text-title-lg text-[#14170F]" data-design-text-token="title-lg">No active session</h2>
+ <p class="font-body text-body-sm text-[#5C6154]" data-design-text-token="body-sm">You do not have an active gym check-in right now. Check in with a trainer first.</p>
+ </div>
+ </div>
+ </section>
+
+ <section class="flex flex-col gap-gutter-sm">
+ <a href="../22-trainee-home/TraineeHome.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md px-gutter-lg rounded bg-[#B8F200] text-[#14170F] font-label text-label-lg flex items-center justify-center">
+ <span data-design-text-token="label-lg">Back to Home</span>
+ </a>
+ </section>
+ </main>
+ </div>
+</body>
+</html>

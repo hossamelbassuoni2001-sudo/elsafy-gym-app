@@ -3,6 +3,94 @@ import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 import 'app_typography.dart';
 
+/// Semantic status colors that adapt to Dark & Light palettes for WCAG AA contrast.
+class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
+  const AppSemanticColors({
+    required this.success,
+    required this.onSuccess,
+    required this.warning,
+    required this.onWarning,
+    required this.danger,
+    required this.onDanger,
+    required this.accentHighlight,
+    required this.onAccentHighlight,
+  });
+
+  final Color success;
+  final Color onSuccess;
+  final Color warning;
+  final Color onWarning;
+  final Color danger;
+  final Color onDanger;
+  final Color accentHighlight;
+  final Color onAccentHighlight;
+
+  static const dark = AppSemanticColors(
+    success: AppColors.success,
+    onSuccess: AppColors.onSuccess,
+    warning: AppColors.warning,
+    onWarning: AppColors.onWarning,
+    danger: AppColors.danger,
+    onDanger: AppColors.onDanger,
+    accentHighlight: AppColors.accent,
+    onAccentHighlight: AppColors.onAccent,
+  );
+
+  static const light = AppSemanticColors(
+    success: AppColors.lightSuccess,
+    onSuccess: Color(0xFFFFFFFF),
+    warning: AppColors.lightWarning,
+    onWarning: Color(0xFFFFFFFF),
+    danger: AppColors.lightDanger,
+    onDanger: Color(0xFFFFFFFF),
+    accentHighlight: AppColors.accent,
+    onAccentHighlight: AppColors.onAccent,
+  );
+
+  static AppSemanticColors of(BuildContext context) {
+    return Theme.of(context).extension<AppSemanticColors>() ?? dark;
+  }
+
+  @override
+  AppSemanticColors copyWith({
+    Color? success,
+    Color? onSuccess,
+    Color? warning,
+    Color? onWarning,
+    Color? danger,
+    Color? onDanger,
+    Color? accentHighlight,
+    Color? onAccentHighlight,
+  }) {
+    return AppSemanticColors(
+      success: success ?? this.success,
+      onSuccess: onSuccess ?? this.onSuccess,
+      warning: warning ?? this.warning,
+      onWarning: onWarning ?? this.onWarning,
+      danger: danger ?? this.danger,
+      onDanger: onDanger ?? this.onDanger,
+      accentHighlight: accentHighlight ?? this.accentHighlight,
+      onAccentHighlight: onAccentHighlight ?? this.onAccentHighlight,
+    );
+  }
+
+  @override
+  AppSemanticColors lerp(covariant ThemeExtension<AppSemanticColors>? other, double t) {
+    if (other is! AppSemanticColors) return this;
+    return AppSemanticColors(
+      success: Color.lerp(success, other.success, t)!,
+      onSuccess: Color.lerp(onSuccess, other.onSuccess, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+      onWarning: Color.lerp(onWarning, other.onWarning, t)!,
+      danger: Color.lerp(danger, other.danger, t)!,
+      onDanger: Color.lerp(onDanger, other.onDanger, t)!,
+      accentHighlight: Color.lerp(accentHighlight, other.accentHighlight, t)!,
+      onAccentHighlight:
+          Color.lerp(onAccentHighlight, other.onAccentHighlight, t)!,
+    );
+  }
+}
+
 /// Material 3 Dark & Light themes for El-Safy (الصافى).
 abstract final class AppTheme {
   static const double radiusSm = 8;
@@ -58,6 +146,7 @@ abstract final class AppTheme {
       scaffoldBackground: AppColors.darkSurface,
       inputFill: AppColors.darkSurfaceContainerHigh,
       cardColor: AppColors.darkSurfaceContainer,
+      semantic: AppSemanticColors.dark,
     );
   }
 
@@ -100,8 +189,9 @@ abstract final class AppTheme {
     return _buildTheme(
       colorScheme: colorScheme,
       scaffoldBackground: AppColors.lightSurface,
-      inputFill: AppColors.lightSurfaceContainerHigh,
+      inputFill: AppColors.lightSurfaceContainerLowest,
       cardColor: AppColors.lightSurfaceContainer,
+      semantic: AppSemanticColors.light,
     );
   }
 
@@ -110,6 +200,7 @@ abstract final class AppTheme {
     required Color scaffoldBackground,
     required Color inputFill,
     required Color cardColor,
+    required AppSemanticColors semantic,
   }) {
     final textTheme = AppTypography.textTheme(
       colorScheme.onSurface,
@@ -118,6 +209,8 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      fontFamily: AppTypography.uiFontFamily,
+      extensions: [semantic],
       colorScheme: colorScheme,
       scaffoldBackgroundColor: scaffoldBackground,
       textTheme: textTheme,
@@ -154,7 +247,7 @@ abstract final class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusDefault),
-          borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
+          borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusDefault),
@@ -166,8 +259,8 @@ abstract final class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.accent,
-          foregroundColor: AppColors.onAccent,
+          backgroundColor: semantic.accentHighlight,
+          foregroundColor: semantic.onAccentHighlight,
           elevation: 0,
           padding: const EdgeInsets.symmetric(
             horizontal: gutterXl,
@@ -183,6 +276,26 @@ abstract final class AppTheme {
         color: colorScheme.outlineVariant,
         thickness: 1,
         space: 1,
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(textStyle: textTheme.labelLarge),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(textStyle: textTheme.labelLarge),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: cardColor,
+        titleTextStyle: textTheme.titleLarge,
+        contentTextStyle: textTheme.bodyMedium,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => textTheme.labelSmall?.copyWith(
+            color: states.contains(WidgetState.selected)
+                ? colorScheme.primary
+                : colorScheme.onSurfaceVariant,
+          ),
+        ),
       ),
     );
   }

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Icon Options</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: #111509;
+      color: #E1E4CF;
+      padding: 20px;
+      width: 420px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: #1D2114;
+      border: 1px solid #434933;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #B8F200;
+      color: #151F00;
+    }
+    .name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #E1E4CF;
+    }
+    .preview-row {
+      display: flex;
+      gap: 8px;
+    }
+    .pill-dark {
+      flex: 1;
+      background: #191D10;
+      border: 1px solid #2D3320;
+      border-radius: 12px;
+      padding: 10px 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+    .pill-light {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1px solid #E3E6DD;
+      border-radius: 12px;
+      padding: 10px 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+    .icon-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .lbl-dark-active { font-size: 10px; font-weight: 700; color: #B8F200; }
+    .lbl-dark-off { font-size: 10px; font-weight: 600; color: #C3CAAD; }
+    .lbl-light-active { font-size: 10px; font-weight: 700; color: #4A6300; }
+    .lbl-light-off { font-size: 10px; font-weight: 600; color: #5C6154; }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <!-- Option A: Modern Home -->
+    <div class="card">
+      <div class="card-header">
+        <span class="name">Rounded Home</span>
+        <span class="badge">A</span>
+      </div>
+      <div class="preview-row">
+        <div class="pill-dark">
+          <div class="icon-col" style="color:#B8F200">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.71 2.29a1 1 0 0 0-1.42 0l-8 7.5A2 2 0 0 0 2.66 11.25V19a3 3 0 0 0 3 3h12.68a3 3 0 0 0 3-3v-7.75a2 2 0 0 0-.63-1.46l-8-7.5ZM14 18h-4a1 1 0 0 1 0-2h4a1 1 0 0 1 0 2Z"/>
+            </svg>
+            <span class="lbl-dark-active">Active</span>
+          </div>
+          <div class="icon-col" style="color:#C3CAAD">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5V19a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19v-8.5Z"/>
+              <path d="M9.5 17h5"/>
+            </svg>
+            <span class="lbl-dark-off">Idle</span>
+          </div>
+        </div>
+      </div>
+      <div class="preview-row">
+        <div class="pill-light">
+          <div class="icon-col" style="color:#4A6300">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.71 2.29a1 1 0 0 0-1.42 0l-8 7.5A2 2 0 0 0 2.66 11.25V19a3 3 0 0 0 3 3h12.68a3 3 0 0 0 3-3v-7.75a2 2 0 0 0-.63-1.46l-8-7.5ZM14 18h-4a1 1 0 0 1 0-2h4a1 1 0 0 1 0 2Z"/>
+            </svg>
+            <span class="lbl-light-active">Active</span>
+          </div>
+          <div class="icon-col" style="color:#5C6154">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5V19a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19v-8.5Z"/>
+              <path d="M9.5 17h5"/>
+            </svg>
+            <span class="lbl-light-off">Idle</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option B: 2x2 Squircle Grid -->
+    <div class="card">
+      <div class="card-header">
+        <span class="name">Squircle Grid</span>
+        <span class="badge">B</span>
+      </div>
+      <div class="preview-row">
+        <div class="pill-dark">
+          <div class="icon-col" style="color:#B8F200">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="8" height="8" rx="3"/>
+              <rect x="13" y="3" width="8" height="8" rx="3"/>
+              <rect x="3" y="13" width="8" height="8" rx="3"/>
+              <rect x="13" y="13" width="8" height="8" rx="3"/>
+            </svg>
+            <span class="lbl-dark-active">Active</span>
+          </div>
+          <div class="icon-col" style="color:#C3CAAD">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2.5"/>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="2.5"/>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2.5"/>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2.5"/>
+            </svg>
+            <span class="lbl-dark-off">Idle</span>
+          </div>
+        </div>
+      </div>
+      <div class="preview-row">
+        <div class="pill-light">
+          <div class="icon-col" style="color:#4A6300">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="8" height="8" rx="3"/>
+              <rect x="13" y="3" width="8" height="8" rx="3"/>
+              <rect x="3" y="13" width="8" height="8" rx="3"/>
+              <rect x="13" y="13" width="8" height="8" rx="3"/>
+            </svg>
+            <span class="lbl-light-active">Active</span>
+          </div>
+          <div class="icon-col" style="color:#5C6154">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2.5"/>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="2.5"/>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2.5"/>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2.5"/>
+            </svg>
+            <span class="lbl-light-off">Idle</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option C: Grid + Circle Accent -->
+    <div class="card">
+      <div class="card-header">
+        <span class="name">Modern Apps</span>
+        <span class="badge">C</span>
+      </div>
+      <div class="preview-row">
+        <div class="pill-dark">
+          <div class="icon-col" style="color:#B8F200">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="8" height="8" rx="2.5"/>
+              <circle cx="17" cy="7" r="4"/>
+              <rect x="3" y="13" width="8" height="8" rx="2.5"/>
+              <rect x="13" y="13" width="8" height="8" rx="2.5"/>
+            </svg>
+            <span class="lbl-dark-active">Active</span>
+          </div>
+          <div class="icon-col" style="color:#C3CAAD">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/>
+              <circle cx="17" cy="7" r="3.5"/>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/>
+            </svg>
+            <span class="lbl-dark-off">Idle</span>
+          </div>
+        </div>
+      </div>
+      <div class="preview-row">
+        <div class="pill-light">
+          <div class="icon-col" style="color:#4A6300">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="8" height="8" rx="2.5"/>
+              <circle cx="17" cy="7" r="4"/>
+              <rect x="3" y="13" width="8" height="8" rx="2.5"/>
+              <rect x="13" y="13" width="8" height="8" rx="2.5"/>
+            </svg>
+            <span class="lbl-light-active">Active</span>
+          </div>
+          <div class="icon-col" style="color:#5C6154">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2.2"/>
+              <circle cx="17" cy="7" r="3.5"/>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2.2"/>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2.2"/>
+            </svg>
+            <span class="lbl-light-off">Idle</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Option D: Speedometer / Gauge -->
+    <div class="card">
+      <div class="card-header">
+        <span class="name">Gauge / Pulse</span>
+        <span class="badge">D</span>
+      </div>
+      <div class="preview-row">
+        <div class="pill-dark">
+          <div class="icon-col" style="color:#B8F200">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3a9 9 0 0 0-9 9c0 3.1 1.56 5.83 3.94 7.45A1 1 0 0 0 8.5 18.6v0A7 7 0 1 1 19 12c0 2.02-.86 3.84-2.23 5.12a1 1 0 0 0 1.36 1.46A9 9 0 0 0 12 3Z" fill="currentColor"/>
+              <path d="M12 13l4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="13" r="2.2" fill="currentColor"/>
+            </svg>
+            <span class="lbl-dark-active">Active</span>
+          </div>
+          <div class="icon-col" style="color:#C3CAAD">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round">
+              <path d="M6.34 17.66A8 8 0 1 1 17.66 17.66"/>
+              <path d="M12 13l3.5-3.5"/>
+              <circle cx="12" cy="13" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="lbl-dark-off">Idle</span>
+          </div>
+        </div>
+      </div>
+      <div class="preview-row">
+        <div class="pill-light">
+          <div class="icon-col" style="color:#4A6300">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3a9 9 0 0 0-9 9c0 3.1 1.56 5.83 3.94 7.45A1 1 0 0 0 8.5 18.6v0A7 7 0 1 1 19 12c0 2.02-.86 3.84-2.23 5.12a1 1 0 0 0 1.36 1.46A9 9 0 0 0 12 3Z" fill="currentColor"/>
+              <path d="M12 13l4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="13" r="2.2" fill="currentColor"/>
+            </svg>
+            <span class="lbl-light-active">Active</span>
+          </div>
+          <div class="icon-col" style="color:#5C6154">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round">
+              <path d="M6.34 17.66A8 8 0 1 1 17.66 17.66"/>
+              <path d="M12 13l3.5-3.5"/>
+              <circle cx="12" cy="13" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="lbl-light-off">Idle</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

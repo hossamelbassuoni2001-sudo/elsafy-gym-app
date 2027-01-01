@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>El Safy Gym Admin — Expenses (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F5F5F6] text-[#121214] font-body antialiased">
+ <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Standard Admin App Header -->
+ <header class="sticky top-0 z-20 bg-[#F5F5F6] border-b border-[#E1E2E5] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <img src="../../images/el-safy-logo.png" alt="El Safy Gym" class="w-9 h-9 object-contain rounded-full shrink-0">
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm text-[#55575D]" data-design-text-token="label-sm">El Safy Gym Admin</span>
+ <h1 class="font-headline text-headline-sm text-[#121214]" data-design-text-token="headline-sm">Expenses</h1>
+ </div>
+ </div>
+
+ <div class="flex items-center gap-gutter-sm">
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F5F6] text-[#121214]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 end-2 w-2 h-2 rounded-full bg-[#D71920]"></span>
+ </button>
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Profile and settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F5F6] text-[#121214]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+ </button>
+ </div>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+ <!-- Category Summary List -->
+ <section class="flex flex-col gap-gutter-sm">
+ <div class="flex items-center justify-between">
+ <h2 class="font-title text-title-md text-[#121214]" data-design-text-token="title-md">December expenses</h2>
+ <span class="font-headline text-headline-sm text-[#B51218] tabular-nums" data-design-text-token="headline-sm">$11,350</span>
+ </div>
+
+ <div class="w-full rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] divide-y divide-[#E1E2E5]">
+ <div class="p-gutter-lg flex items-center justify-between">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-lg text-[#B45309]" aria-hidden="true">bolt</span>
+ <div class="flex flex-col">
+ <span class="font-title text-title-md text-[#121214]" data-design-text-token="title-md">Electricity</span>
+ <span class="font-body text-body-sm text-[#55575D] tabular-nums" data-design-text-token="body-sm">Meter: 4,820 kWh · Dec 27</span>
+ </div>
+ </div>
+ <span class="font-title text-title-md text-[#121214] tabular-nums" data-design-text-token="title-md">$980</span>
+ </div>
+
+ <div class="p-gutter-lg flex items-center justify-between">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-lg text-[#446279]" aria-hidden="true">water_drop</span>
+ <div class="flex flex-col">
+ <span class="font-title text-title-md text-[#121214]" data-design-text-token="title-md">Water</span>
+ <span class="font-body text-body-sm text-[#55575D] tabular-nums" data-design-text-token="body-sm">Meter: 148 m³ · Dec 26</span>
+ </div>
+ </div>
+ <span class="font-title text-title-md text-[#121214] tabular-nums" data-design-text-token="title-md">$220</span>
+ </div>
+
+ <div class="p-gutter-lg flex items-center justify-between">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-lg text-[#B51218]" aria-hidden="true">badge</span>
+ <div class="flex flex-col">
+ <span class="font-title text-title-md text-[#121214]" data-design-text-token="title-md">Salaries</span>
+ <span class="font-body text-body-sm text-[#55575D]" data-design-text-token="body-sm">14 trainers &amp; staff · Dec 25</span>
+ </div>
+ </div>
+ <span class="font-title text-title-md text-[#121214] tabular-nums" data-design-text-token="title-md">$6,400</span>
+ </div>
+
+ <div class="p-gutter-lg flex items-center justify-between">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-lg text-[#55575D]" aria-hidden="true">apartment</span>
+ <div class="flex flex-col">
+ <span class="font-title text-title-md text-[#121214]" data-design-text-token="title-md">Rent &amp; Maintenance</span>
+ <span class="font-body text-body-sm text-[#55575D]" data-design-text-token="body-sm">Facility lease + Treadmill #4</span>
+ </div>
+ </div>
+ <span class="font-title text-title-md text-[#121214] tabular-nums" data-design-text-token="title-md">$3,750</span>
+ </div>
+ </div>
+ </section>
+
+ <!-- Add Expense Form -->
+ <section class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex flex-col gap-gutter-md">
+ <h2 class="font-title text-title-lg text-[#121214]" data-design-text-token="title-lg">Add expense</h2>
+ <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault()">
+ <label class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md text-[#121214]" data-design-text-token="label-md">Category</span>
+ <select id="exp-category" onchange="toggleMeter()" class="w-full px-gutter-lg py-gutter-md rounded bg-[#F5F5F6] border border-[#E1E2E5] text-[#121214] font-body text-body-md">
+ <option value="electricity">Electricity</option>
+ <option value="water">Water</option>
+ <option value="maintenance">Maintenance</option>
+ <option value="salaries">Salaries</option>
+ <option value="rent">Rent</option>
+ <option value="other">Other</option>
+ </select>
+ </label>
+
+ <div class="grid grid-cols-2 gap-gutter-md">
+ <label class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md text-[#121214]" data-design-text-token="label-md">Amount ($)</span>
+ <input type="number" inputmode="decimal" placeholder="0.00" class="w-full px-gutter-md py-gutter-md rounded bg-[#F5F5F6] border border-[#E1E2E5] text-[#121214] font-body text-body-md tabular-nums">
+ </label>
+ <label class="flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md text-[#121214]" data-design-text-token="label-md">Date</span>
+ <input type="date" value="2026-12-28" class="w-full px-gutter-md py-gutter-md rounded bg-[#F5F5F6] border border-[#E1E2E5] text-[#121214] font-body text-body-sm tabular-nums">
+ </label>
+ </div>
+
+ <label id="meter-field" class="w-full flex flex-col gap-gutter-xs">
+ <span id="meter-label" class="font-label text-label-md text-[#121214]" data-design-text-token="label-md">Meter reading (kWh)</span>
+ <input type="number" inputmode="numeric" placeholder="e.g. 4820" class="w-full px-gutter-lg py-gutter-md rounded bg-[#F5F5F6] border border-[#E1E2E5] text-[#121214] font-body text-body-md tabular-nums">
+ </label>
+
+ <label class="w-full flex flex-col gap-gutter-xs">
+ <span class="font-label text-label-md text-[#121214]" data-design-text-token="label-md">Note</span>
+ <input type="text" placeholder="Optional invoice or supplier note" class="w-full px-gutter-lg py-gutter-md rounded bg-[#F5F5F6] border border-[#E1E2E5] text-[#121214] font-body text-body-md">
+ </label>
+
+ <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded bg-[#D71920] text-[#FFFFFF] font-label text-label-lg">
+ <span data-design-text-token="label-lg">Save expense</span>
+ </button>
+ </form>
+ </section>
+ </main>
+
+ <!-- Admin Bottom Navigation -->
+ <nav aria-label="Admin navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E1E2E5] px-gutter-sm py-gutter-xs grid grid-cols-5">
+ <a href="#dashboard" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <svg class="w-5 h-5 my-[2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V19a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19v-8.5Z"/><path d="M9.5 17h5"/></svg>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+ </a>
+ <a href="#members" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Members</span>
+ </a>
+ <a href="#finance" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#B51218]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">payments</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Finance</span>
+ </a>
+ <a href="#maintenance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Maintenance</span>
+ </a>
+ <a href="#more" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+ </a>
+ </nav>
+ </div>
+
+ <script>
+ function toggleMeter() {
+ const cat = document.getElementById('exp-category').value;
+ const field = document.getElementById('meter-field');
+ const label = document.getElementById('meter-label');
+ if (cat === 'electricity') {
+ field.hidden = false;
+ label.textContent = 'Meter reading (kWh)';
+ } else if (cat === 'water') {
+ field.hidden = false;
+ label.textContent = 'Meter reading (m³)';
+ } else {
+ field.hidden = true;
+ }
+ }
+ </script>
+</body>
+</html>

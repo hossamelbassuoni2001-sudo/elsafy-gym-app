@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>الصافى — تسجيل الدخول (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased leading-relaxed">
+ <main id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col justify-between gap-section">
+ <!-- Top Bar: Brand + Language Switch -->
+ <header class="flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <div class="w-10 h-10 rounded bg-[#B8F200] text-[#14170F] flex items-center justify-center">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+ </div>
+ <span class="font-headline text-headline-sm text-[#14170F]" data-design-text-token="headline-sm">الصافى</span>
+ </div>
+
+ <!-- Language Switch (العربية / English) -->
+ <div class="inline-flex items-center p-gutter-xs rounded-full bg-[#FFFFFF] border border-[#E3E6DD]" role="group" aria-label="تبديل اللغة">
+ <button id="btn-lang-ar" type="button" onclick="setLang('ar')" class="px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm transition-colors duration-state-change">
+ <span data-design-text-token="label-sm">العربية</span>
+ </button>
+ <button id="btn-lang-en" type="button" onclick="setLang('en')" class="px-gutter-md py-gutter-xs rounded-full text-[#5C6154] font-label text-label-sm transition-colors duration-state-change">
+ <span data-design-text-token="label-sm">English</span>
+ </button>
+ </div>
+ </header>
+
+ <!-- Login Card & Form -->
+ <section class="flex flex-col gap-gutter-xl my-auto">
+ <div class="flex flex-col gap-gutter-xs">
+ <h1 id="login-title" class="font-headline text-headline-lg-mobile leading-snug text-[#14170F] text-balance" data-design-text-token="headline-lg-mobile">مرحباً بعودتك</h1>
+ <p id="login-subtitle" class="font-body text-body-md leading-relaxed text-[#5C6154] text-pretty" data-design-text-token="body-md">سجّل الدخول برقم الهاتف أو البريد الإلكتروني للمتابعة.</p>
+ </div>
+
+ <form class="flex flex-col gap-gutter-lg" onsubmit="event.preventDefault()">
+ <!-- Phone or Email -->
+ <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+ <span id="label-identifier" class="font-label text-label-md leading-normal text-[#14170F]" data-design-text-token="label-md">رقم الهاتف أو البريد الإلكتروني</span>
+ <div class="relative flex items-center">
+ <span class="material-symbols-outlined absolute start-gutter-lg text-[#5C6154] text-title-md pointer-events-none" aria-hidden="true">person</span>
+ <input id="input-identifier" type="text" placeholder="+966 50 482 1920 أو name@elsafy.app" inputmode="email" class="w-full ps-11 pe-gutter-lg py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] placeholder:text-[#5C6154] font-body text-body-md leading-normal focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ </div>
+ </label>
+
+ <!-- Password with reveal toggle -->
+ <div class="w-full flex flex-col gap-gutter-xs">
+ <div class="flex items-center justify-between gap-gutter-sm">
+ <label for="input-password" id="label-password" class="font-label text-label-md leading-normal text-[#14170F]" data-design-text-token="label-md">كلمة المرور</label>
+ <a id="link-forgot" href="#forgot" class="font-label text-label-sm leading-normal text-[#4A6300] hover:underline" data-design-text-token="label-sm">نسيت كلمة المرور؟</a>
+ </div>
+ <div class="relative flex items-center">
+ <span class="material-symbols-outlined absolute start-gutter-lg text-[#5C6154] text-title-md pointer-events-none" aria-hidden="true">lock</span>
+ <input id="input-password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور" class="w-full ps-11 pe-12 py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] placeholder:text-[#5C6154] font-body text-body-md leading-normal focus:outline-none focus:border-[#4A6300] focus-visible:ring-2 focus-visible:ring-[#4A6300]">
+ <button type="button" onclick="togglePassword()" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute end-gutter-md text-[#5C6154] hover:text-[#14170F] p-gutter-xs rounded-full">
+ <span id="eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+ </button>
+ </div>
+ </div>
+
+ <!-- Primary CTA -->
+ <button
+ data-component-id="button-primary"
+ data-component-type="button"
+ data-component-variant="primary"
+ type="submit"
+ class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-[#B8F200] text-[#14170F] font-label text-label-lg leading-normal transition-colors duration-state-change ease-state-change hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A6300] mt-gutter-sm"
+ >
+ <span id="btn-signin-label" data-design-text-token="label-lg">تسجيل الدخول</span>
+ <span class="material-symbols-outlined text-title-md rtl:rotate-180" aria-hidden="true">arrow_forward</span>
+ </button>
+ </form>
+ </section>
+
+ <!-- Footer Help Note -->
+ <footer class="text-center">
+ <p id="login-footer" class="font-body text-body-sm leading-relaxed text-[#5C6154]" data-design-text-token="body-sm">
+ متدرب جديد؟ اطلب من المدرب في الاستقبال تفعيل اشتراكك.
+ </p>
+ </footer>
+ </main>
+
+ <script>
+ function togglePassword() {
+ const input = document.getElementById('input-password');
+ const icon = document.getElementById('eye-icon');
+ if (input.type === 'password') {
+ input.type = 'text';
+ icon.textContent = 'visibility_off';
+ } else {
+ input.type = 'password';
+ icon.textContent = 'visibility';
+ }
+ }
+
+ const copy = {
+ ar: {
+ dir: 'rtl',
+ title: 'مرحباً بعودتك',
+ subtitle: 'سجّل الدخول برقم الهاتف أو البريد الإلكتروني للمتابعة.',
+ idLabel: 'رقم الهاتف أو البريد الإلكتروني',
+ idPlaceholder: '+966 50 482 1920 أو name@elsafy.app',
+ pwLabel: 'كلمة المرور',
+ pwPlaceholder: 'أدخل كلمة المرور',
+ forgot: 'نسيت كلمة المرور؟',
+ signin: 'تسجيل الدخول',
+ footer: 'متدرب جديد؟ اطلب من المدرب في الاستقبال تفعيل اشتراكك.'
+ },
+ en: {
+ dir: 'ltr',
+ title: 'Welcome back',
+ subtitle: 'Sign in with your phone number or email to continue.',
+ idLabel: 'Phone or email',
+ idPlaceholder: '+966 50 482 1920 or name@elsafy.app',
+ pwLabel: 'Password',
+ pwPlaceholder: 'Enter your password',
+ forgot: 'Forgot password?',
+ signin: 'Sign in',
+ footer: 'New trainee? Ask your trainer at the front desk to activate your subscription.'
+ }
+ };
+
+ function setLang(lang) {
+ const t = copy[lang];
+ document.documentElement.lang = lang;
+ document.getElementById('app-shell').dir = t.dir;
+ document.getElementById('login-title').textContent = t.title;
+ document.getElementById('login-subtitle').textContent = t.subtitle;
+ document.getElementById('label-identifier').textContent = t.idLabel;
+ document.getElementById('input-identifier').placeholder = t.idPlaceholder;
+ document.getElementById('label-password').textContent = t.pwLabel;
+ document.getElementById('input-password').placeholder = t.pwPlaceholder;
+ document.getElementById('link-forgot').textContent = t.forgot;
+ document.getElementById('btn-signin-label').textContent = t.signin;
+ document.getElementById('login-footer').textContent = t.footer;
+
+ const enBtn = document.getElementById('btn-lang-en');
+ const arBtn = document.getElementById('btn-lang-ar');
+ if (lang === 'ar') {
+ arBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm transition-colors duration-state-change';
+ enBtn.className = 'px-gutter-md py-gutter-xs rounded-full text-[#5C6154] font-label text-label-sm transition-colors duration-state-change';
+ } else {
+ enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm transition-colors duration-state-change';
+ arBtn.className = 'px-gutter-md py-gutter-xs rounded-full text-[#5C6154] font-label text-label-sm transition-colors duration-state-change';
+ }
+ }
+ </script>
+</body>
+</html>

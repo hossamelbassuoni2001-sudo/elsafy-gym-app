@@ -1,44 +1,165 @@
 <!DOCTYPE html>
-<html lang=\"ar\" class=\"dark\">
+<html lang="ar" class="dark">
 <head>
-  <meta charset=\"UTF-8\">
-  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
-  <title>الصافى المتدرب — الرئيسية (نشط بالجيم)</title>
-  <script src=\"https://cdn.tailwindcss.com?plugins=forms,container-queries\"></script>\n  <script id=\"tailwind-config\" src=\"../../tailwind.config.js\"></script>
-  <link href=\"https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap\" rel=\"stylesheet\">
-  <link href=\"https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap\" rel=\"stylesheet\">
-  <link href=\"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block\" rel=\"stylesheet\">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى جيم المتدرب — الرئيسية (جلسة نشطة)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
   </style>
 </head>
-<body class=\"bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased\">
-  <div id=\"app-shell\" dir=\"rtl\" class=\"min-h-screen w-full max-w-md mx-auto flex flex-col justify-between relative\">
-    <!-- Header -->
-    <header class=\"bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md sticky top-0 z-20\">
-      <div class=\"flex items-center gap-gutter-sm\">
-        <div class=\"w-10 h-10 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0\">
-          <span class=\"material-symbols-outlined text-title-lg\" style=\"font-variation-settings: 'FILL' 1;\">fitness_center</span>
-        </div>
-        <div class=\"flex flex-col\">
-          <span class=\"font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant\" data-design-text-token=\"label-sm\">الصافى</span>
-          <span class=\"font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface\" data-design-text-token=\"headline-sm\">عمر القحطاني</span>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Standard Trainee App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../../images/el-safy-logo.png" alt="الصافى جيم" class="w-9 h-9 object-contain rounded-full shrink-0">
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الصافى جيم</span>
+          <h1 class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">الرئيسية</h1>
         </div>
       </div>
 
-      <div class=\"flex items-center gap-gutter-xs\">
-        <a href=\"../37-exit-scanner-ar/ExitScannerAr.html\" class=\"px-gutter-md py-1.5 rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm leading-normal flex items-center gap-1 shadow-sm\">
-          <span class=\"w-2 h-2 rounded-full bg-success animate-pulse\" aria-hidden=\"true\"></span>
-          <span>داخل الجيم</span>
-        </a>
-        <a href=\"../25-notifications-ar/NotificationsAr.html\" aria-label=\"الإشعارات\" class=\"w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center text-light-on-surface dark:text-dark-on-surface relative\">
-          <span class=\"material-symbols-outlined text-title-lg\">notifications</span>
-          <span class=\"absolute top-2 right-2 w-2 h-2 rounded-full bg-accent\"></span>
-        </a>
-      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الملف الشخصي والإعدادات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+      </button>
     </header>
 
-    <!-- Main Content -->
-    <main class=\"flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg pb-24\">
-      <!-- Active Gym Session Card -->
-      <section data-component-id=\"card-elevated\" data-component-type=\"card\" data-component-variant=\"elevated\" class=\"p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-accent/40 flex flex-col gap-gutter-md relative overflow-hidden shadow-lg\">\n        <div class=\"absolute top-0 right-0 w-1.5 h-full bg-accent\"></div>\n        <div class=\"flex items-center justify-between\">\n          <span class=\"px-gutter-sm py-0.5 rounded-full bg-success/15 text-success font-label text-label-xs leading-normal\">جلسة نشطة الآن</span>\n          <div class=\"flex items-center gap-1 font-mono text-mono-md text-accent tabular-nums\" dir=\"ltr\">\n            <span class=\"material-symbols-outlined text-title-md\">timer</span>\n            <span>01:14:22</span>\n          </div>\n        </div>\n\n        <div class=\"flex flex-col gap-1\">\n          <h2 class=\"font-headline text-headline-md-mobile leading-snug text-light-on-surface dark:text-dark-on-surface\" data-design-text-token=\"headline-md-mobile\">تم تسجيل الدخول بنجاح</h2>\n          <p class=\"font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant\" data-design-text-token=\"body-sm\">أنت تتمرن الآن في فرع الرياض الرئيسي. لا تنسَ مسح رمز الخروج عند المغادرة.</p>\n        </div>\n\n        <div class=\"pt-2 flex items-center gap-gutter-sm\">\n          <a href=\"../37-exit-scanner-ar/ExitScannerAr.html\" class=\"flex-1 py-2.5 px-4 rounded bg-accent text-on-accent font-label text-label-md leading-normal text-center shadow\">\n            مسح رمز الخروج\n          </a>\n        </div>\n      </section>\n\n      <!-- Quick Access / Trainer / Stats -->\n      <div class=\"grid grid-cols-2 gap-gutter-md\">\n        <section class=\"p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2\">\n          <span class=\"material-symbols-outlined text-title-lg text-accent\">bolt</span>\n          <span class=\"font-title text-title-sm text-light-on-surface dark:text-dark-on-surface\">التمارين الحالية</span>\n          <span class=\"font-body text-body-xs text-light-on-surface-variant dark:text-dark-on-surface-variant\">جدول اليوم: صدر وباي</span>\n        </section>\n        <section class=\"p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2\">\n          <span class=\"material-symbols-outlined text-title-lg text-accent\">fitness_center</span>\n          <span class=\"font-title text-title-sm text-light-on-surface dark:text-dark-on-surface\">المدرب الشخصي</span>\n          <span class=\"font-body text-body-xs text-light-on-surface-variant dark:text-dark-on-surface-variant\">كابتن أحمد خالد</span>\n        </section>\n      </div>\n    </main>\n\n    <!-- Bottom Navigation Bar -->\n    <nav aria-label=\"التنقل السفلي\" class=\"fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-2 flex items-center justify-around z-30\">\n      <a href=\"../36-trainee-home-active-ar/TraineeHomeActiveAr.html\" class=\"flex flex-col items-center gap-1 text-accent\">\n        <span class=\"material-symbols-outlined text-title-lg\" style=\"font-variation-settings: 'FILL' 1;\">home</span>\n        <span class=\"font-label text-label-xs\">الرئيسية</span>\n      </a>\n      <a href=\"../22-trainee-schedule-ar/TraineeScheduleAr.html\" class=\"flex flex-col items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant\">\n        <span class=\"material-symbols-outlined text-title-lg\">calendar_month</span>\n        <span class=\"font-label text-label-xs\">الجدول</span>\n      </a>\n      <a href=\"../23-trainee-nutrition-ar/TraineeNutritionAr.html\" class=\"flex flex-col items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant\">\n        <span class=\"material-symbols-outlined text-title-lg\">restaurant</span>\n        <span class=\"font-label text-label-xs\">التغذية</span>\n      </a>\n      <a href=\"../24-trainee-profile-ar/TraineeProfileAr.html\" class=\"flex flex-col items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant\">\n        <span class=\"material-symbols-outlined text-title-lg\">person</span>\n        <span class=\"font-label text-label-xs\">حسابي</span>\n      </a>\n    </nav>\n  </div>\n</body>\n</html>\n
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Greeting + Level Badge -->
+      <section class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">أهلاً بعودتك،</span>
+          <h2 class="font-headline text-headline-md-mobile leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md-mobile">عمر القحطاني</h2>
+        </div>
+        <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm leading-normal shrink-0" data-design-text-token="label-sm">مميز</span>
+      </section>
+
+      <!-- Active Gym Session Hero Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-success/40 flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-component-id="badge-active-gym" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success/15 text-success border border-success/30 font-label text-label-sm leading-normal">
+            <span class="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">داخل الجيم</span>
+          </span>
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">29 ديسمبر 2026</span>
+        </div>
+
+        <!-- Running Timer -->
+        <div class="flex flex-col items-center justify-center py-gutter-sm gap-gutter-xs">
+          <span class="font-label text-label-md leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">مدة الجلسة</span>
+          <span id="session-timer" dir="ltr" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="display-lg-mobile">01:14:28</span>
+        </div>
+
+        <!-- Check-in Info Row -->
+        <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">وقت الدخول</span>
+            <span dir="ltr" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface text-start tabular-nums" data-design-text-token="mono-md">08:42</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs text-end">
+            <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">سُجل بواسطة</span>
+            <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">المدرب طارق</span>
+          </div>
+        </div>
+
+        <!-- Large Scan Exit QR Button -->
+        <a href="../37-exit-scanner-ar/ExitScannerAr.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-gutter-md px-gutter-lg rounded bg-accent text-on-accent font-label text-label-lg leading-normal flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+          <span data-design-text-token="label-lg">مسح رمز الخروج</span>
+        </a>
+      </article>
+
+      <!-- Subscription Summary Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-11 h-11 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center text-light-primary dark:text-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">card_membership</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">68 يوماً متبقياً</span>
+            <span class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">ينتهي في 13 يناير 2027</span>
+          </div>
+        </div>
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm leading-normal shrink-0" data-design-text-token="label-sm">نشط</span>
+      </article>
+
+      <!-- Recent Attendance -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-title text-title-lg leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">الحضور الأخير</h3>
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">18 زيارة هذا الشهر</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">26 ديسمبر 2026</span>
+                <span class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">أنهى التمرين · 1 س 12 د</span>
+              </div>
+            </div>
+            <span dir="ltr" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">17:15</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">24 ديسمبر 2026</span>
+                <span class="font-body text-body-sm leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">أنهى التمرين · 58 د</span>
+              </div>
+            </div>
+            <span dir="ltr" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-md">18:05</span>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Trainee VIP Bottom Navigation (4 tabs) -->
+    <nav aria-label="تنقل المتدرب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4">
+      <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+      </a>
+      <a href="#my-qr" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">رمزي</span>
+      </a>
+      <a href="#practices" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fitness_center</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">التمارين</span>
+      </a>
+      <a href="#notifications" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الإشعارات</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      let totalSeconds = 1 * 3600 + 14 * 60 + 28;
+      const timerEl = document.getElementById('session-timer');
+      setInterval(() => {
+        totalSeconds += 1;
+        const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        const secs = String(totalSeconds % 60).padStart(2, '0');
+        timerEl.textContent = `${hrs}:${mins}:${secs}`;
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>

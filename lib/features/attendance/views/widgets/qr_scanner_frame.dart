@@ -1,8 +1,8 @@
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 
 /// Reusable QR scanner viewfinder wrapping `mobile_scanner` with corner reticles
@@ -62,7 +62,7 @@ class QrScannerFrame extends StatelessWidget {
                         return _ScannerPlaceholder(
                           title: l10n.cameraDeniedTitle,
                           subtitle: l10n.cameraDeniedBody,
-                          icon: Icons.no_photography_outlined,
+                          icon: Symbols.no_photography,
                           isError: true,
                         );
                       },
@@ -71,7 +71,7 @@ class QrScannerFrame extends StatelessWidget {
                     _ScannerPlaceholder(
                       title: title,
                       subtitle: subtitle,
-                      icon: Icons.qr_code_scanner_rounded,
+                      icon: Symbols.qr_code_scanner,
                     ),
                   const _CornerReticles(),
                 ],
@@ -83,7 +83,7 @@ class QrScannerFrame extends StatelessWidget {
           const SizedBox(height: AppTheme.gutterMd),
           OutlinedButton.icon(
             onPressed: () => controller?.toggleTorch(),
-            icon: const Icon(Icons.flashlight_on_rounded, size: 18),
+            icon: const Icon(Symbols.flashlight_on, size: 18),
             label: Text(l10n.toggleFlash, style: textTheme.labelMedium),
           ),
         ],
@@ -118,7 +118,9 @@ class _ScannerPlaceholder extends StatelessWidget {
           Icon(
             icon,
             size: 48,
-            color: isError ? AppColors.danger : scheme.onSurfaceVariant,
+            color: isError
+                ? AppSemanticColors.of(context).danger
+                : scheme.onSurfaceVariant,
           ),
           const SizedBox(height: AppTheme.gutterSm),
           Text(
@@ -137,7 +139,7 @@ class _ScannerPlaceholder extends StatelessWidget {
             Container(
               width: 180,
               height: 2,
-              color: AppColors.accent,
+              color: AppSemanticColors.of(context).accentHighlight,
             ),
           ],
         ],
@@ -153,6 +155,7 @@ class _CornerReticles extends StatelessWidget {
   Widget build(BuildContext context) {
     const size = 28.0;
     const stroke = 4.0;
+    final reticleColor = AppSemanticColors.of(context).accentHighlight;
     return IgnorePointer(
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -164,10 +167,10 @@ class _CornerReticles extends StatelessWidget {
               child: Container(
                 width: size,
                 height: size,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(
-                    top: BorderSide(color: AppColors.accent, width: stroke),
-                    left: BorderSide(color: AppColors.accent, width: stroke),
+                    top: BorderSide(color: reticleColor, width: stroke),
+                    left: BorderSide(color: reticleColor, width: stroke),
                   ),
                 ),
               ),
@@ -178,10 +181,10 @@ class _CornerReticles extends StatelessWidget {
               child: Container(
                 width: size,
                 height: size,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(
-                    top: BorderSide(color: AppColors.accent, width: stroke),
-                    right: BorderSide(color: AppColors.accent, width: stroke),
+                    top: BorderSide(color: reticleColor, width: stroke),
+                    right: BorderSide(color: reticleColor, width: stroke),
                   ),
                 ),
               ),
@@ -192,10 +195,10 @@ class _CornerReticles extends StatelessWidget {
               child: Container(
                 width: size,
                 height: size,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(
-                    bottom: BorderSide(color: AppColors.accent, width: stroke),
-                    left: BorderSide(color: AppColors.accent, width: stroke),
+                    bottom: BorderSide(color: reticleColor, width: stroke),
+                    left: BorderSide(color: reticleColor, width: stroke),
                   ),
                 ),
               ),
@@ -206,10 +209,10 @@ class _CornerReticles extends StatelessWidget {
               child: Container(
                 width: size,
                 height: size,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(
-                    bottom: BorderSide(color: AppColors.accent, width: stroke),
-                    right: BorderSide(color: AppColors.accent, width: stroke),
+                    bottom: BorderSide(color: reticleColor, width: stroke),
+                    right: BorderSide(color: reticleColor, width: stroke),
                   ),
                 ),
               ),

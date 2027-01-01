@@ -1,9 +1,9 @@
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -18,34 +18,40 @@ class VipBenefitsScreen extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
 
+    final semantic = AppSemanticColors.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
-        title: Text(l10n.upgradeToVipTitle),
+        title: Text(l10n.upgradeToVipTitle, style: textTheme.headlineSmall),
       ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(AppTheme.pageMargin),
           children: [
             ElSafyCard(
-              borderColor: AppColors.accent,
+              borderColor: semantic.accentHighlight,
               padding: const EdgeInsets.all(AppTheme.gutterXl),
               child: Column(
                 children: [
                   Container(
                     width: 64,
                     height: 64,
-                    decoration: const BoxDecoration(
-                      color: AppColors.accent,
+                    decoration: BoxDecoration(
+                      color: scheme.primary,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.workspace_premium_rounded,
+                    child: Icon(
+                      Symbols.workspace_premium,
                       size: 32,
-                      color: AppColors.onAccent,
+                      color: scheme.onPrimary,
                     ),
                   ),
                   const SizedBox(height: AppTheme.gutterMd),
@@ -89,7 +95,7 @@ class VipBenefitsScreen extends StatelessWidget {
                         child: Text(
                           l10n.levelVip,
                           style: textTheme.labelSmall?.copyWith(
-                            color: AppColors.accent,
+                            color: semantic.accentHighlight,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -154,6 +160,7 @@ class _FeatureRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final semantic = AppSemanticColors.of(context);
     return Row(
       children: [
         Expanded(
@@ -163,17 +170,17 @@ class _FeatureRow extends StatelessWidget {
         Expanded(
           flex: 3,
           child: Icon(
-            regularIncluded ? Icons.check_circle_rounded : Icons.remove_rounded,
+            regularIncluded ? Symbols.check_circle : Symbols.remove,
             size: 20,
-            color: regularIncluded ? AppColors.success : scheme.onSurfaceVariant,
+            color: regularIncluded ? semantic.success : scheme.onSurfaceVariant,
           ),
         ),
         Expanded(
           flex: 3,
           child: Icon(
-            vipIncluded ? Icons.check_circle_rounded : Icons.remove_rounded,
+            vipIncluded ? Symbols.check_circle : Symbols.remove,
             size: 20,
-            color: vipIncluded ? AppColors.accent : scheme.onSurfaceVariant,
+            color: vipIncluded ? semantic.accentHighlight : scheme.onSurfaceVariant,
           ),
         ),
       ],

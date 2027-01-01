@@ -4,6 +4,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../core/widgets/el_safy_logo.dart';
 
 /// Splash screen matching `design/screens/01-splash/Splash.html`.
 class SplashScreen extends StatelessWidget {
@@ -38,19 +39,7 @@ class SplashScreen extends StatelessWidget {
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 96,
-                    height: 96,
-                    decoration: BoxDecoration(
-                      color: AppColors.accent,
-                      borderRadius: BorderRadius.circular(AppTheme.radiusXl),
-                    ),
-                    child: const Icon(
-                      Icons.fitness_center_rounded,
-                      size: 44,
-                      color: AppColors.onAccent,
-                    ),
-                  ),
+                  const ElSafyLogo(size: 144, borderRadius: 9999),
                   const SizedBox(height: AppTheme.gutterLg),
                   Text(l10n.appTitle, style: textTheme.displayLarge),
                   const SizedBox(height: AppTheme.gutterXs),

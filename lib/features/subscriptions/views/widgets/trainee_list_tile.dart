@@ -1,7 +1,7 @@
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_card.dart';
 import '../../../../core/widgets/status_badge.dart';
@@ -38,13 +38,14 @@ class TraineeListTile extends StatelessWidget {
     final statusText = isExpired
         ? l10n.statusExpired
         : '${l10n.daysLeftLabel(daysLeft)} · ${isExpiringSoon ? l10n.statusExpiringSoon : l10n.statusActive}';
+    final semantic = AppSemanticColors.of(context);
     final statusColor = isExpired
-        ? AppColors.danger
-        : (isExpiringSoon ? AppColors.warning : scheme.onSurfaceVariant);
+        ? semantic.danger
+        : (isExpiringSoon ? semantic.warning : scheme.onSurfaceVariant);
 
     return ElSafyCard(
       onTap: onTap,
-      borderColor: highlightNew ? AppColors.accent : null,
+      borderColor: highlightNew ? semantic.accentHighlight : null,
       child: Row(
         children: [
           Expanded(
@@ -78,7 +79,7 @@ class TraineeListTile extends StatelessWidget {
             ),
           ),
           Icon(
-            Icons.chevron_right_rounded,
+            Symbols.chevron_right,
             color: scheme.onSurfaceVariant,
           ),
         ],

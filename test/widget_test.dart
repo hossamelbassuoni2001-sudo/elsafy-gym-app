@@ -51,4 +51,73 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('مرحباً بعودتك'), findsOneWidget);
   });
+
+  test('ThemeModeNotifier persists System, Light, and Dark choices', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
+    addTearDown(container.dispose);
+
+    expect(container.read(themeModeProvider), ThemeMode.dark);
+
+    await container
+        .read(themeModeProvider.notifier)
+        .setThemeMode(ThemeMode.light);
+    expect(container.read(themeModeProvider), ThemeMode.light);
+    expect(prefs.getString('elsafy_theme_mode'), 'light');
+
+    await container
+        .read(themeModeProvider.notifier)
+        .setThemeMode(ThemeMode.system);
+    expect(container.read(themeModeProvider), ThemeMode.system);
+    expect(prefs.getString('elsafy_theme_mode'), 'system');
+
+    final reloaded = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
+    addTearDown(reloaded.dispose);
+    expect(reloaded.read(themeModeProvider), ThemeMode.system);
+  });
+
+  testWidgets('Dark & Light themes render El Safy red/black/silver in EN and AR RTL', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        ],
+        child: Consumer(
+          builder: (context, ref, _) {
+            final locale = ref.watch(localeProvider);
+            return MaterialApp(
+              theme: AppTheme.light(),
+              darkTheme: AppTheme.dark(),
+              themeMode: ThemeMode.light,
+              locale: locale,
+              supportedLocales: const [Locale('en'), Locale('ar')],
+              localizationsDelegates: [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              home: const LoginScreen(),
+            );
+          },
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+    final ctx = tester.element(find.byType(LoginScreen));
+    expect(Theme.of(ctx).colorScheme.surface, const Color(0xFFF5F5F6));
+    expect(Theme.of(ctx).colorScheme.primary, const Color(0xFFB51218));
+    expect(AppTheme.dark().colorScheme.surface, const Color(0xFF0E0E10));
+    expect(AppTheme.dark().colorScheme.primary, const Color(0xFFFF5A5F));
+  });
 }

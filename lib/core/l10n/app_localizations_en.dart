@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'El-Safy';
+  String get appTitle => 'El Safy Gym';
 
   @override
   String get appTagline => 'Manage. Train. Progress.';
@@ -132,10 +132,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lightMode => 'Light mode';
 
   @override
+  String get systemMode => 'System default';
+
+  @override
   String get dark => 'Dark';
 
   @override
   String get light => 'Light';
+
+  @override
+  String get system => 'System';
 
   @override
   String get account => 'Account';
@@ -187,6 +193,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get screenRecordingBody => 'Stop recording to continue.';
+
+  @override
+  String get screenshotWarningTitle => 'Screenshot detected';
+
+  @override
+  String get screenshotWarningBody =>
+      'For your security, do not share screenshots of QR codes, access codes, or temporary passwords.';
 
   @override
   String get gymSettings => 'Gym settings';
@@ -1039,7 +1052,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDiscountOption => 'No discount';
 
   @override
-  String get adminSubtitle => 'El-Safy Admin';
+  String get adminSubtitle => 'El Safy Gym Admin';
 
   @override
   String get dashboardTitle => 'Dashboard';
@@ -1145,6 +1158,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noExpensesForMonth => 'No expenses recorded for this month';
+
+  @override
+  String get noUtilityDataForMonth =>
+      'No utility expenses recorded for this period';
+
+  @override
+  String get vsPreviousPeriod => 'vs previous period';
+
+  @override
+  String get notRecorded => 'Not recorded';
 
   @override
   String get maintenanceTitle => 'Maintenance';

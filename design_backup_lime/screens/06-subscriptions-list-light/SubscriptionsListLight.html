@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>El-Safy Admin — Subscriptions List (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F7F8F5] text-[#14170F] font-body antialiased">
+ <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Standard Admin App Header -->
+ <header class="sticky top-0 z-20 bg-[#F7F8F5] border-b border-[#E3E6DD] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+ <div class="flex items-center gap-gutter-sm">
+ <div class="w-9 h-9 rounded bg-[#B8F200] text-[#14170F] flex items-center justify-center shrink-0">
+ <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+ </div>
+ <div class="flex flex-col">
+ <span class="font-label text-label-sm text-[#5C6154]" data-design-text-token="label-sm">El-Safy Admin</span>
+ <h1 class="font-headline text-headline-sm text-[#14170F]" data-design-text-token="headline-sm">Subscriptions</h1>
+ </div>
+ </div>
+
+ <div class="flex items-center gap-gutter-sm">
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+ <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 end-2 w-2 h-2 rounded-full bg-[#B8F200]"></span>
+ </button>
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Profile and settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F0F2EC] text-[#14170F]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+ </button>
+ </div>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+ <!-- Search Bar -->
+ <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="w-full flex flex-col gap-gutter-xs">
+ <div class="relative flex items-center">
+ <span class="material-symbols-outlined absolute start-gutter-lg text-[#5C6154] text-title-md pointer-events-none" aria-hidden="true">search</span>
+ <input id="sub-search" type="search" oninput="filterSubs()" placeholder="Search by trainee name or code..." class="w-full ps-11 pe-gutter-lg py-gutter-md rounded bg-[#F0F2EC] border border-[#E3E6DD] text-[#14170F] placeholder:text-[#5C6154] font-body text-body-md focus:outline-none focus:border-[#4A6300] focus:ring-1 focus:ring-[#4A6300]">
+ </div>
+ </label>
+
+ <!-- Filter Chips: All, Active, Expiring, Expired, Regular, VIP -->
+ <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Subscription filters">
+ <button type="button" data-filter="all" onclick="setSubFilter('all')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-md">
+ <span data-design-text-token="label-md">All</span>
+ </button>
+ <button type="button" data-filter="active" onclick="setSubFilter('active')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-[#FFFFFF] text-[#5C6154] border border-[#E3E6DD] font-label text-label-md">
+ <span data-design-text-token="label-md">Active</span>
+ </button>
+ <button type="button" data-filter="expiring" onclick="setSubFilter('expiring')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-[#FFFFFF] text-[#5C6154] border border-[#E3E6DD] font-label text-label-md">
+ <span data-design-text-token="label-md">Expiring</span>
+ </button>
+ <button type="button" data-filter="expired" onclick="setSubFilter('expired')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-[#FFFFFF] text-[#5C6154] border border-[#E3E6DD] font-label text-label-md">
+ <span data-design-text-token="label-md">Expired</span>
+ </button>
+ <button type="button" data-filter="vip" onclick="setSubFilter('vip')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-[#FFFFFF] text-[#5C6154] border border-[#E3E6DD] font-label text-label-md">
+ <span data-design-text-token="label-md">VIP</span>
+ </button>
+ <button type="button" data-filter="regular" onclick="setSubFilter('regular')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-[#FFFFFF] text-[#5C6154] border border-[#E3E6DD] font-label text-label-md">
+ <span data-design-text-token="label-md">Regular</span>
+ </button>
+ </div>
+
+ <!-- Subscriptions Cards -->
+ <section id="subs-container" class="flex flex-col gap-gutter-md">
+ <!-- Row 1: VIP + Expiring -->
+ <a href="#details" data-status="expiring" data-tier="vip" data-name="omar al-mansoor 482910" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sub-row w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md hover:bg-[#F0F2EC]">
+ <div class="flex flex-col gap-gutter-xs min-w-0">
+ <div class="flex items-center gap-gutter-sm">
+ <h2 class="font-title text-title-md text-[#14170F] truncate" data-design-text-token="title-md">Omar Al-Mansoor</h2>
+ <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm" data-design-text-token="label-sm">VIP</span>
+ </div>
+ <p class="font-body text-body-sm text-[#5C6154] tabular-nums" data-design-text-token="body-sm">Quarterly VIP · 4 days left</p>
+ </div>
+ <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-[#B45309] text-[#FFFFFF] font-label text-label-sm" data-design-text-token="label-sm">Expiring</span>
+ </a>
+
+ <!-- Row 2: VIP + Active -->
+ <a href="#details" data-status="active" data-tier="vip" data-name="lina al-harbi 319044" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sub-row w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md hover:bg-[#F0F2EC]">
+ <div class="flex flex-col gap-gutter-xs min-w-0">
+ <div class="flex items-center gap-gutter-sm">
+ <h2 class="font-title text-title-md text-[#14170F] truncate" data-design-text-token="title-md">Lina Al-Harbi</h2>
+ <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-sm" data-design-text-token="label-sm">VIP</span>
+ </div>
+ <p class="font-body text-body-sm text-[#5C6154] tabular-nums" data-design-text-token="body-sm">Annual VIP · 118 days left</p>
+ </div>
+ <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-[#15803D] text-[#FFFFFF] font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+ </a>
+
+ <!-- Row 3: Regular + Active -->
+ <a href="#details" data-status="active" data-tier="regular" data-name="faisal al-qahtani 772105" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sub-row w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md hover:bg-[#F0F2EC]">
+ <div class="flex flex-col gap-gutter-xs min-w-0">
+ <div class="flex items-center gap-gutter-sm">
+ <h2 class="font-title text-title-md text-[#14170F] truncate" data-design-text-token="title-md">Faisal Al-Qahtani</h2>
+ <span class="px-gutter-sm py-gutter-xs rounded-full bg-[#F0F2EC] text-[#5C6154] font-label text-label-sm" data-design-text-token="label-sm">Regular</span>
+ </div>
+ <p class="font-body text-body-sm text-[#5C6154] tabular-nums" data-design-text-token="body-sm">Monthly Regular · 22 days left</p>
+ </div>
+ <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-[#15803D] text-[#FFFFFF] font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+ </a>
+
+ <!-- Row 4: Regular + Expired -->
+ <a href="#details" data-status="expired" data-tier="regular" data-name="noura al-dosari 504812" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sub-row w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E3E6DD] flex items-center justify-between gap-gutter-md hover:bg-[#F0F2EC]">
+ <div class="flex flex-col gap-gutter-xs min-w-0">
+ <div class="flex items-center gap-gutter-sm">
+ <h2 class="font-title text-title-md text-[#14170F] truncate" data-design-text-token="title-md">Noura Al-Dosari</h2>
+ <span class="px-gutter-sm py-gutter-xs rounded-full bg-[#F0F2EC] text-[#5C6154] font-label text-label-sm" data-design-text-token="label-sm">Regular</span>
+ </div>
+ <p class="font-body text-body-sm text-[#5C6154] tabular-nums" data-design-text-token="body-sm">Monthly Regular · Ended Dec 21</p>
+ </div>
+ <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-[#B91C1C] text-[#FFFFFF] font-label text-label-sm" data-design-text-token="label-sm">Expired</span>
+ </a>
+ </section>
+ </main>
+
+ <!-- Admin Bottom Navigation -->
+ <nav aria-label="Admin navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E3E6DD] px-gutter-sm py-gutter-xs grid grid-cols-5">
+ <a href="#dashboard" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <svg class="w-5 h-5 my-[2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3.5" y="3.5" width="7.25" height="9.25" rx="2.25"/><rect x="13.25" y="3.5" width="7.25" height="5.5" rx="2.25"/><rect x="13.25" y="11.25" width="7.25" height="9.25" rx="2.25"/><rect x="3.5" y="15" width="7.25" height="5.5" rx="2.25"/></svg>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+ </a>
+ <a href="#members" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#4A6300]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">group</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Members</span>
+ </a>
+ <a href="#finance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Finance</span>
+ </a>
+ <a href="#maintenance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Maintenance</span>
+ </a>
+ <a href="#more" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#5C6154]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+ </a>
+ </nav>
+ </div>
+
+ <script>
+ let currentFilter = 'all';
+ function setSubFilter(filter) {
+ currentFilter = filter;
+ document.querySelectorAll('.filter-chip').forEach(btn => {
+ const active = btn.getAttribute('data-filter') === filter;
+ btn.className = active
+ ? 'filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-[#B8F200] text-[#14170F] font-label text-label-md'
+ : 'filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-[#FFFFFF] text-[#5C6154] border border-[#E3E6DD] font-label text-label-md';
+ });
+ filterSubs();
+ }
+
+ function filterSubs() {
+ const q = document.getElementById('sub-search').value.trim().toLowerCase();
+ document.querySelectorAll('.sub-row').forEach(row => {
+ const status = row.getAttribute('data-status');
+ const tier = row.getAttribute('data-tier');
+ const name = row.getAttribute('data-name');
+ const matchesFilter = currentFilter === 'all' || status === currentFilter || tier === currentFilter;
+ const matchesSearch = !q || name.includes(q);
+ row.hidden = !(matchesFilter && matchesSearch);
+ });
+ }
+ </script>
+</body>
+</html>

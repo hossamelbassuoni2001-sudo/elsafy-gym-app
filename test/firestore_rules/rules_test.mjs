@@ -311,6 +311,40 @@ expectCode(
   }),
   [403],
 );
+expectCode(
+  'Trainer denied creating subscription with negative finalAmount',
+  await req('PATCH', 'subscriptions/sub-bad-amt', {
+    token: trainerTok,
+    body: {
+      traineeId: s('reg-1'),
+      level: s('regular'),
+      durationMonths: n(1),
+      basePrice: n(300),
+      discountAmount: n(0),
+      finalAmount: n(-10),
+      recordedBy: s('trainer-1'),
+    },
+    serverTimeFields: ['paidAt'],
+    exists: false,
+  }),
+  [403],
+);
+expectCode(
+  'Trainer denied creating level_change with negative priceDifference',
+  await req('PATCH', 'level_changes/lc-bad', {
+    token: trainerTok,
+    body: {
+      traineeId: s('reg-1'),
+      fromLevel: s('regular'),
+      toLevel: s('vip'),
+      priceDifference: n(-50),
+      changedBy: s('trainer-1'),
+    },
+    serverTimeFields: ['changedAt'],
+    exists: false,
+  }),
+  [403],
+);
 
 // 4. Upgrade requests
 expectCode(

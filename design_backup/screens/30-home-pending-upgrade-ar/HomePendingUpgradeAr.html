@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى المتدرب — الرئيسية (بانتظار ترقية العضوية)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Standard Trainee App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الصافى</span>
+          <h1 class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">أهلاً، طارق</h1>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الملف الشخصي والإعدادات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+      </button>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Pending Upgrade Alert Banner -->
+      <a href="../29-request-sent-ar/RequestSentAr.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-warning flex flex-col gap-gutter-sm relative overflow-hidden group hover:border-warning/80 transition-colors">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-warning/20 text-warning flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">hourglass_top</span>
+            </span>
+            <span class="font-label text-label-md leading-normal text-warning" data-design-text-token="label-md">طلب ترقية معلق</span>
+          </div>
+          <span class="material-symbols-outlined text-warning rtl:rotate-180" aria-hidden="true">chevron_left</span>
+        </div>
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">لديك طلب ترقية للعضوية المميزة بقيمة 198 ج.م. أظهر رمز الطلب (739 412) في الاستقبال للتفعيل.</p>
+      </a>
+
+      <!-- Regular Membership Card (Active) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-xl rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-component-id="badge-regular" data-component-type="badge" data-component-variant="status" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm leading-normal self-start" data-design-text-token="label-sm">عضوية عادية</span>
+            <h2 class="font-headline text-headline-md-mobile leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md-mobile">اشتراك الصالة الرياضية</h2>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">card_membership</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">الأيام المتبقية</span>
+            <span class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-sm">22 يوم</span>
+          </div>
+          <div class="w-full bg-light-surface-container-high dark:bg-dark-surface-container-high rounded-full h-2 overflow-hidden">
+            <div class="bg-accent h-full rounded-full" style="width: 73%;"></div>
+          </div>
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant text-end tabular-nums" data-design-text-token="label-sm">ينتهي في 19 يناير 2027</span>
+        </div>
+      </article>
+
+      <!-- Quick Actions Grid -->
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <a href="../23-trainee-qr-ar/MyQRAr.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center text-center gap-gutter-sm hover:border-accent transition-colors">
+          <div class="w-12 h-12 rounded-full bg-accent/10 text-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+          </div>
+          <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">رمزي (QR)</span>
+        </a>
+
+        <a href="../03-notifications-ar/NotificationsListAr.html" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center text-center gap-gutter-sm hover:border-accent transition-colors">
+          <div class="w-12 h-12 rounded-full bg-accent/10 text-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </div>
+          <span class="font-title text-title-md leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">الإشعارات</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- Trainee Regular Bottom Navigation (3 tabs) -->
+    <nav aria-label="تنقل المتدرب" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-3">
+      <a href="../30-home-pending-upgrade-ar/HomePendingUpgradeAr.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-accent">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+      </a>
+      <a href="../23-trainee-qr-ar/MyQRAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">رمزي</span>
+      </a>
+      <a href="../03-notifications-ar/NotificationsListAr.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الإشعارات</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

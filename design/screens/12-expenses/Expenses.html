@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El-Safy Admin — Expenses</title>
+  <title>El Safy Gym Admin — Expenses</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" src="../../tailwind.config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -19,11 +19,9 @@
     <!-- Standard Admin App Header -->
     <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
       <div class="flex items-center gap-gutter-sm">
-        <div class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
-        </div>
+        <img src="../../images/el-safy-logo.png" alt="El Safy Gym" class="w-9 h-9 object-contain rounded-full shrink-0">
         <div class="flex flex-col">
-          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">El-Safy Admin</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">El Safy Gym Admin</span>
           <h1 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">Expenses</h1>
         </div>
       </div>
@@ -44,7 +42,7 @@
       <section class="flex flex-col gap-gutter-sm">
         <div class="flex items-center justify-between">
           <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">December expenses</h2>
-          <span class="font-headline text-headline-sm text-accent tabular-nums" data-design-text-token="headline-sm">$11,350</span>
+          <span class="font-headline text-headline-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="headline-sm">$11,350</span>
         </div>
 
         <div class="w-full rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
@@ -141,14 +139,14 @@
     <!-- Admin Bottom Navigation -->
     <nav aria-label="Admin navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5">
       <a href="#dashboard" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        <svg class="w-5 h-5 my-[2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V19a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19v-8.5Z"/><path d="M9.5 17h5"/></svg>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
       </a>
       <a href="#members" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Members</span>
       </a>
-      <a href="#finance" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-accent">
+      <a href="#finance" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
         <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">payments</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Finance</span>
       </a>

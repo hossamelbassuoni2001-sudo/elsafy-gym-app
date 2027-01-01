@@ -60,8 +60,8 @@ service cloud.firestore {
 
     match /users/{uid} {
       // Users can read their own profile; admins can read all; trainers can read trainees.
-      allow read: if isActiveUser() && (
-      request.auth.uid == uid ||
+      allow read: if isSignedIn() && (
+      (request.auth.uid == uid && (resource == null || resource.data.active == true)) ||
       isAdmin() ||
       (isTrainer() && resource.data.role == 'trainee')
       );
@@ -95,7 +95,13 @@ service cloud.firestore {
       allow create: if isStaff() &&
       request.resource.data.recordedBy == request.auth.uid &&
       request.resource.data.paidAt == request.time &&
-      request.resource.data.finalAmount >= 0;
+      request.resource.data.level in ['regular', 'vip'] &&
+      request.resource.data.durationMonths >= 1 &&
+      request.resource.data.durationMonths <= 24 &&
+      request.resource.data.basePrice > 0 &&
+      request.resource.data.discountAmount >= 0 &&
+      request.resource.data.finalAmount >= 0 &&
+      request.resource.data.finalAmount <= request.resource.data.basePrice;
 
       allow update, delete: if false;
     }
@@ -106,7 +112,11 @@ service cloud.firestore {
 
       allow create: if isStaff() &&
       request.resource.data.changedBy == request.auth.uid &&
-      request.resource.data.changedAt == request.time;
+      request.resource.data.changedAt == request.time &&
+      request.resource.data.fromLevel in ['regular', 'vip'] &&
+      request.resource.data.toLevel in ['regular', 'vip'] &&
+      request.resource.data.fromLevel != request.resource.data.toLevel &&
+      request.resource.data.priceDifference >= 0;
 
       allow update, delete: if false;
     }

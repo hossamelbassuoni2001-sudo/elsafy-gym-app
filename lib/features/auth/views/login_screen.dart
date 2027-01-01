@@ -1,11 +1,12 @@
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_exception.dart';
 import '../../../core/l10n/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/el_safy_button.dart';
+import '../../../core/widgets/el_safy_logo.dart';
 import 'managers/auth_view_model.dart';
 import 'widgets/language_pill_switch.dart';
 
@@ -127,33 +128,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Flexible(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: AppColors.accent,
-                                  borderRadius: BorderRadius.circular(
-                                    AppTheme.radiusDefault,
-                                  ),
-                                ),
-                                child: const Icon(
-                                  Icons.fitness_center_rounded,
-                                  size: 20,
-                                  color: AppColors.onAccent,
-                                ),
-                              ),
-                              const SizedBox(width: AppTheme.gutterSm),
-                              Flexible(
-                                child: Text(
-                                  l10n.appTitle,
-                                  style: textTheme.headlineSmall,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
+                          child: Text(
+                            l10n.appTitle,
+                            style: textTheme.headlineSmall,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         const SizedBox(width: AppTheme.gutterSm),
@@ -169,6 +147,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
+                            const Center(
+                              child: ElSafyLogo(
+                                size: 112,
+                                borderRadius: 9999,
+                              ),
+                            ),
+                            const SizedBox(height: AppTheme.gutterXl),
                             Text(
                               l10n.loginTitle,
                               style: textTheme.headlineLarge,
@@ -197,7 +182,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               decoration: InputDecoration(
                                 hintText: l10n.loginIdentifierHint,
                                 prefixIcon: Icon(
-                                  Icons.person_outline_rounded,
+                                  Symbols.person,
                                   color: scheme.onSurfaceVariant,
                                 ),
                               ),
@@ -236,7 +221,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               decoration: InputDecoration(
                                 hintText: l10n.loginPasswordHint,
                                 prefixIcon: Icon(
-                                  Icons.lock_outline_rounded,
+                                  Symbols.lock,
                                   color: scheme.onSurfaceVariant,
                                 ),
                                 suffixIcon: IconButton(
@@ -245,8 +230,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   ),
                                   icon: Icon(
                                     _obscurePassword
-                                        ? Icons.visibility_outlined
-                                        : Icons.visibility_off_outlined,
+                                        ? Symbols.visibility
+                                        : Symbols.visibility_off,
                                     color: scheme.onSurfaceVariant,
                                   ),
                                 ),
@@ -275,7 +260,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             const SizedBox(height: AppTheme.gutterLg),
                             ElSafyButton(
                               label: l10n.signIn,
-                              icon: Icons.arrow_forward_rounded,
+                              icon: Symbols.arrow_forward,
+                              mirrorIconInRtl: true,
                               isLoading: isSubmitting,
                               onPressed: _submit,
                             ),

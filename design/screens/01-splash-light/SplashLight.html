@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>El Safy Gym — Splash (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F5F5F6] text-[#121214] font-body antialiased">
+ <main class="min-h-screen w-full max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col justify-between">
+ <!-- Top subtle version pill -->
+ <header class="flex items-center justify-between">
+ <span class="font-label text-label-sm text-[#55575D]" data-design-text-token="label-sm">GYM MANAGEMENT</span>
+ <span class="font-mono text-mono-md text-[#55575D] tabular-nums" data-design-text-token="mono-md">v2.4</span>
+ </header>
+
+ <!-- Center Brand Mark & Wordmark -->
+ <section class="flex flex-col items-center text-center gap-gutter-lg">
+ <img src="../../images/el-safy-logo.png" alt="El Safy Gym" class="w-36 h-36 object-contain rounded-full">
+
+ <div class="flex flex-col items-center gap-gutter-xs">
+ <h1
+ data-component-id="typography-display"
+ data-component-type="typography"
+ data-component-variant="display"
+ data-design-text-token="display-lg-mobile"
+ class="font-display text-display-lg-mobile text-[#121214] tracking-tight"
+ >El Safy Gym</h1>
+ <p
+ data-component-id="typography-body"
+ data-component-type="typography"
+ data-component-variant="body"
+ data-design-text-token="body-md"
+ class="font-body text-body-md text-[#55575D] text-pretty max-w-prose"
+ >Manage. Train. Progress.</p>
+ </div>
+ </section>
+
+ <!-- Bottom Loading Indicator -->
+ <footer class="flex flex-col items-center gap-gutter-md pb-gutter-lg">
+ <div class="w-48 h-1.5 rounded-full bg-[#E1E2E5] overflow-hidden">
+ <div class="w-2/3 h-full rounded-full bg-[#D71920]"></div>
+ </div>
+ <span class="font-label text-label-sm text-[#55575D]" data-design-text-token="label-sm">Loading your gym workspace...</span>
+ </footer>
+ </main>
+</body>
+</html>

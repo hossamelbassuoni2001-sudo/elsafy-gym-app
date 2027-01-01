@@ -29,8 +29,12 @@ class ProfileSettingsScreen extends ConsumerWidget {
     final user = ref.watch(authStateProvider).valueOrNull;
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
-    final isDark = themeMode == ThemeMode.dark;
     final isAr = locale.languageCode == 'ar';
+    final themeSubtitle = switch (themeMode) {
+      ThemeMode.system => l10n.systemMode,
+      ThemeMode.light => l10n.lightMode,
+      ThemeMode.dark => l10n.darkMode,
+    };
 
     final initials = _initialsFor(user?.name ?? l10n.appTitle);
     final badgeLabel = switch (user?.role) {
@@ -185,13 +189,13 @@ class ProfileSettingsScreen extends ConsumerWidget {
                                         style: textTheme.titleMedium,
                                       ),
                                       Text(
-                                        isDark ? l10n.darkMode : l10n.lightMode,
+                                        themeSubtitle,
                                         style: textTheme.bodySmall,
                                       ),
                                     ],
                                   ),
                                 ),
-                                _ThemePillSwitch(isDark: isDark),
+                                _ThemePillSwitch(themeMode: themeMode),
                               ],
                             ),
                           ),
@@ -316,7 +320,7 @@ class ProfileSettingsScreen extends ConsumerWidget {
                                   ),
                                 ),
                                 Text(
-                                  '2.4.0',
+                                  '1.0.0',
                                   style: AppTypography.monoMedium(
                                     scheme.onSurfaceVariant,
                                   ),
@@ -598,9 +602,9 @@ class ProfileSettingsScreen extends ConsumerWidget {
 }
 
 class _ThemePillSwitch extends ConsumerWidget {
-  const _ThemePillSwitch({required this.isDark});
+  const _ThemePillSwitch({required this.themeMode});
 
-  final bool isDark;
+  final ThemeMode themeMode;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -618,15 +622,22 @@ class _ThemePillSwitch extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           _ThemeOption(
+            label: l10n.system,
+            selected: themeMode == ThemeMode.system,
+            onTap: () => ref
+                .read(themeModeProvider.notifier)
+                .setThemeMode(ThemeMode.system),
+          ),
+          _ThemeOption(
             label: l10n.dark,
-            selected: isDark,
+            selected: themeMode == ThemeMode.dark,
             onTap: () => ref
                 .read(themeModeProvider.notifier)
                 .setThemeMode(ThemeMode.dark),
           ),
           _ThemeOption(
             label: l10n.light,
-            selected: !isDark,
+            selected: themeMode == ThemeMode.light,
             onTap: () => ref
                 .read(themeModeProvider.notifier)
                 .setThemeMode(ThemeMode.light),

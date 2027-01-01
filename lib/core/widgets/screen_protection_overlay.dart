@@ -1,13 +1,14 @@
 import 'dart:ui';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/screen_protection_service.dart';
-import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import 'el_safy_card.dart';
+import 'el_safy_logo.dart';
 
 /// Global privacy overlay rendering `34-screen-recording-overlay` and
 /// `35-app-switcher-cover` when [ScreenProtectionService] detects capture or
@@ -31,9 +32,15 @@ class ScreenProtectionOverlay extends ConsumerWidget {
       children: [
         child,
         Positioned.fill(
-          child: mode == ScreenProtectionOverlayMode.appSwitcher
-              ? const _AppSwitcherCover()
-              : const _ScreenRecordingOverlay(),
+          child: switch (mode) {
+            ScreenProtectionOverlayMode.appSwitcher =>
+              const _AppSwitcherCover(),
+            ScreenProtectionOverlayMode.screenRecording =>
+              const _ScreenRecordingOverlay(),
+            ScreenProtectionOverlayMode.screenshotWarning =>
+              const _ScreenshotWarningOverlay(),
+            ScreenProtectionOverlayMode.none => const SizedBox.shrink(),
+          },
         ),
       ],
     );
@@ -53,19 +60,7 @@ class _AppSwitcherCover extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 96,
-              height: 96,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(AppTheme.radiusXl),
-              ),
-              child: const Icon(
-                Icons.fitness_center_rounded,
-                size: 44,
-                color: AppColors.onAccent,
-              ),
-            ),
+            const ElSafyLogo(size: 96, borderRadius: 9999),
             const SizedBox(height: AppTheme.gutterLg),
             Text(
               l10n.appTitle,
@@ -84,6 +79,7 @@ class _ScreenRecordingOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final semantic = AppSemanticColors.of(context);
     final l10n = AppLocalizations.of(context);
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
@@ -101,13 +97,13 @@ class _ScreenRecordingOverlay extends StatelessWidget {
                     width: 64,
                     height: 64,
                     decoration: BoxDecoration(
-                      color: AppColors.danger.withValues(alpha: 0.15),
+                      color: semantic.danger.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.lock_rounded,
+                    child: Icon(
+                      Symbols.lock,
                       size: 32,
-                      color: AppColors.danger,
+                      color: semantic.danger,
                     ),
                   ),
                   const SizedBox(height: AppTheme.gutterMd),
@@ -124,6 +120,68 @@ class _ScreenRecordingOverlay extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ScreenshotWarningOverlay extends ConsumerWidget {
+  const _ScreenshotWarningOverlay();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scheme = Theme.of(context).colorScheme;
+    final semantic = AppSemanticColors.of(context);
+    final l10n = AppLocalizations.of(context);
+    return ColoredBox(
+      color: scheme.surface.withValues(alpha: 0.85),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(AppTheme.pageMargin),
+          child: ElSafyCard(
+            padding: const EdgeInsets.all(AppTheme.gutterXl),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: semantic.warning.withValues(alpha: 0.15),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Symbols.warning,
+                    size: 32,
+                    color: semantic.warning,
+                  ),
+                ),
+                const SizedBox(height: AppTheme.gutterMd),
+                Text(
+                  l10n.screenshotWarningTitle,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppTheme.gutterXs),
+                Text(
+                  l10n.screenshotWarningBody,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppTheme.gutterLg),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () => ref
+                        .read(screenProtectionServiceProvider)
+                        .dismissScreenshotWarning(),
+                    child: Text(l10n.done),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

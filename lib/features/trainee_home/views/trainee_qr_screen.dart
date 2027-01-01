@@ -1,14 +1,15 @@
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/el_safy_card.dart';
+import '../../../../core/widgets/el_safy_logo.dart';
 import '../../../../core/widgets/loading_view.dart';
 import '../../../../core/widgets/status_badge.dart';
 import '../../../../core/widgets/trainee_bottom_nav.dart';
@@ -37,18 +38,28 @@ class TraineeQrScreen extends ConsumerWidget {
 
         return Scaffold(
           appBar: AppBar(
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+            title: Row(
               children: [
-                Text(l10n.appTitle, style: textTheme.labelSmall),
-                Text(l10n.myQrTitle, style: textTheme.headlineSmall),
+                const ElSafyLogo(size: 36, borderRadius: 9999),
+                const SizedBox(width: AppTheme.gutterSm),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(l10n.appTitle, style: textTheme.labelSmall),
+                      Text(l10n.myQrTitle, style: textTheme.headlineSmall),
+                    ],
+                  ),
+                ),
               ],
             ),
             actions: [
-              IconButton(
+              IconButton.filledTonal(
                 onPressed: () => context.push(RouteNames.settings),
-                icon: const Icon(Icons.person_outline_rounded),
+                icon: const Icon(Symbols.person, size: 20),
               ),
+              const SizedBox(width: 8),
             ],
           ),
           bottomNavigationBar: TraineeBottomNav(
@@ -103,7 +114,7 @@ class TraineeQrScreen extends ConsumerWidget {
                       const SizedBox(height: AppTheme.gutterXs),
                       Text(
                         formattedCode,
-                        style: AppTypography.monoLarge(AppColors.accent),
+                        style: AppTypography.monoLarge(scheme.primary),
                       ),
                     ],
                   ),
@@ -129,10 +140,10 @@ class TraineeQrScreen extends ConsumerWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
-                          Icons.shield_outlined,
+                        Icon(
+                          Symbols.shield,
                           size: 16,
-                          color: AppColors.accent,
+                          color: scheme.primary,
                         ),
                         const SizedBox(width: AppTheme.gutterXs),
                         Flexible(

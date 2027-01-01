@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El-Safy — Login</title>
+  <title>El Safy Gym — Login</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" src="../../tailwind.config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,12 +18,7 @@
   <main class="min-h-screen w-full max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col justify-between gap-section">
     <!-- Top Bar: Brand + Language Switch -->
     <header class="flex items-center justify-between gap-gutter-md">
-      <div class="flex items-center gap-gutter-sm">
-        <div class="w-10 h-10 rounded bg-accent text-on-accent flex items-center justify-center">
-          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
-        </div>
-        <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">El-Safy</span>
-      </div>
+      <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">El Safy Gym</span>
 
       <!-- Language Switch (English / العربية with RTL mirroring) -->
       <div class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant" role="group" aria-label="Language switch">
@@ -38,6 +33,7 @@
 
     <!-- Login Card & Form -->
     <section class="flex flex-col gap-gutter-xl my-auto">
+      <img src="../../images/el-safy-logo.png" alt="El Safy Gym" class="w-28 h-28 object-contain rounded-full mx-auto">
       <div class="flex flex-col gap-gutter-xs">
         <h1 id="login-title" class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg-mobile">Welcome back</h1>
         <p id="login-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Sign in with your phone number or email to continue.</p>
@@ -150,7 +146,7 @@
         enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm transition-colors duration-state-change';
         arBtn.className = 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
       } else {
-        enBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm transition-colors duration-state-change';
+        arBtn.className = 'px-gutter-md py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm transition-colors duration-state-change';
         enBtn.className = 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
       }
     }

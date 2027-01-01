@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_card.dart';
 import '../../../../core/widgets/empty_view.dart';
@@ -37,11 +37,17 @@ class _NotificationsListScreenState
     final uid = ref.watch(authStateProvider).valueOrNull?.uid ?? '';
     final listAsync = ref.watch(myNotificationsProvider);
 
+    final scheme = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
         title: Text(l10n.notificationsTitle, style: textTheme.headlineSmall),
         actions: [
@@ -86,12 +92,16 @@ class _NotificationsListScreenState
                       selected: _filter == _NotificationFilter.all,
                       onSelected: (_) =>
                           setState(() => _filter = _NotificationFilter.all),
+                      showCheckmark: false,
+                      shape: const StadiumBorder(),
                     ),
                     ChoiceChip(
                       label: Text(l10n.unreadFilterCount(unreadCount)),
                       selected: _filter == _NotificationFilter.unread,
                       onSelected: (_) =>
                           setState(() => _filter = _NotificationFilter.unread),
+                      showCheckmark: false,
+                      shape: const StadiumBorder(),
                     ),
                   ],
                 ),
@@ -101,7 +111,7 @@ class _NotificationsListScreenState
                     title: _filter == _NotificationFilter.unread
                         ? l10n.noUnreadNotifications
                         : l10n.noNotificationsYet,
-                    icon: Icons.notifications_none_rounded,
+                    icon: Symbols.notifications_off,
                   )
                 else
                   for (final item in filtered) ...[
@@ -150,7 +160,12 @@ class _NotificationCard extends StatelessWidget {
 
     return ElSafyCard(
       onTap: onTap,
-      borderColor: isUnread ? AppColors.accent : null,
+      backgroundColor: isUnread
+          ? Theme.of(context).colorScheme.surfaceContainerHigh
+          : null,
+      borderColor: isUnread
+          ? AppSemanticColors.of(context).accentHighlight
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -160,8 +175,8 @@ class _NotificationCard extends StatelessWidget {
                 Container(
                   width: 9,
                   height: 9,
-                  decoration: const BoxDecoration(
-                    color: AppColors.accent,
+                  decoration: BoxDecoration(
+                    color: AppSemanticColors.of(context).accentHighlight,
                     shape: BoxShape.circle,
                   ),
                 ),

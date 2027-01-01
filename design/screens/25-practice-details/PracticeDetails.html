@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El-Safy Trainee — Practice Details</title>
+  <title>El Safy Gym Trainee — Practice Details</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" src="../../tailwind.config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
       <!-- Progress Summary -->
       <div class="flex items-center justify-between">
         <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Exercises checklist</span>
-        <span id="progress-counter" class="font-label text-label-md text-accent tabular-nums" data-design-text-token="label-md">1 / 4 completed</span>
+        <span id="progress-counter" class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-md">1 / 4 completed</span>
       </div>
 
       <!-- Exercise Cards -->
@@ -40,7 +40,7 @@
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-start justify-between gap-gutter-md">
             <label class="flex items-center gap-gutter-md cursor-pointer flex-1">
-              <input type="checkbox" checked onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <input type="checkbox" checked onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Incline Dumbbell Press</span>
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 sets · 10–12 reps · 90s rest</span>
@@ -49,7 +49,7 @@
           </div>
           <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ps-8" data-design-text-token="body-sm">Control the 3-second eccentric; keep elbows at 45°.</p>
           <div class="ps-8">
-            <a href="#video-1" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm text-accent">
+            <a href="#video-1" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm text-light-primary dark:text-dark-primary">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
               <span data-design-text-token="label-sm">Form video</span>
             </a>
@@ -60,7 +60,7 @@
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-start justify-between gap-gutter-md">
             <label class="flex items-center gap-gutter-md cursor-pointer flex-1">
-              <input type="checkbox" onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <input type="checkbox" onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Lat Pulldown (Wide Grip)</span>
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 sets · 12 reps · 75s rest</span>
@@ -69,7 +69,7 @@
           </div>
           <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ps-8" data-design-text-token="body-sm">Pause 1 second at upper chest before releasing.</p>
           <div class="ps-8">
-            <a href="#video-2" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm text-accent">
+            <a href="#video-2" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high font-label text-label-sm text-light-primary dark:text-dark-primary">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
               <span data-design-text-token="label-sm">Form video</span>
             </a>
@@ -80,7 +80,7 @@
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-start justify-between gap-gutter-md">
             <label class="flex items-center gap-gutter-md cursor-pointer flex-1">
-              <input type="checkbox" onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <input type="checkbox" onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Seated Cable Row</span>
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">3 sets · 12–15 reps · 60s rest</span>
@@ -94,7 +94,7 @@
         <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
           <div class="flex items-start justify-between gap-gutter-md">
             <label class="flex items-center gap-gutter-md cursor-pointer flex-1">
-              <input type="checkbox" onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <input type="checkbox" onchange="updateProgress()" class="mt-1 w-5 h-5 rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Lateral Raises</span>
                 <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">3 sets · 15 reps · 45s rest</span>
@@ -121,7 +121,7 @@
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">My QR</span>
       </a>
-      <a href="#practices" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-accent">
+      <a href="#practices" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
         <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Practices</span>
       </a>

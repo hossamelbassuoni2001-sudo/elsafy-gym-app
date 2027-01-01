@@ -1,11 +1,11 @@
 ---
-name: "GymFlow — High-Energy Athletic Management"
-description: "Dark-first Material 3 mobile design system for GymFlow with vivid lime accents, 16px rounded cards, bilingual English/Arabic Cairo typography, and full RTL mirroring."
+name: "El Safy Gym — High-Energy Athletic Management"
+description: "Dark-first Material 3 mobile design system for El Safy Gym with crimson red accents, charcoal and silver surfaces, 16px rounded cards, bilingual English/Arabic Cairo typography, and full RTL mirroring."
 ---
 
 ## Overview
 
-GymFlow is a modern, energetic, and clean mobile gym management system built for three distinct roles: **Admin**, **Trainer**, and **Trainee**. The aesthetic pairs a near-black dark-first surface hierarchy with a single vivid lime accent (`#B8F200`) to create high-contrast, glanceable clarity on the gym floor.
+El Safy Gym is a modern, energetic, and clean mobile gym management system built for three distinct roles: **Admin**, **Trainer**, and **Trainee**. The aesthetic pairs a deep charcoal dark-first surface hierarchy with a signature crimson red accent (`#D71920`) and subtle silver (`#C9CCD1`) details to create high-contrast, glanceable clarity on the gym floor.
 
 - **Brand Personality:** Energetic, disciplined, and effortless.
 - **Design Style:** High-Contrast / Modern Material 3 — tonal surface elevation, 16px rounded cards, large tabular numbers for metrics and countdowns, and bold headings.
@@ -14,91 +14,93 @@ GymFlow is a modern, energetic, and clean mobile gym management system built for
 
 ## Colors
 
-The palette anchors on near-black neutral surfaces (`#111509` to `#323628`) in dark mode and crisp warm-tinted off-whites (`#F8FBE6` to `#FFFFFF`) in light mode, punctuated by one vivid lime accent (`#B8F200`) for primary actions, active states, and key performance highlights.
+The palette anchors on deep charcoal surfaces (`#0E0E10` to `#2E2E33`) in dark mode and crisp neutral off-whites (`#F5F5F6` to `#FFFFFF`) in light mode, punctuated by signature crimson red (`#D71920`) for primary actions, active states, and key performance highlights.
 
-- **Accent (`#B8F200`):** Reserved for primary CTAs, active navigation indicators, progress rings, and key highlights. Always paired with `on-accent` (`#151F00`) for crisp legibility.
-- **Semantic Status:** `success` (working equipment, active subscriptions, check-in success), `warning` (expiring in under 7 days, needs service), and `danger` (expired, out of order, errors). Never used decoratively.
+- **Accent (`#D71920`):** Reserved for primary CTAs, active navigation indicators, progress rings, and key highlights. Always paired with `on-accent` (`#FFFFFF`) for crisp legibility. Red text and thin icons use `#FF5A5F` in dark mode and `#B51218` in light mode to meet WCAG AA contrast.
+- **Silver (`#C9CCD1`):** Reserved for subtle decorative details only.
+- **Semantic Status:** `success` (working equipment, active subscriptions, check-in success), `warning` (expiring in under 7 days, needs service), and `danger` (expired, out of order, errors). Errors and destructive actions always pair with an icon and clear label so they aren't confused with the brand red.
 
 ```yaml
 colors:
-  accent: "#B8F200"
-  on-accent: "#151F00"
+  accent: "#D71920"
+  on-accent: "#FFFFFF"
+  silver: "#C9CCD1"
   success: "#22C55E"
   on-success: "#052E16"
   warning: "#F59E0B"
   on-warning: "#451A03"
   danger: "#EF4444"
-  on-danger: "#1C1C1C"
+  on-danger: "#FFFFFF"
   light:
-    primary: "#4D6700"
+    primary: "#B51218"
     on-primary: "#FFFFFF"
-    primary-container: "#B8F200"
-    on-primary-container: "#151F00"
-    secondary: "#4D6700"
+    primary-container: "#D71920"
+    on-primary-container: "#FFFFFF"
+    secondary: "#B51218"
     on-secondary: "#FFFFFF"
-    secondary-container: "#CAEC7A"
-    on-secondary-container: "#151F00"
+    secondary-container: "#FDE8E9"
+    on-secondary-container: "#5F080C"
     tertiary: "#446279"
     on-tertiary: "#FFFFFF"
     tertiary-container: "#C4E3FF"
     on-tertiary-container: "#001E30"
-    error: "#BA1A1A"
+    error: "#B91C1C"
     on-error: "#FFFFFF"
-    error-container: "#FFDAD6"
-    on-error-container: "#410002"
-    background: "#F8FBE6"
-    on-background: "#191D10"
-    surface: "#F8FBE6"
-    surface-dim: "#D9DCC7"
+    error-container: "#FEE2E2"
+    on-error-container: "#450A0A"
+    background: "#F5F5F6"
+    on-background: "#121214"
+    surface: "#F5F5F6"
+    surface-dim: "#E1E2E5"
     surface-bright: "#FFFFFF"
     surface-container-lowest: "#FFFFFF"
-    surface-container-low: "#F2F6E0"
-    surface-container: "#EDF0DB"
-    surface-container-high: "#E7EAD5"
-    surface-container-highest: "#E1E4CF"
-    on-surface: "#191D10"
-    surface-variant: "#DFE6C8"
-    on-surface-variant: "#434933"
-    outline: "#737A61"
-    outline-variant: "#C3CAAD"
-    inverse-surface: "#2E3224"
-    inverse-on-surface: "#EFF3DD"
-    inverse-primary: "#A4D700"
+    surface-container-low: "#FFFFFF"
+    surface-container: "#FFFFFF"
+    surface-container-high: "#F5F5F6"
+    surface-container-highest: "#E1E2E5"
+    on-surface: "#121214"
+    surface-variant: "#E1E2E5"
+    on-surface-variant: "#55575D"
+    outline: "#8A8D94"
+    outline-variant: "#E1E2E5"
+    inverse-surface: "#1A1A1D"
+    inverse-on-surface: "#FFFFFF"
+    inverse-primary: "#FF5A5F"
   dark:
-    primary: "#B8F200"
-    on-primary: "#151F00"
-    primary-container: "#B8F200"
-    on-primary-container: "#151F00"
-    secondary: "#B1D363"
-    on-secondary: "#151F00"
-    secondary-container: "#394D00"
-    on-secondary-container: "#D8FF7E"
-    tertiary: "#ABCAE5"
+    primary: "#FF5A5F"
+    on-primary: "#FFFFFF"
+    primary-container: "#D71920"
+    on-primary-container: "#FFFFFF"
+    secondary: "#FF5A5F"
+    on-secondary: "#FFFFFF"
+    secondary-container: "#3B1114"
+    on-secondary-container: "#FFDAD9"
+    tertiary: "#94B3CE"
     on-tertiary: "#001E30"
     tertiary-container: "#2C4A60"
     on-tertiary-container: "#E6F2FF"
-    error: "#FFB4AB"
-    on-error: "#690005"
-    error-container: "#93000A"
-    on-error-container: "#FFDAD6"
-    background: "#111509"
-    on-background: "#E1E4CF"
-    surface: "#111509"
-    surface-dim: "#0C0F05"
-    surface-bright: "#373B2C"
-    surface-container-lowest: "#0C0F05"
-    surface-container-low: "#191D10"
-    surface-container: "#1D2114"
-    surface-container-high: "#282C1E"
-    surface-container-highest: "#323628"
-    on-surface: "#E1E4CF"
-    surface-variant: "#434933"
-    on-surface-variant: "#C3CAAD"
-    outline: "#8D9479"
-    outline-variant: "#434933"
-    inverse-surface: "#E1E4CF"
-    inverse-on-surface: "#2E3224"
-    inverse-primary: "#4D6700"
+    error: "#FF6B6B"
+    on-error: "#450A0A"
+    error-container: "#7F1D1D"
+    on-error-container: "#FEE2E2"
+    background: "#0E0E10"
+    on-background: "#FFFFFF"
+    surface: "#0E0E10"
+    surface-dim: "#09090B"
+    surface-bright: "#2E2E33"
+    surface-container-lowest: "#09090B"
+    surface-container-low: "#1A1A1D"
+    surface-container: "#1A1A1D"
+    surface-container-high: "#242429"
+    surface-container-highest: "#2E2E33"
+    on-surface: "#FFFFFF"
+    surface-variant: "#2E2E33"
+    on-surface-variant: "#B8BABF"
+    outline: "#6E7078"
+    outline-variant: "#2E2E33"
+    inverse-surface: "#FFFFFF"
+    inverse-on-surface: "#121214"
+    inverse-primary: "#B51218"
 ```
 
 ## Typography
@@ -228,7 +230,7 @@ spacing:
 
 ## Elevation & Depth
 
-Tonal surface layering replaces heavy drop shadows. In dark mode, cards step outward from `surface` (`#111509`) to `surface-container` (`#1D2114`) and `surface-container-high` (`#282C1E`), using `outline-variant` (`1px`) sparingly for interactive inputs and active selections.
+Tonal surface layering replaces heavy drop shadows. In dark mode, cards step outward from `surface` (`#0E0E10`) to `surface-container` (`#1A1A1D`) and `surface-container-high` (`#242429`), using `outline-variant` (`1px`) sparingly for interactive inputs and active selections.
 
 ## Shapes
 

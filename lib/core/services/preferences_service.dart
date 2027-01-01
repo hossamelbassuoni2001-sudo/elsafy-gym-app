@@ -9,7 +9,7 @@ final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
   throw UnimplementedError('sharedPreferencesProvider must be overridden');
 });
 
-/// Controls Dark/Light theme polarity (Dark is default per DESIGN.md).
+/// Controls System / Dark / Light theme polarity (Dark is default when unset).
 final themeModeProvider = NotifierProvider<ThemeModeNotifier, ThemeMode>(
   ThemeModeNotifier.new,
 );
@@ -21,6 +21,7 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
     final raw = prefs.getString(_kThemeModeKey);
     return switch (raw) {
       'light' => ThemeMode.light,
+      'system' => ThemeMode.system,
       _ => ThemeMode.dark,
     };
   }
@@ -28,10 +29,12 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
   Future<void> setThemeMode(ThemeMode mode) async {
     state = mode;
     final prefs = ref.read(sharedPreferencesProvider);
-    await prefs.setString(
-      _kThemeModeKey,
-      mode == ThemeMode.light ? 'light' : 'dark',
-    );
+    final raw = switch (mode) {
+      ThemeMode.light => 'light',
+      ThemeMode.system => 'system',
+      ThemeMode.dark => 'dark',
+    };
+    await prefs.setString(_kThemeModeKey, raw);
   }
 }
 

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../auth/data/models/user_role.dart';
+import '../../../auth/views/managers/auth_view_model.dart';
 import '../../data/models/subscription.dart';
 import '../../data/repositories/subscription_repository.dart';
 
@@ -26,12 +27,17 @@ class SubscriptionsFilterState {
   }
 }
 
-final allSubscriptionsProvider = StreamProvider<List<Subscription>>((ref) {
+final allSubscriptionsProvider =
+    StreamProvider.autoDispose<List<Subscription>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(subscriptionRepositoryProvider).watchSubscriptions();
 });
 
 final subscriptionDetailProvider =
-    StreamProvider.family<Subscription?, String>((ref, subId) {
+    StreamProvider.autoDispose.family<Subscription?, String>((ref, subId) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(null);
   return ref.watch(subscriptionRepositoryProvider).watchSubscription(subId);
 });
 

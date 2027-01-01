@@ -5,7 +5,9 @@ import '../../../auth/views/managers/auth_view_model.dart';
 import '../../data/models/attendance_record.dart';
 import '../../data/repositories/attendance_repository.dart';
 
-final maxSessionMinutesProvider = StreamProvider<int>((ref) {
+final maxSessionMinutesProvider = StreamProvider.autoDispose<int>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(180);
   return ref.watch(attendanceRepositoryProvider).watchMaxSessionMinutes();
 });
 

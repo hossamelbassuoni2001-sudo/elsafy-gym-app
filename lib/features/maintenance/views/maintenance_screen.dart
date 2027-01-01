@@ -1,15 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
+import '../../../../core/widgets/el_safy_logo.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -156,21 +158,12 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        shape: Border(
+          bottom: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+        ),
         title: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
-              ),
-              child: const Icon(
-                Icons.fitness_center_rounded,
-                size: 18,
-                color: AppColors.onAccent,
-              ),
-            ),
+            const ElSafyLogo(size: 36, borderRadius: 9999),
             const SizedBox(width: AppTheme.gutterSm),
             Expanded(
               child: Column(
@@ -184,18 +177,20 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
           ],
         ),
         actions: [
-          IconButton(
+          IconButton.filledTonal(
             onPressed: _showAddEquipmentDialog,
-            icon: const Icon(Icons.add_rounded),
+            icon: const Icon(Symbols.add, size: 20),
           ),
-          IconButton(
+          const SizedBox(width: 4),
+          IconButton.filledTonal(
             onPressed: () => context.push(RouteNames.notifications),
             icon: Badge.count(
               count: unread,
               isLabelVisible: unread > 0,
-              child: const Icon(Icons.notifications_outlined),
+              child: const Icon(Symbols.notifications, size: 20),
             ),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       bottomNavigationBar: const AdminBottomNav(currentIndex: 3),
@@ -215,7 +210,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
                   children: [
                     EmptyView(
                       title: l10n.noServiceHistory,
-                      icon: Icons.build_outlined,
+                      icon: Symbols.build,
                     ),
                     ElSafyButton(
                       label: l10n.addEquipmentTitle,
@@ -244,11 +239,13 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
                       _newStatus = eq.status;
                     }),
                     borderColor: eq.id == selected.id
-                        ? AppColors.accent
+                        ? AppSemanticColors.of(context).accentHighlight
                         : switch (eq.status) {
                             EquipmentStatus.working => null,
-                            EquipmentStatus.needsService => AppColors.warning,
-                            EquipmentStatus.outOfOrder => AppColors.danger,
+                            EquipmentStatus.needsService =>
+                              AppSemanticColors.of(context).warning,
+                            EquipmentStatus.outOfOrder =>
+                              AppSemanticColors.of(context).danger,
                           },
                     child: Row(
                       children: [
@@ -325,7 +322,10 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
                                         ),
                                       ),
                                       Text(
-                                        '${log.cost.toStringAsFixed(0)} EGP',
+                                        CurrencyFormatter.formatEgp(
+                                          log.cost,
+                                          locale: locale,
+                                        ),
                                         style: textTheme.titleSmall,
                                       ),
                                     ],
@@ -350,8 +350,9 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
                         const SizedBox(height: AppTheme.gutterMd),
                         Text(
                           '${l10n.equipmentLabel}: ${selected.name}',
-                          style: textTheme.labelMedium
-                              ?.copyWith(color: AppColors.accent),
+                          style: textTheme.labelMedium?.copyWith(
+                            color: AppSemanticColors.of(context).accentHighlight,
+                          ),
                         ),
                         const SizedBox(height: AppTheme.gutterMd),
                         Row(
@@ -389,7 +390,7 @@ class _MaintenanceScreenState extends ConsumerState<MaintenanceScreen> {
                                   OutlinedButton.icon(
                                     onPressed: _pickNextService,
                                     icon: const Icon(
-                                        Icons.calendar_today_rounded,
+                                        Symbols.calendar_today,
                                         size: 16),
                                     label: Text(
                                       DateFormat.yMd(locale)

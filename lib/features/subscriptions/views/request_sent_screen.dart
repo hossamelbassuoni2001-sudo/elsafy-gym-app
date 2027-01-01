@@ -1,9 +1,9 @@
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/currency_formatter.dart';
@@ -22,6 +22,7 @@ class RequestSentScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).languageCode;
+    final semantic = AppSemanticColors.of(context);
 
     return Scaffold(
       body: SafeArea(
@@ -38,13 +39,13 @@ class RequestSentScreen extends StatelessWidget {
                       width: 64,
                       height: 64,
                       decoration: BoxDecoration(
-                        color: AppColors.success.withValues(alpha: 0.15),
+                        color: semantic.success.withValues(alpha: 0.15),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
-                        Icons.mark_email_read_outlined,
+                      child: Icon(
+                        Symbols.mark_email_read,
                         size: 36,
-                        color: AppColors.success,
+                        color: semantic.success,
                       ),
                     ),
                     const SizedBox(height: AppTheme.gutterMd),
@@ -63,7 +64,7 @@ class RequestSentScreen extends StatelessWidget {
                     Text(l10n.requestCodeLabel, style: textTheme.labelSmall),
                     Text(
                       request.requestCode,
-                      style: AppTypography.monoLarge(AppColors.accent),
+                      style: AppTypography.monoLarge(semantic.accentHighlight),
                     ),
                     const SizedBox(height: AppTheme.gutterSm),
                     Text(

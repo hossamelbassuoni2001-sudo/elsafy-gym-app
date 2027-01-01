@@ -1,13 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/el_safy_card.dart';
+import '../../../../core/widgets/el_safy_logo.dart';
 import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/loading_view.dart';
@@ -30,21 +31,10 @@ class VipPracticesListScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
         title: Row(
           children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.accent,
-                borderRadius: BorderRadius.circular(AppTheme.radiusDefault),
-              ),
-              child: const Icon(
-                Icons.fitness_center_rounded,
-                size: 18,
-                color: AppColors.onAccent,
-              ),
-            ),
+            const ElSafyLogo(size: 36, borderRadius: 9999),
             const SizedBox(width: AppTheme.gutterSm),
             Expanded(
               child: Column(
@@ -62,10 +52,11 @@ class VipPracticesListScreen extends ConsumerWidget {
           ],
         ),
         actions: [
-          IconButton(
+          IconButton.filledTonal(
             onPressed: () => context.push(RouteNames.settings),
-            icon: const Icon(Icons.person_outline_rounded),
+            icon: const Icon(Symbols.person, size: 20),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       bottomNavigationBar: const TraineeBottomNav(currentIndex: 2, isVip: true),
@@ -81,7 +72,7 @@ class VipPracticesListScreen extends ConsumerWidget {
             if (practices.isEmpty) {
               return EmptyView(
                 title: l10n.noPracticesYet,
-                icon: Icons.fitness_center_outlined,
+                icon: Symbols.fitness_center,
               );
             }
 
@@ -105,7 +96,9 @@ class VipPracticesListScreen extends ConsumerWidget {
                   const SizedBox(height: AppTheme.gutterSm),
                   for (final p in entry.value) ...[
                     ElSafyCard(
-                      borderColor: !p.isDone ? AppColors.accent : null,
+                      borderColor: !p.isDone
+                          ? AppSemanticColors.of(context).accentHighlight
+                          : null,
                       onTap: () => context.push(
                         '${RouteNames.traineePractices}/${p.id}',
                         extra: p,
@@ -135,7 +128,7 @@ class VipPracticesListScreen extends ConsumerWidget {
                             ),
                           ),
                           Icon(
-                            Icons.chevron_right_rounded,
+                            Symbols.chevron_right,
                             color: scheme.onSurfaceVariant,
                           ),
                         ],

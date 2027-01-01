@@ -9,19 +9,27 @@ import '../../data/models/subscription.dart';
 import '../../data/repositories/subscription_repository.dart';
 
 final traineeDetailProvider =
-    StreamProvider.family<AppUser?, String>((ref, traineeId) {
+    StreamProvider.autoDispose.family<AppUser?, String>((ref, traineeId) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(null);
   return ref.watch(subscriptionRepositoryProvider).watchTrainee(traineeId);
 });
 
 final traineeSubscriptionsProvider =
-    StreamProvider.family<List<Subscription>, String>((ref, traineeId) {
+    StreamProvider.autoDispose.family<List<Subscription>, String>(
+        (ref, traineeId) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref
       .watch(subscriptionRepositoryProvider)
       .watchTraineeSubscriptions(traineeId);
 });
 
 final traineeLevelChangesProvider =
-    StreamProvider.family<List<LevelChangeLog>, String>((ref, traineeId) {
+    StreamProvider.autoDispose.family<List<LevelChangeLog>, String>(
+        (ref, traineeId) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref
       .watch(subscriptionRepositoryProvider)
       .watchLevelChanges(traineeId);

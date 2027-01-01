@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../auth/data/models/app_user.dart';
 import '../../../auth/data/models/user_role.dart';
+import '../../../auth/views/managers/auth_view_model.dart';
 import '../../data/repositories/subscription_repository.dart';
 
 enum TraineeTierFilter { all, vip, regular }
@@ -26,7 +27,9 @@ class TraineesFilterState {
   }
 }
 
-final allTraineesProvider = StreamProvider<List<AppUser>>((ref) {
+final allTraineesProvider = StreamProvider.autoDispose<List<AppUser>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(subscriptionRepositoryProvider).watchTrainees();
 });
 

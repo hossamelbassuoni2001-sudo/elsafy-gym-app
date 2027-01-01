@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>El Safy Gym Admin — Subscription Details (Light)</title>
+ <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+ <script id="tailwind-config" src="../../tailwind.config.js"></script>
+ <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+ <style>
+ .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+ [hidden] { display: none !important; }
+ </style>
+</head>
+<body class="bg-[#F5F5F6] text-[#121214] font-body antialiased">
+ <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+ <!-- Contextual Header -->
+ <header class="sticky top-0 z-20 bg-[#F5F5F6] border-b border-[#E1E2E5] px-page-margin py-gutter-md flex items-center gap-gutter-md">
+ <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#F5F5F6] text-[#121214]">
+ <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+ </button>
+ <h1 class="font-headline text-headline-sm text-[#121214]" data-design-text-token="headline-sm">Subscription details</h1>
+ </header>
+
+ <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+ <!-- Member Summary Card -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex items-center justify-between gap-gutter-md">
+ <div class="flex flex-col gap-gutter-xs">
+ <div class="flex items-center gap-gutter-sm">
+ <h2 class="font-title text-title-lg text-[#121214]" data-design-text-token="title-lg">Omar Al-Mansoor</h2>
+ <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-gutter-xs rounded-full bg-[#D71920] text-[#FFFFFF] font-label text-label-sm" data-design-text-token="label-sm">VIP</span>
+ </div>
+ <span class="font-mono text-mono-md text-[#55575D] tabular-nums" data-design-text-token="mono-md">Code: 482910</span>
+ </div>
+ <div class="flex flex-col items-end">
+ <span class="font-headline text-headline-lg-mobile text-[#B45309] tabular-nums" data-design-text-token="headline-lg-mobile">4</span>
+ <span class="font-label text-label-sm text-[#55575D]" data-design-text-token="label-sm">days left</span>
+ </div>
+ </article>
+
+ <!-- Plan & Billing Breakdown -->
+ <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full p-gutter-lg rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] flex flex-col gap-gutter-md">
+ <h3 class="font-title text-title-md text-[#121214]" data-design-text-token="title-md">Plan &amp; payment</h3>
+ <dl class="grid grid-cols-2 gap-y-gutter-md gap-x-gutter-lg">
+ <div class="flex flex-col gap-gutter-xs">
+ <dt class="font-body text-body-sm text-[#55575D]" data-design-text-token="body-sm">Plan</dt>
+ <dd class="font-title text-title-md text-[#121214]" data-design-text-token="title-md">Quarterly VIP (90d)</dd>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <dt class="font-body text-body-sm text-[#55575D]" data-design-text-token="body-sm">Status</dt>
+ <dd><span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex px-gutter-md py-gutter-xs rounded-full bg-[#B45309] text-[#FFFFFF] font-label text-label-sm" data-design-text-token="label-sm">Expiring soon</span></dd>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <dt class="font-body text-body-sm text-[#55575D]" data-design-text-token="body-sm">Start date</dt>
+ <dd class="font-body text-body-md text-[#121214] tabular-nums" data-design-text-token="body-md">Oct 4, 2026</dd>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <dt class="font-body text-body-sm text-[#55575D]" data-design-text-token="body-sm">End date</dt>
+ <dd class="font-body text-body-md text-[#121214] tabular-nums" data-design-text-token="body-md">Jan 1, 2027</dd>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <dt class="font-body text-body-sm text-[#55575D]" data-design-text-token="body-sm">Discount applied</dt>
+ <dd class="font-body text-body-md text-[#15803D] tabular-nums" data-design-text-token="body-md">VIP Winter (-15%)</dd>
+ </div>
+ <div class="flex flex-col gap-gutter-xs">
+ <dt class="font-body text-body-sm text-[#55575D]" data-design-text-token="body-sm">Amount paid</dt>
+ <dd class="font-headline text-headline-sm text-[#B51218] tabular-nums" data-design-text-token="headline-sm">$255.00</dd>
+ </div>
+ </dl>
+ </article>
+
+ <!-- Attendance History -->
+ <section class="flex flex-col gap-gutter-sm">
+ <div class="flex items-center justify-between">
+ <h3 class="font-title text-title-md text-[#121214]" data-design-text-token="title-md">Attendance history</h3>
+ <span class="font-label text-label-sm text-[#55575D] tabular-nums" data-design-text-token="label-sm">42 visits</span>
+ </div>
+ <div class="w-full rounded-lg bg-[#FFFFFF] border border-[#E1E2E5] divide-y divide-[#E1E2E5]">
+ <div class="p-gutter-lg flex items-center justify-between">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-md text-[#15803D]" aria-hidden="true">check_circle</span>
+ <span class="font-body text-body-md text-[#121214] tabular-nums" data-design-text-token="body-md">Dec 28, 2026</span>
+ </div>
+ <span class="font-mono text-mono-md text-[#55575D] tabular-nums" data-design-text-token="mono-md">08:15 AM</span>
+ </div>
+ <div class="p-gutter-lg flex items-center justify-between">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-md text-[#15803D]" aria-hidden="true">check_circle</span>
+ <span class="font-body text-body-md text-[#121214] tabular-nums" data-design-text-token="body-md">Dec 26, 2026</span>
+ </div>
+ <span class="font-mono text-mono-md text-[#55575D] tabular-nums" data-design-text-token="mono-md">05:40 PM</span>
+ </div>
+ <div class="p-gutter-lg flex items-center justify-between">
+ <div class="flex items-center gap-gutter-md">
+ <span class="material-symbols-outlined text-title-md text-[#15803D]" aria-hidden="true">check_circle</span>
+ <span class="font-body text-body-md text-[#121214] tabular-nums" data-design-text-token="body-md">Dec 24, 2026</span>
+ </div>
+ <span class="font-mono text-mono-md text-[#55575D] tabular-nums" data-design-text-token="mono-md">08:05 AM</span>
+ </div>
+ </div>
+ </section>
+ </main>
+
+ <!-- Admin Bottom Navigation -->
+ <nav aria-label="Admin navigation" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-[#FFFFFF] border-t border-[#E1E2E5] px-gutter-sm py-gutter-xs grid grid-cols-5">
+ <a href="#dashboard" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <svg class="w-5 h-5 my-[2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V19a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19v-8.5Z"/><path d="M9.5 17h5"/></svg>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+ </a>
+ <a href="#members" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#B51218]">
+ <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">group</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Members</span>
+ </a>
+ <a href="#finance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Finance</span>
+ </a>
+ <a href="#maintenance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">Maintenance</span>
+ </a>
+ <a href="#more" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-[#55575D]">
+ <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+ <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+ </a>
+ </nav>
+ </div>
+</body>
+</html>

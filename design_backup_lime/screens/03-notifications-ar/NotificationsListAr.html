@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى — الإشعارات</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased leading-relaxed">
+  <div dir="rtl" class="min-h-screen w-full max-w-md mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+    <!-- Contextual Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="رجوع"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest"
+        >
+          <span class="material-symbols-outlined text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-headline text-headline-md-mobile leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md-mobile">الإشعارات</h1>
+      </div>
+
+      <button type="button" onclick="markAllRead()" class="font-label text-label-md leading-normal text-light-primary dark:text-dark-primary hover:underline">
+        <span data-design-text-token="label-md">تحديد الكل كمقروء</span>
+      </button>
+    </header>
+
+    <!-- Filter Chips (All, Unread, Empty state preview) -->
+    <nav class="flex items-center gap-gutter-sm" aria-label="تصفية الإشعارات">
+      <button id="tab-all" type="button" onclick="filterNotifications('all')" class="px-gutter-lg py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md tabular-nums transition-colors duration-state-change">
+        <span data-design-text-token="label-md">الكل (5)</span>
+      </button>
+      <button id="tab-unread" type="button" onclick="filterNotifications('unread')" class="px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md tabular-nums transition-colors duration-state-change">
+        <span data-design-text-token="label-md">غير مقروء (2)</span>
+      </button>
+      <button id="tab-empty" type="button" onclick="filterNotifications('empty')" class="px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md tabular-nums transition-colors duration-state-change">
+        <span data-design-text-token="label-md">فارغ</span>
+      </button>
+    </nav>
+
+    <!-- Notifications List -->
+    <main id="notifications-list" class="flex flex-col gap-gutter-md">
+      <!-- Unread 1 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-unread="true"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="notification-item w-full p-gutter-lg rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-accent flex flex-col gap-gutter-xs transition-colors duration-state-change cursor-pointer"
+      >
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="إشعار غير مقروء" class="unread-dot inline-block w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span>
+            <h2 class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">تم إسناد تمرين مميز</h2>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="body-sm">منذ 10 د</span>
+        </header>
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant ps-5" data-design-text-token="body-md">أضاف المدرب طارق تمرين الجزء العلوي لجلسة اليوم.</p>
+      </div>
+
+      <!-- Unread 2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-unread="true"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="notification-item w-full p-gutter-lg rounded-lg bg-light-surface-container-high dark:bg-dark-surface-container-high border border-accent flex flex-col gap-gutter-xs transition-colors duration-state-change cursor-pointer"
+      >
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="إشعار غير مقروء" class="unread-dot inline-block w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span>
+            <h2 class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">ينتهي الاشتراك خلال 5 أيام</h2>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="body-sm">منذ 2 س</span>
+        </header>
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant ps-5 tabular-nums" data-design-text-token="body-md">جدّد اشتراكك المميز قبل 2 يناير 2027 للاستمرار في الوصول إلى التمارين.</p>
+      </div>
+
+      <!-- Read 1 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-unread="false"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="notification-item w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high cursor-pointer"
+      >
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">تم تأكيد تسجيل الحضور</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="body-sm">أمس</span>
+        </header>
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">تم تسجيل حضورك في الصالة الرئيسية الساعة 08:15 ص.</p>
+      </div>
+
+      <!-- Read 2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-unread="false"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="notification-item w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high cursor-pointer"
+      >
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">عودة جهاز المشي رقم 4 للعمل</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="body-sm">26 ديسمبر</span>
+        </header>
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">اكتملت صيانة منطقة الكارديو وأصبح الجهاز متاحاً للاستخدام.</p>
+      </div>
+
+      <!-- Read 3 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-unread="false"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="notification-item w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high cursor-pointer"
+      >
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">تحديث ساعات عمل الجمعة</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums shrink-0" data-design-text-token="body-sm">24 ديسمبر</span>
+        </header>
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-md">ستكون صالة الصافى مفتوحة يوم الجمعة من 06:00 ص حتى 11:00 م.</p>
+      </div>
+    </main>
+
+    <!-- Empty State -->
+    <section id="empty-state" hidden class="flex-1 flex flex-col items-center justify-center text-center gap-gutter-md py-section">
+      <div class="w-16 h-16 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">notifications_off</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs max-w-xs">
+        <h2 class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">لا توجد إشعارات جديدة</h2>
+        <p class="font-body text-body-md leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">ستظهر هنا تنبيهات تسجيل الحضور وتحديثات التمارين والتذكيرات.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function filterNotifications(mode) {
+      const items = document.querySelectorAll('.notification-item');
+      const list = document.getElementById('notifications-list');
+      const empty = document.getElementById('empty-state');
+
+      const activeCls = 'px-gutter-lg py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md tabular-nums transition-colors duration-state-change';
+      const idleCls = 'px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md tabular-nums transition-colors duration-state-change';
+
+      document.getElementById('tab-all').className = mode === 'all' ? activeCls : idleCls;
+      document.getElementById('tab-unread').className = mode === 'unread' ? activeCls : idleCls;
+      document.getElementById('tab-empty').className = mode === 'empty' ? activeCls : idleCls;
+
+      if (mode === 'empty') {
+        list.hidden = true;
+        empty.hidden = false;
+        return;
+      }
+
+      list.hidden = false;
+      empty.hidden = true;
+      let visibleCount = 0;
+      items.forEach(item => {
+        const isUnread = item.getAttribute('data-unread') === 'true';
+        const show = mode === 'all' || (mode === 'unread' && isUnread);
+        item.hidden = !show;
+        if (show) visibleCount++;
+      });
+
+      if (visibleCount === 0) {
+        list.hidden = true;
+        empty.hidden = false;
+      }
+    }
+
+    function markAllRead() {
+      document.querySelectorAll('.notification-item').forEach(item => {
+        item.setAttribute('data-unread', 'false');
+        item.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'border-accent');
+        item.classList.add('bg-light-surface-container', 'dark:bg-dark-surface-container', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+        const dot = item.querySelector('.unread-dot');
+        if (dot) dot.hidden = true;
+      });
+      document.getElementById('tab-unread').querySelector('span').textContent = 'غير مقروء (0)';
+    }
+  </script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/currency_formatter.dart';
@@ -46,11 +46,15 @@ class TraineeDetailsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
-        title: Text(l10n.traineeDetailsTitle),
+        title: Text(l10n.traineeDetailsTitle, style: textTheme.headlineSmall),
       ),
       bottomNavigationBar: const TrainerBottomNav(currentIndex: 1),
       body: traineeAsync.when(
@@ -83,11 +87,11 @@ class TraineeDetailsScreen extends ConsumerWidget {
                   children: [
                     CircleAvatar(
                       radius: 28,
-                      backgroundColor: AppColors.accent,
+                      backgroundColor: scheme.primary,
                       child: Text(
                         _initials(trainee.name),
                         style: textTheme.headlineSmall?.copyWith(
-                          color: AppColors.onAccent,
+                          color: scheme.onPrimary,
                         ),
                       ),
                     ),
@@ -348,13 +352,13 @@ class _PillBtn extends StatelessWidget {
           vertical: AppTheme.gutterXs,
         ),
         decoration: BoxDecoration(
-          color: selected ? AppColors.accent : Colors.transparent,
+          color: selected ? scheme.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(9999),
         ),
         child: Text(
           label,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: selected ? AppColors.onAccent : scheme.onSurfaceVariant,
+                color: selected ? scheme.onPrimary : scheme.onSurfaceVariant,
               ),
         ),
       ),

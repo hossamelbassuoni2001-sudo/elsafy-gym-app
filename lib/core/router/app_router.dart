@@ -20,6 +20,7 @@ import '../../features/auth/views/profile_settings_screen.dart';
 import '../../features/auth/views/splash_screen.dart';
 import '../../features/auth/views/managers/auth_view_model.dart';
 import '../../features/dashboard/views/admin_dashboard_screen.dart';
+import '../../features/dashboard/views/admin_more_screen.dart';
 import '../../features/discounts/views/discounts_screen.dart';
 import '../../features/expenses/views/expenses_screen.dart';
 import '../../features/maintenance/views/maintenance_screen.dart';
@@ -143,6 +144,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RouteNames.adminMaintenance,
         builder: (context, state) => const MaintenanceScreen(),
+      ),
+      GoRoute(
+        path: RouteNames.adminMore,
+        builder: (context, state) => const AdminMoreScreen(),
       ),
       GoRoute(
         path: RouteNames.adminTrainers,

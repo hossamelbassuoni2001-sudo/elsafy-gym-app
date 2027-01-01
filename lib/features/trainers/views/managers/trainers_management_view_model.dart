@@ -5,7 +5,9 @@ import '../../../auth/data/models/app_user.dart';
 import '../../../auth/views/managers/auth_view_model.dart';
 import '../../data/repositories/trainer_management_repository.dart';
 
-final trainersListProvider = StreamProvider<List<AppUser>>((ref) {
+final trainersListProvider = StreamProvider.autoDispose<List<AppUser>>((ref) {
+  final user = ref.watch(authStateProvider).valueOrNull;
+  if (user == null) return Stream.value(const []);
   return ref.watch(trainerManagementRepositoryProvider).watchTrainers();
 });
 

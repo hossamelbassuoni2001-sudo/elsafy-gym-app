@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصافى المدير — قائمة الاشتراكات</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div id="app-shell" dir="rtl" class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Standard Admin App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">fitness_center</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">الصافى المدير</span>
+          <h1 class="font-headline text-headline-sm leading-snug text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">الاشتراكات</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 end-2 w-2 h-2 rounded-full bg-accent"></span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="الملف الشخصي والإعدادات" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Search Bar -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="w-full flex flex-col gap-gutter-xs">
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute start-gutter-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="sub-search" type="search" oninput="filterSubs()" placeholder="ابحث باسم المتدرب أو الرمز..." class="w-full ps-11 pe-gutter-lg py-gutter-md rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant font-body text-body-md leading-normal focus:outline-none focus:border-accent focus-visible:ring-2 focus-visible:ring-accent">
+        </div>
+      </label>
+
+      <!-- Filter Chips: All, Active, Expiring, Expired, VIP, Regular -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="تصفية الاشتراكات">
+        <button type="button" data-filter="all" onclick="setSubFilter('all')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md leading-normal">
+          <span data-design-text-token="label-md">الكل</span>
+        </button>
+        <button type="button" data-filter="active" onclick="setSubFilter('active')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md leading-normal">
+          <span data-design-text-token="label-md">نشط</span>
+        </button>
+        <button type="button" data-filter="expiring" onclick="setSubFilter('expiring')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md leading-normal">
+          <span data-design-text-token="label-md">ينتهي قريباً</span>
+        </button>
+        <button type="button" data-filter="expired" onclick="setSubFilter('expired')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md leading-normal">
+          <span data-design-text-token="label-md">منتهي</span>
+        </button>
+        <button type="button" data-filter="vip" onclick="setSubFilter('vip')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md leading-normal">
+          <span data-design-text-token="label-md">مميز</span>
+        </button>
+        <button type="button" data-filter="regular" onclick="setSubFilter('regular')" class="filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md leading-normal">
+          <span data-design-text-token="label-md">عادي</span>
+        </button>
+      </div>
+
+      <!-- Subscriptions Cards -->
+      <section id="subs-container" class="flex flex-col gap-gutter-md">
+        <!-- Row 1: VIP + Expiring -->
+        <a href="#details" data-status="expiring" data-tier="vip" data-name="عمر المنصور 482910" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sub-row w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">عمر المنصور</h2>
+              <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+            </div>
+            <p class="font-body text-body-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">ربع سنوي مميز · 4 أيام متبقية</p>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-warning text-on-warning font-label text-label-sm leading-normal" data-design-text-token="label-sm">ينتهي قريباً</span>
+        </a>
+
+        <!-- Row 2: VIP + Active -->
+        <a href="#details" data-status="active" data-tier="vip" data-name="لينا الحربي 319044" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sub-row w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">لينا الحربي</h2>
+              <span data-component-id="badge-vip" data-component-type="badge" data-component-variant="status" class="px-gutter-sm py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-sm leading-normal" data-design-text-token="label-sm">مميز</span>
+            </div>
+            <p class="font-body text-body-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">سنوي مميز · 118 يوماً متبقياً</p>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm leading-normal" data-design-text-token="label-sm">نشط</span>
+        </a>
+
+        <!-- Row 3: Regular + Active -->
+        <a href="#details" data-status="active" data-tier="regular" data-name="فيصل القحطاني 772105" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sub-row w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">فيصل القحطاني</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm leading-normal" data-design-text-token="label-sm">عادي</span>
+            </div>
+            <p class="font-body text-body-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">شهري عادي · 22 يوماً متبقياً</p>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm leading-normal" data-design-text-token="label-sm">نشط</span>
+        </a>
+
+        <!-- Row 4: Regular + Expired -->
+        <a href="#details" data-status="expired" data-tier="regular" data-name="نورة الدوسري 504812" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="sub-row w-full p-gutter-lg rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-title text-title-md leading-normal text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">نورة الدوسري</h2>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm leading-normal" data-design-text-token="label-sm">عادي</span>
+            </div>
+            <p class="font-body text-body-sm leading-normal text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">شهري عادي · انتهى 21 ديسمبر</p>
+          </div>
+          <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-danger text-on-danger font-label text-label-sm leading-normal" data-design-text-token="label-sm">منتهي</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Admin Bottom Navigation -->
+    <nav aria-label="التنقل الرئيسي للمدير" class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5">
+      <a href="#dashboard" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الرئيسية</span>
+      </a>
+      <a href="#members" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-accent">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الأعضاء</span>
+      </a>
+      <a href="#finance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المالية</span>
+      </a>
+      <a href="#maintenance" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">build</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">الصيانة</span>
+      </a>
+      <a href="#more" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        <span class="font-label text-label-sm leading-normal" data-design-text-token="label-sm">المزيد</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let currentFilter = 'all';
+    function setSubFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === filter;
+        btn.className = active
+          ? 'filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-accent text-on-accent font-label text-label-md leading-normal'
+          : 'filter-chip shrink-0 px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md leading-normal';
+      });
+      filterSubs();
+    }
+
+    function filterSubs() {
+      const q = document.getElementById('sub-search').value.trim().toLowerCase();
+      document.querySelectorAll('.sub-row').forEach(row => {
+        const status = row.getAttribute('data-status');
+        const tier = row.getAttribute('data-tier');
+        const name = row.getAttribute('data-name');
+        const matchesFilter = currentFilter === 'all' || status === currentFilter || tier === currentFilter;
+        const matchesSearch = !q || name.includes(q);
+        row.hidden = !(matchesFilter && matchesSearch);
+      });
+    }
+  </script>
+</body>
+</html>

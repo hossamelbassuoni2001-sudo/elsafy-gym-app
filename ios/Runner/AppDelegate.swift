@@ -16,6 +16,12 @@ import UIKit
       name: UIScreen.capturedDidChangeNotification,
       object: nil
     )
+    NotificationCenter.default.addObserver(
+      self,
+      selector: #selector(screenshotTaken),
+      name: UIApplication.userDidTakeScreenshotNotification,
+      object: nil
+    )
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -40,6 +46,11 @@ import UIKit
 
   @objc private func screenCaptureChanged() {
     notifyCaptureState()
+  }
+
+  @objc private func screenshotTaken() {
+    guard protectionEnabled else { return }
+    protectionChannel?.invokeMethod("onScreenshotTaken", arguments: nil)
   }
 
   private func notifyCaptureState() {

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
@@ -37,9 +38,13 @@ class _TrainerCurrentlyInGymScreenState
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,7 +78,7 @@ class _TrainerCurrentlyInGymScreenState
                 decoration: InputDecoration(
                   hintText: l10n.searchByNameOrCode,
                   prefixIcon: Icon(
-                    Icons.search_rounded,
+                    Symbols.search,
                     color: scheme.onSurfaceVariant,
                   ),
                 ),
@@ -97,7 +102,7 @@ class _TrainerCurrentlyInGymScreenState
                     if (filtered.isEmpty) {
                       return EmptyView(
                         title: l10n.noOneInGym,
-                        icon: Icons.groups_outlined,
+                        icon: Symbols.groups,
                       );
                     }
 

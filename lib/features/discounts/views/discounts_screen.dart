@@ -1,11 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/currency_formatter.dart';
 import '../../../../core/widgets/admin_bottom_nav.dart';
 import '../../../../core/widgets/el_safy_button.dart';
 import '../../../../core/widgets/el_safy_card.dart';
@@ -105,9 +106,13 @@ class _DiscountsScreenState extends ConsumerState<DiscountsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back_rounded),
+        shape: Border(bottom: BorderSide(color: scheme.outlineVariant)),
+        leading: Padding(
+          padding: const EdgeInsets.all(8),
+          child: IconButton.filledTonal(
+            onPressed: () => context.pop(),
+            icon: const Icon(Symbols.arrow_back, size: 20),
+          ),
         ),
         title: Text(l10n.discountsTitle, style: textTheme.headlineSmall),
       ),
@@ -129,7 +134,7 @@ class _DiscountsScreenState extends ConsumerState<DiscountsScreen> {
                 if (items.isEmpty) {
                   return EmptyView(
                     title: l10n.noDiscountsYet,
-                    icon: Icons.local_offer_outlined,
+                    icon: Symbols.local_offer,
                   );
                 }
                 return Column(
@@ -139,7 +144,7 @@ class _DiscountsScreenState extends ConsumerState<DiscountsScreen> {
                         discount: d,
                         locale: locale,
                         targetLabel: _targetLabel(d.appliesTo, l10n),
-                        currencyLabel: 'EGP',
+                        currencyLabel: CurrencyFormatter.currencyLabel(locale),
                         onToggle: (val) => ref
                             .read(discountsViewModelProvider.notifier)
                             .toggleActive(d.id, val),
@@ -250,7 +255,7 @@ class _DiscountsScreenState extends ConsumerState<DiscountsScreen> {
                               OutlinedButton.icon(
                                 onPressed: () => _pickDate(isStart: true),
                                 icon: const Icon(
-                                  Icons.calendar_today_rounded,
+                                  Symbols.calendar_today,
                                   size: 16,
                                 ),
                                 label: Text(
@@ -274,7 +279,7 @@ class _DiscountsScreenState extends ConsumerState<DiscountsScreen> {
                               OutlinedButton.icon(
                                 onPressed: () => _pickDate(isStart: false),
                                 icon: const Icon(
-                                  Icons.calendar_today_rounded,
+                                  Symbols.calendar_today,
                                   size: 16,
                                 ),
                                 label: Text(
@@ -355,9 +360,11 @@ class _DiscountCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final formattedVal =
+        CurrencyFormatter.formatNumber(discount.value, locale: locale);
     final valueStr = discount.type == DiscountType.percentage
-        ? '-${discount.value.toStringAsFixed(0)}%'
-        : '-${discount.value.toStringAsFixed(0)} $currencyLabel';
+        ? '-$formattedVal%'
+        : '-$formattedVal $currencyLabel';
 
     return ElSafyCard(
       child: Row(
@@ -399,7 +406,9 @@ class _DiscountCard extends StatelessWidget {
               Text(
                 valueStr,
                 style: textTheme.titleLarge?.copyWith(
-                  color: discount.active ? AppColors.accent : null,
+                  color: discount.active
+                      ? AppSemanticColors.of(context).accentHighlight
+                      : null,
                 ),
               ),
               Switch(value: discount.active, onChanged: onToggle),
